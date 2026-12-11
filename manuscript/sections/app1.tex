@@ -1,0 +1,251 @@
+\subsection{The protocol: scales, payments, and the recursive procedure}\label{cubic:sec1}
+
+This section restates the main theorem, fixes the scales of a phase, and specifies the recursive procedure (\cref{alg:cubic}); that each step has the stated outcomes is proved in \cref{cubic:sec2,cubic:sec3,cubic:sec4,cubic:sec5}.
+Terms used before their definition are in the glossary of \cref{app:glossary}, and letters with several meanings in \cref{tab:notation}.
+
+\begin{theorem}[Deterministic cubic query bound]\label{cubic:main}
+There is an absolute constant $C$ such that, for every positive integer $n$, a deterministic Robertson--Webb (RW) protocol on $[0,1]$ uses at most $Cn^3$ individual evaluation and cut queries.
+For every list of finite nonnegative nonatomic additive measures and every sequence of legal replies, the protocol returns a partition $X_1,\ldots,X_n$ into finite unions of intervals such that
+\[
+v_i(X_i)\geq v_i(X_l)\qquad\text{for every pair of agents }i,l.
+\]
+\end{theorem}
+
+\paragraph{The current instance and its scales.}
+Let $k$ be the number of agents in the current population and let $A_{i\ell}$ be the fixed value of label $\ell$ in agent $i$'s current normalized units.
+A \emph{phase} begins at a population of size $K$ and follows its unique child of size greater than $K/2$, so that $K/2<k\le K$ throughout the phase.
+Let $j$ be a recursive depth and let $u_1,u_2,\ldots$ be the positive degree ratios chosen in Section~\ref{cubic:sec6}.
+Define the initial scale, cumulative ratio, incidence budget, heavy-degree threshold, and comparison-pair count by
+\[
+ T_0=1,\qquad T_j=\prod_{b=1}^{j}u_b,\qquad
+ A_j=K^2/T_j,\qquad d_j=\lfloor K/T_j\rfloor,\qquad
+ m_j=\lceil K/T_j\rceil.
+\]
+A label is \emph{heavy} at depth $j$ if it has at least $d_j$ open readers.
+Let $H$ be the last dense depth; it and its stopping criterion are specified in Section~\ref{cubic:sec6}.
+The queries are charged as outlined in \cref{sec:accounting}; the accounts are those of \cref{cubic:lem:charging} and \cref{tab:ledger}.
+
+\paragraph{Queries and ordered pieces.}
+Evaluation and cut queries act on ordered pieces as in \cref{phys:sec2}, \emph{Queries on ordered pieces}; agents of total value zero are removed first, as described there.
+Given a requested prefix value for each reader in a set, the \emph{latest mark} is the last of the readers' cut points on the piece; its prefix gives each reader at least her request and gives the reader who attains it (the \emph{attainer}) exactly her request.
+Endpoints may be assigned to either adjoining interval.
+All maximizations over graphs, assignments, recorded numbers, or candidate orders are finite computations; remaining ties are broken by fixed original label orders.
+
+\paragraph{What this appendix changes in the physical routines.}
+Sections~\ref{phys:sec2}--\ref{phys:sec8} provide the matching and pricing procedures, payments, ordered pieces, and two audited trial layouts.
+The recursive protocol uses the grouping rule in \cref{cubic:sec4}, the private prices of \cref{cubic:sec2}, the direct placements of \cref{cubic:sec3}, the precision bounds of \cref{cubic:sec5} and the budgets in \cref{cubic:sec6}.
+
+\paragraph{Payments.}
+The input to a paid step consists of the fixed holdings and the residue, which together partition the current input cake, and the comparison graph (\cref{phys:sec2}).
+A closed comparison is guarded against the entire current residue in that agent's units.
+A \emph{payment} (Interface~1 of \cref{app:interfaces}, proved as \cref{phys:lem3}) cuts actual pieces from the residue, verifies the relevant readings, and certifies the named closed comparisons on its new residue.
+If a reading fails, it instead yields an actual measured division or an unspent allocation with its recorded separating statistic, which \cref{cubic:sec5} realizes physically.
+Removing a hypothetical edge only numerically creates no physical guard.
+
+Three conventions about payments are used below.
+The supporting prices are those of \cref{lem:prices}, bounded by \cref{lem:raise} as in Interface~1; a raised support is used only when its total price is at most a quarter of the residue.
+The payment needs positive supported slack to protect a nonempty tail, and its tail may be placed in one recorded run.
+In a grouped trial the open grants are read in their required distinct measures as specified in \cref{cubic:sec6}.
+
+\paragraph{Certificates, slacks, and marked graph changes.}
+Certificates are defined in \cref{sec:certificates} (see also Section~\ref{phys:s2.3}).
+Supporting prices $u_i,p_l$ of an optimal matching define the nonnegative slacks $s_{il}=u_i-p_l-A_{il}$, with the properties stated in \cref{sec:prices}.
+A \emph{marked graph change} means that the payment of Lemma~\ref{phys:lem3} is actually tested; its failure uses the recorded unspent assignment and the payment statistic of Lemmas~\ref{phys:lem1} and~\ref{phys:lem17}.
+A successful certified transition from a matching-covered graph to several components divides the population using Sections~\ref{phys:s2.1}--\ref{phys:s2.2}.
+All later operations on a smaller problem respect the inherited guards.
+
+\subsubsection{The recursive procedure}\label{cubic:s1.1}
+\Cref{alg:cubic} is one invocation of the recursive procedure.
+Steps~1--3 set up the entrance and a speculative trial, step~4 runs the trial by calling the procedure at the next scale, step~5 audits the stopped trial, and step~6 returns.
+
+\emph{Input.}
+An invocation takes a labeled open graph $G$, a fixed-value table on $G$, an unallocated ordered piece $B$ (the residue), a matching at the entrance tolerance, and the incoming readers on $B$.
+At the outermost level these are the true readers; within a trial, some named agents share a representative valuation on new cake while retaining different fixed values.
+
+\emph{Output.}
+An invocation returns one of the following.
+\begin{itemize}
+\item A \emph{continuation}: the fixed table after its actual grants, a positive tail, and an ordered list of witnessed deletions with their original names.
+\item A \emph{division} (graph, null, or measured), which returns its own unspent allocation: an assignment, the physical layout, the cake still held, and any promised refund rates there.
+A measured division also specifies a step function on the unspent cake and two named readers whose normalized means differ.
+\item A \emph{completed assignment} of the entire remaining cake.
+\end{itemize}
+
+\begin{protocolbox}{The deterministic recursive procedure}\label{alg:cubic}
+\begin{enumerate}
+\item \textbf{Entrance and choice of scale.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Handle null rows and a graph that is not matching-covered using Sections~\ref{phys:s2.1}--\ref{phys:s2.2}, returning the corresponding allocation in an enclosed call.
+\item At a real entrance use the first qualifying level from \cref{cubic:sec6}, taking $H+1$ if none qualifies.
+An enclosed call uses the next level.
+\end{enumerate}
+
+\item \textbf{Choosing representatives and prices.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item At depths $j\le H$ use the heavy components of \cref{cubic:sec4}.
+At $H+1$ take all agents as a single selected class and use \cref{phys:base}.
+\item Keep incoming common representative valuations in suppressed components.
+In a selected component, choose a named incoming representative for the working slot.
+\item Shift the entrance credits as in Section~\ref{cubic:sec5}.
+\item A label is \emph{private} for an incoming representative valuation if all its readers use that representative valuation on the current residue.
+For each incoming class compute the four-cycles and $b_H$ of \cref{cubic:lem2}.
+In each slot post the corresponding upper table at its clipping level.
+\end{enumerate}
+
+\item \textbf{Stock and trial set-up.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Measure the stock panel and select its equal, comparable, or fine branch.
+\item If any row has zero value for the nonempty cutoff, use the fixed-placement test of \cref{phys:s7.3}.
+\item For the direct fine branch of Section~\ref{cubic:sec3}, select the eligible audiences, backup pieces, and extra reserve before pricing the working slots.
+\item A trial uses its working slot $W$ as child residue; its other physical cake is placed or retained at the prescribed sites.
+Convert the fixed deficits and the debits for those placements to the representative's units on $W$ as in Section~\ref{phys:s7.2}.
+This gives the child an individual fixed table on the same graph and a matching at the strong entrance tolerance.
+\end{enumerate}
+
+\item \textbf{Running a trial.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item At depth $H+1$ complete the modeled slot directly by supporting prices as in \cref{phys:base}. At a smaller depth invoke the next level repeatedly on the current tail.
+After each continuation, append its list and adopt its matching and fixed table for the next simulated invocation.
+\item Stop at the slot quota, completion, or a proposed division.
+\item Test a positive list with the one-slot test of Lemma~\ref{phys:lem18} before starting another candidate; an accepted list returns immediately.
+\item If no list was accepted in (c), run the paired alternative from the saved entrance on its disjoint working slot with its own quota; both layouts remain available for the audit of step~5.
+\end{enumerate}
+
+\item \textbf{Auditing the stopped layouts.}
+Audit the stopped layouts using Section~\ref{phys:s7.4}, padding the physical discrepancy reserve with the upper-price error as in Section~\ref{cubic:sec2}.
+The audit proceeds by cases.
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Failed transfer.} Select two intact removed subpiece hosts and test their unspent share.
+\item \emph{Significant measured tail.} Use the physical settlement of Section~\ref{cubic:sec5}.
+\item \emph{Significant continuing tail or graph division.} Use its actual verifying payment.
+\item \emph{Small held tail and a funded signed discrepancy.} Apply \cref{phys:lem14} in the incoming valuations, with the last-level choice in \cref{phys:base} at $H+1$.
+\item \emph{Funded old-price error.} Use the private-price payment of Section~\ref{cubic:sec2}.
+\item \emph{Calibrated exit.} Restore the discrepancy reserve. If an interval has been recorded, use the opposite layout as in \cref{phys:s7.4}. Otherwise choose the actual comparison placement of \cref{cubic:sec3,phys:base} from the recorded readings and make its payment on the indicated cake.
+\end{enumerate}
+Each invocation tries at most two slots.
+
+\item \textbf{Return.}
+Return the verified ordered list, its paid replacement, a division allocation, or the completed assignment.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Record at most $K$ deletions from a new continuing payment as specified below. Pass a verified child list in full.
+\item A numerical deletion or measured separation in discarded simulated data changes no actual state.
+\item Only at the outermost level is a division physically compiled and its populations continued; at every child of that division follow the phase rule of Section~\ref{cubic:sec6}.
+\item A terminal assignment distributes the entire remaining cake.
+\end{enumerate}
+\end{enumerate}
+\end{protocolbox}
+
+\paragraph{How many deletions to record.}\label{par:cap}
+First test the physical payment with its full proposed set of deletions.
+A division or completion returns with all its data.
+For a new local payment with a matching-covered successor, including at the last level, record just the first $K$ certified deletions if there are more.
+The same matching still witnesses every recorded deletion.
+All extra rivals left open trail that matching by more than thirty tail values, so the shortfall bound holds.
+The resulting graph contains the original spanning matching-covered successor, hence is matching-covered by contraction of its matching.
+Charge such a truncated batch as $K$ distinct deletions, independently of the reason for choosing the payment.
+A payment verifying an ordered child list installs that entire list, preserving each already bounded batch.
+Thus the cap applies once, where a batch originates.
+Section~\ref{cubic:sec6} counts all queries in every attempted slot, including the full tests.
+
+\subsection{Private prices from four-cycles}\label{cubic:sec2}
+
+An incoming class $H$ is a maximal set of $h$ agents using one recorded representative measure $\mu$ on the entrance residue, normalized to one.
+Classes are singletons at a genuine entrance and are determined by substitutions at enclosed entrances.
+A label is private to $H$ if all its open readers belong to $H$.
+There are at most $h$ such labels by the entrance matching.
+Old scores can differ even within a class, but each new grant at a private label adds a common column value.
+We use this fact twice, to price old deficits from a short list of marks and to pay for any resulting error.
+
+Use the incoming scores $A$ after the entrance shift of \cref{cubic:sec5}.
+Write $M_i=\max_l A_{il}$ over open entries and $x_{il}=M_i-A_{il}$.
+Fix a cap $\delta_{\rm cap}=N^{-D}$ before choosing the stock, where $N=1000k$.
+Choose the positive integer $D$ large enough that the cap is below every applicable entrance-unit discrepancy limit and $F/(200kK_{\rm tax})$ for every branch.
+These bounds are inverse powers with absolute exponents by \cref{cubic:sec5}.
+
+In the private graph of $H$, repeatedly take a four-cycle of largest absolute alternating sum of $x$ and set aside its four edges.
+Stop at $k$ cycles or when none remains.
+Write $\beta_H$ for the magnitude at the $k$th selection, or zero if there were fewer, and put
+\[
+ b_H=\min\{2\beta_H,\delta_{\rm cap}\}.
+\]
+These operations use only the incoming table. The selected cycles and $b_H$ serve every slot.
+
+\begin{lemma}[Private prices]\label{cubic:lem2}
+\begin{enumerate}[label=(\alph*)]
+\item For a slot with clipping level $0<L\le4$, one can replace the private scores by upper bounds preserving all row maxima and the shifted entrance matching, with increases at most $b_H$.
+Across all classes the clipped deficits of these bounds are signed sums of constantly many terms from $O(k^{3/2})$ recorded amounts, each in $[0,L]$ in its own class.
+\item If $b_H>0$ and the actual table on the entry graph has private entries $(A_{il}+r_i+c_l)/\varsigma$ for arbitrary row and column terms and a common $\varsigma>0$, then any optimal support has at least $k$ distinct private slacks in $H$ of size at least $b_H/(4\varsigma)$.
+Their assignment losses are at least as large.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Keep zero deficits and deficits at least $L$ exact, using the empty sum and the single amount $L$, respectively, after clipping.
+For $0<x_{il}<L$ construct $\widehat x_{il}\in[x_{il}-b_H,x_{il}]\cap[0,L]$ as follows.
+The scores $M_i-\widehat x_{il}$ then have the stated properties since all shifted matched deficits vanish.
+
+Record the amounts on the set-aside edges in this range.
+Scan the other edges in this range, storing each edge and its amount unless it completes a four-cycle with three already stored edges.
+Stored and set-aside deficits are exact.
+For each skipped edge $il$, use its three-edge path to obtain a lower estimate $z$ and add a rounded correction,
+\[
+ u=x_{ij}-x_{pj}+x_{pl},\quad
+ z=\max\{0,u-\beta_H\},\quad
+ \widehat x_{il}=z+\delta_{\rm cap}
+ \left\lfloor\frac{x_{il}-z}{\delta_{\rm cap}}\right\rfloor.
+\]
+Every four-cycle outside the set-aside edges has magnitude at most $\beta_H$, so $|u-x_{il}|\le\beta_H$.
+Thus $0\le x_{il}-z\le 2\beta_H$ and rounding the correction down leaves error at most $\min\{2\beta_H,\delta_{\rm cap}\}=b_H$.
+
+The stored graph has no four-cycle, so any two rows have at most one common stored neighbor.
+Its label degrees $d_l$ satisfy $\sum_l\binom{d_l}{2}\le\binom h2$, hence $\sum_l d_l=O(h^{3/2})$ by Cauchy--Schwarz.
+The set-aside edges number at most $\min\{4k,h^2\}\le2h\sqrt k$.
+For $z>0$ one has $\beta_H<u<2L$, so one extra amount $\beta_H/2$ used twice suffices.
+In radix $R=\lceil\sqrt N\rceil$, the integer in the correction is at most $4N^D$ and has at most $2D+3$ digits.
+Record each used amount $aR^q\delta_{\rm cap}$ once, where $a$ is the digit at position $q$.
+Every such amount is at most its deficit, and there are $O(\sqrt k)$ amounts in the class.
+Summing these bounds over the classes gives $O(k^{3/2})$ since $\sum_H h=k$.
+Here $D$ is fixed by the precision choices. The constant digit count fits the polynomial list bound of \cref{cubic:sec5} by increasing the absolute population cutoff after fixing $D$.
+
+(b) On each of the $k$ selected cycles the alternating sum of the supported slacks has absolute value at least $\beta_H/\varsigma$, since all row and column terms cancel.
+Two nonnegative slacks on one side must sum to at least this much, so one is at least $\beta_H/(2\varsigma)\ge b_H/(4\varsigma)$.
+The cycles are edge-disjoint. Apply~\eqref{eq:slack-sum}.
+\end{proof}
+
+\paragraph{Testing the prices.}
+Apply part (a) with $L=4\mu(W)$ in every slot.
+Price the recorded amounts by direct marks as in \cref{phys:s4.6}.
+The two trials may have different clipping levels. Both have the same error bound.
+For fixed grants the true matched-minus-rival advantage is at least the tested upper-table advantage minus $b_H$, since only a decrease of the matched entry hurts this comparison.
+Clipping a rival is conservative and a clipped entry cannot be matched by the tests of \cref{phys:s7.2}.
+Keep the tested assignment and include $b_H$ once in each row's error allowance.
+Use actual scores and credits for final payments and the one-slot test.
+
+\paragraph{Reserving for errors.}
+In \cref{phys:s7.4} use $b_i=b_H$ in class $H$ and mark $K_{\rm tax}\max\{D_i,b_i\}$, where $D_i$ is the diagnosed discrepancy.
+The cap ensures the old-price demand fits the host.
+A signed attainer uses the usual pair and extension.
+If the old price attains instead, either trial may be the source. Keep the other trial for compensation, with no extension, so $R_{i^*}=K_{\rm tax}b_{i^*}$ at the attainer $i^*$.
+On failure the source still has both intact hosts for the removed subpieces.
+On success retain the compensated layout.
+In both cases $b_i\le R_i/K_{\rm tax}$, so the same shortfall, guard and null tests apply.
+
+\paragraph{Payment at a small held tail.}
+For an old-price attainer write $B_i=E_i+c_i+R_i$, with $E_i/B_i\le2e_*$ in every positive row.
+Set $y=b_{i^*}/B_{i^*}$ and $c_0=c_{i^*}/B_{i^*}$, and let $\chi$ be the branch's signed trigger.
+If $y\ge\chi c_0$, then
+\[
+ 1-2e_*\le c_0+K_{\rm tax}y
+ \le (\chi^{-1}+K_{\rm tax})y,
+ \qquad y\ge \chi(1-2e_*)/2,
+\]
+using $K_{\rm tax}\chi\le1$.
+Drop tiny held rates as in the ordinary exchange test.
+Apply part (b) on the full entry graph before any proposed deletions, with $\varsigma=B_{i^*}$.
+Actual grants and credits at private labels are common column additions, and every row of $H$ has this same scale.
+The true support therefore has $k$ distinct slacks at least $y/4$.
+Use \cref{phys:lem3} with these slacks and the tested unspent matching, which is affordable by the ordinary small-tail estimate including $b_i/B_i\le1/K_{\rm tax}$.
+
+If $y<\chi c_0$, attainment gives $R_{i^*}/c_{i^*}<K_{\rm tax}\chi$.
+The share tests of~\eqref{phys:eq11} give $\max\{D_i,b_i\}\le R_i/K_{\rm tax}=O(\chi c_i)$ in every positive row, as needed for the calibrated exit.
+The same estimate applies when a signed attainer leads to~\eqref{phys:eq11}.

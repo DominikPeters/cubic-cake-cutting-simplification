@@ -1,0 +1,969 @@
+\subsection{Physical primitives: ordered pieces, prices, and payments}\label{phys:sec2}
+This section fixes the state maintained by the protocol (bundle labels, the residue, and the comparison graph), the implementation of Robertson--Webb (RW) queries on ordered pieces, and the basic numerical and physical tools of supporting prices (\Cref{phys:s2.1}), fractional divisions with refunds and payments (\Cref{phys:s2.2}), the certificate potential (\Cref{phys:s2.3}), a test for differences of measures (\Cref{phys:s2.4}), and direct rounding (\Cref{phys:s2.5}).
+
+\paragraph{Section dependencies.}
+This section relies only on the price lemmas of \cref{sec:prices} (\cref{lem:prices,lem:raise,lem:payment}) and the entrance tolerance $\tau_0$ of \cref{cubic:sec5}.
+Its tools are used throughout, first in \cref{phys:sec3,phys:sec4} to realize divisions of the population and to close comparisons by payments; in particular \cref{phys:lem3} is Interface~1 of \cref{app:interfaces}, and \cref{phys:s2.3} supplies the certificate potential of \cref{cubic:sec6}.
+
+\paragraph{Queries on ordered pieces.}
+All cuts and evaluations are made on ordered pieces, and each is implemented by RW queries as follows.
+An \emph{ordered piece} is a finite ordered list of disjoint physical intervals, its \emph{components}.
+For each measure used on the piece, store the prefix values at both ends of every component.
+To cut a prefix of a requested value, locate by cumulative sums the component that contains the target.
+If the target is zero, the total value, or a cumulative component value, use an existing endpoint; a recorded cut with the same ordered piece, measure, and target is also reused.
+A strictly interior target costs one ordinary cut query.
+If a legal answer lies beyond the component on a zero-value interval, clip it to the component's end; the requested value is unchanged.
+Evaluating an interval of the ordered piece requires at most two new prefix readings in a measure.
+Restrictions inherit the old endpoint values, and a measure used at a new endpoint first evaluates that endpoint.
+An endpoint is \emph{public} if every active measure has evaluated it.
+The same implementation applies to a measure multiplied by a known step density: split at density changes and divide an interior target by the positive density on its component.
+All intervals use one fixed half-open allocation convention, so endpoints have zero value.
+
+\paragraph{Bundle labels and comparison witnesses.}
+At a stage with $k$ agents, the state consists of $k$ fixed bundles with persistent \emph{labels}, the \emph{residue} $U$ (the unallocated cake, an ordered piece), and the \emph{comparison graph} $G$: the bipartite graph of open agent--label comparisons.
+For an edge $ij$, let $A_{ij}$ be agent $i$'s recorded value of the fixed bundle with label $j$.
+A matching always means a perfect matching in $G$.
+The \emph{row shortfall} of a matching $M$ in row $i$ is
+\[
+\max_{j:ij\in G}A_{ij}-A_{iM(i)}.
+\]
+Put $N=1000k$ and $\tau_k=N^{-12}$, the population-dependent scale and the basic entrance tolerance.
+At the entrance to a stage, some matching (the \emph{entrance matching}) has shortfall at most $\tau_k$ in every positive agent's $U$-normalized units; an agent is \emph{positive} if her value of $U$ is positive.
+The cubic protocol itself uses the finer entrance tolerance $\tau_0\le\tau_k$ of Section~\ref{cubic:sec5}; the coarse bound $\tau_k$ is only a sufficient hypothesis for the physical routines here and does not reset the active tolerance or the depth-dependent sum of shortfalls.
+An agent whose value of $U$ is zero (a \emph{null} agent) holds an actual favorite among her open labels.
+
+To \emph{close} a comparison $ij$, retain a \emph{witness} edge $ih$ whose fixed value exceeds the value of label $j$ by at least agent $i$'s value of all cake that can subsequently be added to $j$ (domination in the sense of Aziz--Mackenzie).
+This comparison between fixed labels persists under reassignment and later additions.
+If $ih$ is later closed, follow its witness; closing times strictly increase, so in a finite execution the chain ends at an open label.
+At a division of the agents, witnesses belong to the agent's own group and cover the entire possible future residue of the competing group, so the groups can continue independently.
+When the residue is empty, assigning each agent a favorite open label is exactly envy-free.
+
+Initially $G$ is complete and all bundles are empty.
+Evaluate all total values, omit agents with total value zero, and assign them empty bundles; if all totals are zero, assign the cake to any agent.
+A singleton receives its fixed bundle and all of its residue.
+
+\subsubsection{Supporting prices and the comparison graph}\label{phys:s2.1}
+This subsection collects what the physical routines need about supporting prices: two quantitative bounds on prices, and the fractional division that is available whenever the comparison graph is not matching-covered.
+We use the notation $a(M)$, $W(a)$, supporting prices, slacks and assignment loss $L_{ij}(a)$ of \cref{sec:prices}.
+
+\emph{Price bounds.}
+The prices constructed in \cref{lem:prices} (maximum walk weights) are the coordinatewise least nonnegative support, since every nonnegative support bounds every walk weight; in particular their minimum is zero.
+The proof of \cref{lem:raise}(a) shows more generally that if an entrance matching has row shortfalls $e_i$, then every optimal row shortfall and every price is at most $\sum_ie_i$; when every $e_i\le t$ we use the loose bound $k^3t$ on the total price.
+Raising every entry of assignment loss at least $h$ by $h/k$ keeps an original optimum optimal and gives slack at least $h/k$ on every designated edge, with total price at most $k^3(t+h/k)$ (\cref{lem:raise}(b)).
+
+\emph{The component division.}
+A graph is \emph{matching-covered} if it is connected and every edge belongs to a perfect matching~\citep{CLM99}.
+For a bipartite graph with a perfect matching, this is equivalent to strong connectivity after contracting the matching: the difference of two perfect matchings places every usable edge on a directed cycle, and rotating a matching along such a cycle proves the converse.
+If there are several strongly connected components, every matching stays within them, and the components can be separated by prices as follows.
+Rank the components $0,\dots,k-1$ so that ranks decrease along every arc between components, and increase each column price by its component's rank times $N^{-4}$.
+Every comparison between components now favors the matched label by at least $N^{-4}$, while all within-component comparisons remain supported.
+A common further addition to all column prices yields a fractional division in the sense of \cref{phys:s2.2}, whose groups are the components, with constant unallocated rate $kN^{-5}$ and margin parameter $N^{-5}$; we call it the \emph{component division}.
+The prices fit when the input shortfall is at most $N^{-12}$.
+Keep the input matching for the separate unspent allocation described in \cref{phys:s2.2}.
+
+\subsubsection{Fractional plans, refunds, and payments}\label{phys:s2.2}
+Every division of the population is first proposed as a \emph{fractional division}: a plan of rates on the unallocated piece under which the groups are separated by a margin; Section~\ref{phys:sec3} turns it into physical pieces.
+This subsection defines the format, derives such a plan from a measured difference between agents (\cref{phys:lem1}), and proves the lemmas that pay for removed cake (\cref{phys:lem2}) and for closed comparisons (\cref{phys:lem3}).
+
+A \emph{fractional division} on an unallocated piece $B$ specifies nonnegative recorded step rates $f_j$, one per label, with constant unallocated rate
+\[
+S=1-\sum_j f_j.
+\]
+It also specifies a matching and a partition of the matched pairs into groups.
+These data satisfy the \emph{spare-rate and margin condition} for some $\beta$ with $S\geq\beta>0$, the \emph{margin parameter}: in each positive agent's $B$-normalized units, the planned shortfall inside her group is at most $\tau_k\beta$, and the planned advantage over every open outside label is at least $4\beta$.
+A null agent holds an actual favorite.
+The positive groups and any frozen null agents form a proper division of the population.
+
+The construction in Section~\ref{phys:sec3} also accepts a separate \emph{unspent allocation}, a fallback used if the current plan must be replaced.
+It consists of an input matching and a bounded list of promised rates on the same piece; after these rates, the shortfalls of the matching are bounded relative to the remaining value.
+
+\begin{lemma}[A measured difference gives a division]\label{phys:lem1}
+Suppose $B$ has positive value in every row and the fixed table has supporting prices of sum at most $1/4$.
+Let $Q:B\to[0,1]$ be a recorded step function.
+If its normalized means have a positive gap $g$ between consecutive values, there is a fractional division across that gap with margin parameter $\beta=g/(1000k)$ and unallocated rate $2\beta$.
+\end{lemma}
+\begin{proof}
+This is \cref{lem:measured} in the present format.
+The two groups are the two sides of the gap, each agent with her matched label, and the rates are those constructed in the proof of \cref{lem:measured} from the supporting prices $p_j$.
+They are nonnegative and sum to $1-2\beta$, so the unallocated rate is $2\beta$.
+Inside each group they differ only by the supporting prices, so the matching is supported there, with zero planned shortfall; across the gap every agent's matched label has advantage more than $4\beta$.
+This is the spare-rate and margin condition with margin parameter $\beta$.
+\end{proof}
+
+To apply the lemma from a range rather than a gap, note that a positive range $r$ of normalized means always contains a consecutive gap of size at least $r/(k-1)$, since there are at most $k-1$ consecutive gaps.
+
+\paragraph{Effective measures on a piece with promised rates.}
+A plan may have to be made on a piece $B$ where some rates are already promised; we then plan in the measures that remain after the promises.
+Suppose promised rates $a_j$ on $B$ leave the remaining density and remaining totals
+\[
+w=1-\sum_j a_j\geq w_*>0,
+\qquad U_i=\int_B w\,dv_i.
+\]
+To compare the ratios $v_i(D)/U_i$ for a recorded part $D$, use the statistic $w_*\mathbf1_D/w$ in the effective measures $w\,dv_i$.
+A plan $f_j$ in these measures with unallocated rate $T$ gives physical rates
+\[
+a_j+wf_j+(w-w_*)T/k.
+\]
+They leave the constant rate $w_*T$, since the last term distributes the excess unallocated density equally among all labels; being common to all labels, it does not change comparisons.
+The pointwise bounds on $w$ give
+\[
+w_*v_i(B)\leq U_i\leq v_i(B).
+\]
+Consequently, if the effective plan has cross advantage at least $4bU_i$ and internal error at most $\tau_k w_*bU_i$ in row $i$, then in $B$-normalized units its cross advantage is at least $4w_*b$ and its internal error at most $\tau_kw_*b$; that is, the physical plan has margin parameter $w_*b$.
+A sufficiently finer effective error suffices for an inexact plan.
+
+\paragraph{Null rows on the effective piece.}
+If some agents are null on the effective piece, freeze their actual favorite assignments.
+On the positive labels, an input matching with shortfall at most $1/(100k^3)$ in effective units can be rematched with loss at most $1/(100k^2)$ in each row, by the sum-of-shortfalls bound, and supporting the optimum costs less than $1/4$.
+Give each positive label a further rate $1/(8k)$ to protect it against null labels.
+Positive spare remains, and null agents see all new changes as zero.
+If both kinds occur, this is a proper division, with the original matching and promises retained as the unspent allocation.
+If all rows are null, distribute the piece arbitrarily in the favorite matching.
+
+\begin{lemma}[Refunding two removed pieces]\label{phys:lem2}
+Let $R,Q$ be disjoint intervals in distinct intact movable pieces.
+Let $p\in[0,1/2]$ be the fraction already promised on a disjoint ordered piece $C$, so the available fraction is $1-p\geq1/2$.
+Put
+\[
+R_i=v_i(R),\quad Q_i=v_i(Q),\quad c_i=v_i(C),\quad
+D_i=(1-p)c_i+R_i+Q_i,
+\]
+the values of the three pieces and of their available union.
+Let $w_0\in(0,1]$ be a cut weight.
+Suppose $Q_i=w_0R_i>0$ for an attaining agent (the cut target, with positive attaining value), and that the proportionality test fails for another agent:
+\[
+|Q_i-w_0R_i|>\theta(c_i+R_i+Q_i),
+\]
+where $\theta\in(0,1]$.
+Then the two intervals can be removed and fractionally refunded without increasing the matching's shortfall beyond the cost of moving their intact containing pieces, and the fraction $\Delta$ left on the available union satisfies $\Delta\geq\theta/2$.
+
+If an earlier piece has unspent value $s_i$, put $U_i=s_i+\Delta D_i$ (the total effective value), and fix a threshold $d_*\in(0,1/2]$.
+If some positive row has $\Delta D_i/U_i\geq d_*$ (the new available union contributes substantially), then one of the three statistics corresponding to that union, $R$, and $Q$ has normalized range at least $d_*\theta/8$ on the effective piece.
+Otherwise every positive effective row satisfies $D_i\leq2d_*s_i/\Delta$.
+\end{lemma}
+\begin{proof}
+On rows with $D_i>0$, let $x_i=R_i/D_i$ and $y_i=Q_i/D_i$ be the shares of the two removed intervals in the available union, and write $\operatorname{osc}$ for the range over these rows.
+Then $\operatorname{osc}(y-w_0x)>\theta$, since the attaining row has value zero and the failed test has absolute normalized value greater than $\theta$.
+By the triangle inequality and $w_0\le1$, one of $x,y$ has range at least $\theta/2$.
+Move the intact containing pieces to the matched labels of respective minimizers of $x,y$, using distinct positions if these labels coincide.
+Remove $R,Q$ and give those labels rates $\min x,\min y$ on the piece of density $1-p$ on $C$ and density one on $R,Q$.
+Every competing label weakly loses value, while its holder loses nothing in her row; rows null on this piece see no change.
+Since $x_i+y_i\leq1$, the spare
+\[
+\Delta=1-\min x-\min y
+\]
+left after the two refunds is at least the larger coordinate range (evaluate the preceding inequality at a maximizer of either coordinate).
+This proves the first assertion.
+
+Let $z_i=\Delta D_i/U_i$ be the share contributed by the new available union.
+The three effective shares are $z_i,z_ix_i,z_iy_i$, with the products zero on null rows.
+If $z$ has range less than $d_*\theta/8$ and a value at least $d_*$, every value exceeds $d_*/2$ (as $\theta\le1$).
+Multiplying the coordinate of range at least $\theta/2$ by $z$ then retains range at least
+\[
+d_*\theta/4-\operatorname{osc}z\geq d_*\theta/8.
+\]
+If instead all $z_i<d_*$, substitute $U_i$ into $z_i$ to get $\Delta D_i=z_i(s_i+\Delta D_i)$; solving for $D_i$ and using $d_*\le1/2$ gives the stated bound.
+\end{proof}
+
+\begin{lemma}[Paying for removed comparisons]\label{phys:lem3}
+On a recorded positive piece $B$, suppose a matching has supporting prices of sum at most $1/4$ and designated edges have supported slack at least $h>0$.
+Suppose also that its unspent allocation has shortfall on $B$ within the allowance of \cref{cubic:sec5}.
+No relation between this tolerance and $h$, or the parameters $b$ and $e$ of the proof, is required: closing depends only on the supporting prices and the readings, and the unspent allocation is used only if a reading fails.
+With one evaluation per remaining incidence and $O(k)$ other queries, the protocol either certifies the closing of the designated comparisons and leaves a positive tail, or finds a measured division on the unaltered piece.
+In the first case the next matching has any prescribed positive residue-relative shortfall tolerance $\tau'$.
+\end{lemma}
+\begin{proof}
+This is the proof of \cref{lem:payment} with $\kappa=h$: cut in the reference measure one grant per label and a tail of reference value $b$, and compare every reading with its reference value to tolerance $e$.
+We add two remarks on the successful case and treat the failing case.
+First, for a list of $J$ recorded runs put a largest reference run last and take $b=\min\{h/40,1/40,1/(2J)\}$ so the tail fits. Use $e=\min\{\tau',1\}b/10$.
+The failed-reading gap is therefore inverse-polynomial for the polynomial run counts and inverse-power thresholds of \cref{cubic:sec5}.
+Second, on success a designated rival trails by at least $h-2e\ge40b-b/5>30(b+e)$, thirty times the largest possible tail value.
+If a reading fails, the indicator of the discrepant piece has normalized range more than $e$ on $B$.
+The unspent matching is supported by \cref{phys:s2.1}, so \cref{phys:lem1} gives a division of the unaltered piece, keeping that unspent allocation.
+\end{proof}
+
+\subsubsection{Counting progress in the comparison graph}\label{phys:s2.3}
+A stage that closes only a few comparisons still makes progress if it destroys a constant fraction of the certificates defined here, whose count serves as a potential.
+
+A \emph{certificate} in a matching-covered graph consists of a perfect matching and a spanning matching-covered subgraph containing it with at most $2(k-1)$ additional edges; an in-tree and an out-tree after contraction provide one.
+Every edge of a certificate extends to a matching within the certificate.
+If two such matchings differ in weight by $z$, the supported-slack identity gives an edge of the worse matching with assignment loss at least $z/k$ in the whole graph.
+Since a certificate is specified by $O(k)$ edges, there are at most $\exp(O(k\log(2k)))$ certificates.
+Closing edges can only destroy certificates.
+
+If a matching-covered parent divides into matching-covered descendants, the product of the descendants' certificate counts is at most the parent's count.
+To see this, choose a certificate in each descendant (its single matched edge for a singleton).
+Contract their union matching in the old graph and then contract each descendant.
+Add one in-tree and one out-tree of this strongly connected quotient, with prescribed original arcs; for $t$ descendants these add at most $2(t-1)$ edges.
+The union is a parent certificate, and restricting to the descendants recovers the original tuple, proving injectivity.
+The same injection applies to the first matching-covered descendants reached through intermediate graphs that are not matching-covered.
+
+Across a phase beginning with $K$ agents, at most $O(K\log(2K))$ verified constant-factor decreases in certificate count can occur: the logarithms of counts add at divisions, have initial total of that order, and decrease by a constant at each such step.
+This potential applies to the actual sequence of closings, since a proposed closing enters the count only after its witnesses have been checked.
+
+\subsubsection{Detecting differences of measures}\label{phys:s2.4}
+When two measures rank two interval lists differently, the following test extracts a pair of \emph{equal-reference} intervals for the exchanges of \cref{phys:sec4}.
+
+\begin{lemma}[Intervals of equal reference value]\label{phys:lem4}
+Let $\mu,v$ be two measures on a recorded ordered piece.
+Let $L,R$ be finite interval lists, with multiplicities and $t$ terms in total, such that $\mu(L)\geq\mu(R)$ (the reference comparison) and $v(R)>v(L)$ (the opposing true comparison).
+Then $O(t+1)$ queries find two disjoint intervals of equal $\mu$-value whose $v$-values differ by at least $(v(R)-v(L))/(6t+4)$.
+\end{lemma}
+\begin{proof}
+Pair every adverse zero-reference interval with the empty interval and discard favorable zero-reference terms.
+Trim excess reference mass from the favorable list; this can only increase the adverse true-value excess.
+Align the ordered lists at successive prefix boundaries in reference units; each new boundary needs at most one cut and one evaluation.
+This gives at most $3t+2$ pairs, including zero terms, whose summed adverse excess is at least the original excess; choose one attaining the average and cancel its overlap.
+In the containment case the at most two remaining components are reference-null, so use the larger against the empty interval; otherwise both differences are ordinary intervals.
+The cancellation loses at most a factor two.
+\end{proof}
+
+\paragraph{Comparison with a spare.}
+The two intervals (\emph{arms}) returned by \cref{phys:lem4} may lie in the same containing piece, whereas callers often need them in distinct containing pieces.
+Separating them is an additional step with its own factor two, not included in the bounds of \cref{phys:lem4}.
+Suppose two disjoint intervals of equal reference mass and $v$-difference $\delta$ lie in one parent piece; each then has at most half the parent's reference mass.
+Compare both with one prefix of the same reference mass in a distinct spare piece (an empty mate for reference mass zero).
+The prefix fits even when the comparison reference $\mu$ differs from the stock cutter.
+By the entrance checks in \cref{phys:s4.2}, the spare has $\mu$-mass at least $F-\delta_{\rm raw}$ and the working slot has $\mu$-mass at most $F+\delta_{\rm raw}<2(F-\delta_{\rm raw})$.
+By the triangle inequality one of the two comparisons has $v$-difference at least $\delta/2$.
+In particular, \cref{phys:lem4} followed by this step gives $v$-difference at least $(v(R)-v(L))/(12t+8)$.
+
+\subsubsection{Direct rounding}\label{phys:s2.5}
+Direct rounding turns fractional rates into an actual assignment of the piece while preserving a prescribed list of moments up to a small error.
+It evaluates every new endpoint in all $k$ measures, so it is the general but expensive tool; Section~\ref{phys:s3.1} gives a cheaper variant for few representative measures.
+
+\begin{lemma}[Preserving moments to prescribed accuracy]\label{phys:lem5}
+On a recorded ordered piece, let nonnegative step rates to finitely many recipients sum to one.
+Prescribe a positive integer number $D$ of moments, each a rate times a recorded weight in $[0,1]$, integrated in one of $k$ normalized measures.
+For any accuracy $\epsilon\in(0,1)$, an assignment of the piece to the recipients with error at most $\epsilon$ in every moment uses $O(kD\log(2kD/\epsilon))$ queries.
+Null measures impose zero requirements.
+\end{lemma}
+\begin{proof}
+On the recorded cells, move to a vertex of the polytope preserving all moments and cell sums, and freeze each cell with a single recipient.
+The rank bound on positive variables leaves at most $D$ fractional cells.
+Bisect each by the weighted median of the agents' half-value marks, weighting a mark by that measure's value of the cell.
+Each side has at most three quarters of the total parent mass, since at least half of the weight values that side at most half as much.
+The children inherit their rates, their endpoints are evaluated, and any zero-mass cell is assigned immediately.
+Repeat the vertex operation and bisection.
+After $t$ rounds and a final vertex operation, at most $D$ fractional cells remain, with total mass across all rows at most $Dk(3/4)^t$.
+Choose $t$ so that this is at most $\epsilon$ and assign the remaining cells arbitrarily; since all moment weights lie in $[0,1]$, the moment errors are at most this remaining mass.
+\end{proof}
+
+\subsection{Rounding a fractional division into physical pieces}\label{phys:sec3}
+This section turns a fractional division into a physical one.
+We first describe rounding with few representative measures (\Cref{phys:s3.1}) and an approximate complete allocation for many distinct measured values (\Cref{phys:s3.2}); we then build a measured division with many agents on both sides (\Cref{phys:s3.3}) and compile a general fractional division (\Cref{phys:s3.4}), charging the costs to departing agents as in \cref{cubic:sec6}.
+
+\paragraph{Section dependencies.}
+The local costs use \cref{phys:sec2} and are summed in \cref{cubic:sec6}.
+It realizes the outermost divisions of \cref{phys:s7.1}, and is used by \cref{cubic:sec5}, which modifies it in four places, each flagged below where it applies.
+
+\subsubsection{Rounding with representative measures}\label{phys:s3.1}
+This subsection rounds step rates $f_1,\ldots,f_m$ into disjoint pieces, one recipient at a time, so that in $U$-normalized units every ordinary row receives every planned value up to an accuracy $\eta$ and every designated row up to a finer accuracy $\delta$.
+To save queries, the fine cuts are read only by one representative of each class of rows; public tests then either confirm the other rows or produce a prefix on which a row differs measurably from its representative, which refines the classes.
+\Cref{cubic:sec5} (paragraph \emph{Rounding exceptional labels first}) modifies this procedure when exceptional labels are present.
+
+Let $m=O(k)$ be the number of recipients, called \emph{colors} during rounding, with recorded step rates $f_1,\ldots,f_m$ summing to one, and let $d_0$ bound the dimension of their span.
+Fix an ordinary accuracy $\eta>0$ and a designated-row accuracy $\delta\in(0,\eta]$.
+Partition the ordinary rows into classes and keep one \emph{representative valuation} per class; designated rows impose their finer requirements separately.
+Throughout all attempts, normalize each row once by $v_i(U)$; a test prefix is an initial segment of $U$ in its original order, read at its endpoint in every row.
+
+For a next color $c$ in the remaining set $J$, let $C$ be the remaining cake and put
+\[
+F_J=\sum_{j\in J}f_j,\qquad p=f_c/F_J,\qquad
+h_j=f_j/F_{J\setminus\{c\}}\quad(j\in J\setminus\{c\}),
+\]
+the remaining rate, the next conditional fraction, and the subsequent conditional rates.
+At a zero denominator use equal fractions among the relevant colors; where the remaining total rate is positive but the last denominator is zero, $p=1$.
+Consequently
+\[
+(1-p)h_j=f_j/F_J,
+\]
+directly on positive denominators and by the equal-fraction convention on zero denominators.
+The last color takes the remaining cake.
+Choose a basis from $\{1,h_j:j\ne c\}$ in which every member has coefficients of absolute value at most one: take independent atom rows and select columns maximizing the absolute determinant of a square minor on those rows; Cramer's rule, after replacing one column, gives the coefficient bound.
+Including extensions at zero denominators and the constant, there are at most $d_0+2$ basis functions.
+
+For the next assigned piece $Y\subseteq C$, impose the moments of $g(\mathbf1_Y-p)$ for the basis functions $g$.
+A moment error $e$ changes every surviving conditional target by at most $(d_0+2)e$, since its rate on $C\setminus Y$ is $h_j$; the constant also controls assigned mass.
+Errors add across the $m$ colors, so the ordinary and designated tests use
+\[
+e_o=\frac{\eta}{2m(d_0+2)},\qquad e_f=\frac{\delta}{2m(d_0+2)}.
+\]
+
+\begin{lemma}[Few changes of color with prescribed moments]\label{phys:lem6}
+Let $d$ be a positive integer.
+On each of finitely many coarse intervals, a fixed distribution chooses among finitely many allowed colors, and each color has an integrable vector density in $\mathbb R^d$.
+There is an integral assignment of allowed colors with the same vector integral and at most $2d$ changes of color strictly inside the coarse intervals.
+\end{lemma}
+\begin{proof}
+We use the following consequence of the Borsuk--Ulam theorem: an integrable vector density $f$ on one interval has a zero alternating-sign integral with at most $d$ sign changes.
+For $x=(x_0,\ldots,x_d)\in S^d$, partition the interval into $d+1$ successive lengths proportional to $x_0^2,\ldots,x_d^2$ with signs $\operatorname{sign}(x_0),\ldots,\operatorname{sign}(x_d)$.
+The signed integral is continuous and odd, including when one length vanishes, so it has a zero.
+
+Suppose first that all probabilities have a common dyadic denominator $M=2^s$, $s\ge0$.
+Form $M$ assignments constant on the coarse intervals, using each color its prescribed number of times on each interval; their vector sum is $M$ times the target.
+To divide a pool of $2u$ assignments into two pools of $u$, pair the assignments and concatenate $u$ copies of the ordered piece, using density $f_A-f_B$ on the copy for a pair $(A,B)$.
+At a positive sign send $A$ to the first pool and $B$ to the second, and reverse them at a negative sign; the two pool sums are equal.
+Inherited switches across the two pools cost no more than their previous total, and each sign change adds at most two switches.
+Continuing to singleton pools, every resulting assignment has the target vector and their total number of switches is at most $2d(M-1)$, so one has at most $2d$ switches.
+
+For general probabilities, approximate them by dyadic probabilities using only allowed colors, and pass to a subsequence with fixed color patterns and convergent switch positions.
+The integrals converge by continuity in endpoints, and zero-length runs can be omitted.
+In the application below the surrogate data are constant on grid cells, so a suitable assignment can be found by finite enumeration of color patterns and switch cells followed by solving the resulting linear equations and inequalities.
+\end{proof}
+
+\begin{lemma}[Rounding in private blocks]\label{phys:lemblock}
+On recorded cells of an ordered piece, let nonnegative step rates to finitely many colors sum to one, and prescribe $D\ge1$ moments, each integrating one color's rate against a weight in $[0,1]$ that is constant on cells, in one normalized measure (its \emph{row}).
+Suppose each color's moments use at most $s$ rows, $R$ rows occur in all, and their cell values are recorded.
+For integers $a,\ell\ge1$, one can assign every point to a color of positive rate there, with error at most $DR(3/4)^{a\ell}$ in every moment, using $O(a(kD+sD2^\ell))$ queries; only $O(aD)$ new endpoints are evaluated in all $k$ rows.
+\end{lemma}
+\begin{proof}
+Move to a vertex of the polytope of cell-wise fractions of the colors positive on each cell, preserving all moments and cell sums; by rank at most $D$ cells are fractional, with at most $2D$ positive cell--color incidences on them.
+Freeze integral cells, and on every descendant of a fractional cell allow only the colors positive on that cell; the \emph{active rows} of a cell are the rows of its allowed colors, so they only shrink.
+A \emph{block} bisects each fractional cell privately for $\ell$ levels: cut at a weighted median of the half-value marks of the active rows, with weights their values of the cell, and evaluate the cut in these rows only; a child of zero active mass is not cut further.
+As in Lemma~\ref{phys:lem5}, each child has at most three quarters of its parent's total active mass, for every legal answer.
+Give each row on each leaf the constant density equal to its measured value, keeping rates and weights.
+Lemma~\ref{phys:lem6} with $d=D$ gives an assignment of allowed colors with the same surrogate moments and at most $2D$ changes of color inside the fractional cells.
+Freeze each run of whole leaves of one color, and on a switch leaf take each color's surrogate fraction as its constant rate; since weights are constant on cells and leaf values are measured, all moments are preserved.
+Only run boundaries and switch-leaf endpoints, $O(D)$ per block, are evaluated in all rows.
+The next vertex operation acts on the at most $2D$ switch leaves and again leaves at most $D$ fractional cells.
+After $a$ blocks and a final vertex operation each fractional cell has total active mass at most $R(3/4)^{a\ell}$; assign these at most $D$ cells to allowed colors arbitrarily.
+A color is allowed only where its rows are active, so every moment changes by at most $DR(3/4)^{a\ell}$.
+In a block, a level costs $O(\mathrm{act}(C))$ queries for each copy of a cell $C$, where $\mathrm{act}(C)$ is its number of active rows, hence $O(sD2^\ell)$ over all levels since $\sum_C\mathrm{act}(C)\le2sD$; the public endpoints cost $O(kD)$.
+\end{proof}
+
+\emph{Cutting one color.}
+Let $R$ be the number of current representatives, counting designated rows separately.
+For one color impose $D=O((d_0+2)R)$ moment equations (at most $d_0+2$ basis moments per representative).
+Apply Lemma~\ref{phys:lemblock}, with the assigned piece $Y$ and its complement as the two colors, $s=R$,
+\[
+\ell=\max\{1,\lfloor(\log_2 k)/100\rfloor\},
+\]
+and the least number $b$ of blocks with $DR(3/4)^{b\ell}\le e_f/4$.
+The lemma publishes only $O(D)$ endpoints per block, each a switch or the end of an original fractional cell.
+A block costs $O(kD+RD2^\ell)$ queries, hence $O((d_0+2)kR)$ in the low-rank branch $R<k^{0.95}$; the choice of $\ell$ makes the second term at most a constant multiple of the first.
+
+\emph{Testing the other rows.}
+Test every moment using the public readings.
+A failed ordinary row differs from its representative by at least $e_o/2$ on one test.
+The test integrates a step function of magnitude at most one on at most $M$ logical atoms of the original ordered piece, so summation by parts bounds the difference by $2M$ times the largest prefix-value difference, and some prefix differs by at least $e_o/(4M)$.
+Evaluate it in every row and refine the classes at the midpoint of an empty gap between the two values, of width at least $e_o/(4Mk)$.
+Repeat on the same remaining cake; accepted colors remain fixed.
+Since each failure refines the original partition, at most $k-1$ failures occur across all attempts on the original unallocated piece.
+
+It remains to bound the number $M$ of logical atoms, which controls the width of the separating gap.
+The \emph{entrance count} is the number of maximal intervals of the ordered piece on which all entering rates and weights are constant.
+Inherited physical component seams inside such an interval are not atoms, and their prefix readings are already recorded.
+The entering rates are built in the current phase from the grid cells of Lemma~\ref{phys:lem7}, the $O(H+1)$ density and refund regions, and at most $k-1$ prefix breakpoints of a statistic (Section~\ref{phys:s8.1}), so the entrance count is at most $N^{O(1)}$ with $N=1000k$.
+There are $O(k)$ successful cuts per attempt and $O(\log(2k))$ attempts in the budget doubling of Section~\ref{phys:s3.4}.
+Hence $M$ is at most the entrance count plus $O((d_0+2)(b+1)k^2\log(2k))$; old component seams where the functions do not change are not counted.
+Fix a sufficiently large absolute integer $L_0$ and put $P_0=L_0(k+2)$, the scale used in the compiler of Section~\ref{phys:s3.4}.
+If the atom count is a fixed power of $k$, an absolute exponent $a_0$ ensures that every separating prefix gap is at least $\eta/P_0^{a_0}$.
+
+\subsubsection{Complete approximate allocation with fixed labels}\label{phys:s3.2}
+\Cref{phys:lem7} allocates an entire unallocated piece to the fixed labels with $o(k^3)$ queries, while a matching stays envy-free up to an inverse-polynomial error of any prescribed exponent.
+The measured division of Section~\ref{phys:s3.3} uses it to dispose of all cake except a small reserve.
+\Cref{cubic:sec5} (paragraph \emph{The reserve grid in approximate allocation}) modifies the recursive call of the lemma.
+
+\begin{lemma}[Approximation with variable precision]\label{phys:lem7}
+Consider at most $k$ positive agents and a recorded unallocated piece $U$.
+Suppose the fixed labels have a remaining matching with shortfall at most $3(1000k)^{-8}v_i(U)$ in every row.
+For every $b>0$ there is a deterministic complete allocation of $U$ to the labels and a remaining matching with shortfall at most $k^{-b}v_i(U)$ against the original remaining incidences.
+For sufficiently large $k$ it uses
+\[
+k^{11/4+1/100}\log(2k)\exp(O(b+1))
+\]
+individual queries.
+The shortfall hypothesis may be replaced by the supporting-price condition stated in the proof under \emph{One allocation round} (the \emph{alternative entrance condition}).
+If $b\ge3$ and $k\ge2$, then in the final matching every positive agent's label exceeds her original largest open fixed value by at least $v_i(U)/(2k)$ in her valuation.
+\end{lemma}
+\begin{proof}
+We first cut $U$ into a grid of cells whose prices in an equal-budget market equilibrium are all small.
+One allocation round then gives each label whole cells of nearly its requested total price and sets aside a reserve $R$ and a leftover $L$ of small value.
+Finally the supporting prices are maintained on the reserve, so the round can be repeated on $R$ and on $L$, and the error contracts geometrically with the depth of this recursion.
+
+\par\smallskip\noindent\textbf{A grid of bounded prices.}\enspace
+For finitely many measured cells, consider the divisible equal-budget market with one unit of budget per positive agent.
+Let $u_i$ be agent $i$'s utility in a divisible assignment, and maximize $\sum_i\log u_i$ over feasible positive utilities.
+The first-order price of a cell $P$ is
+\[
+p_P=\max_i v_i(P)/u_i.
+\]
+The first-order conditions allocate a cell only to maximizing agents, and summing the ratios of an agent's allocated values to $u_i$ shows that each spends one; conversely, these conditions suffice by concavity.
+The values can be found by finite enumeration of supports.
+In each connected support component, the tightness equations $u_ip_P=v_i(P)$ on its edges fix all utility and price ratios up to a single scale, and the budget equation says that the total price of its goods equals its number of agents.
+Test the remaining inequalities and the feasibility of the expenditure flow.
+Material of price zero has zero value to all participating agents and can be assigned to any label.
+Moreover $u_i\geq v_i(U)/k$, since agent $i$ values each of the at most $k$ equilibrium bundles at most $u_i$ and they cover $U$.
+
+For a requested price cap $P\in(0,1/2)$, an ordered grid with every market price at most $P$ can be formed with $O(k^2\log(2k)/P)$ queries.
+Normalize raw totals to one and add an exclusive virtual good of value $1/k$ for each agent, and let $w_i$ be the current augmented-market utilities.
+At an append step, end the next cell at the earliest mark of value $Pw_i/2$, or append the whole suffix if no such mark is feasible; remaining values are known from the last recorded endpoint.
+The attaining agent could take the new cell in addition to her former bundle, so the logarithmic objective increases by at least $\log(1+P/2)$.
+Utilities remain between $1/k$ and $1+1/k$ (by the virtual endowment and the normalized total value), which bounds the number of appended cells and gives the query cost.
+
+Adding a good cannot reduce an augmented equilibrium utility.
+Otherwise let $r>1$ be the largest old-to-new utility ratio and $D$ its attaining agents.
+By the price formula and the maximality of $r$, all old goods they consumed cost at least $r$ times their former prices and can be bought at the new prices only by agents in $D$; their total price would exceed the combined budget of $D$, a contradiction.
+Consequently every real cell's final augmented price is at most $P/2$.
+
+Compare the final augmented utilities $w_i$ to the pure utilities $u_i$, and take the agents attaining their largest ratio $r$.
+Every real good they consumed in the augmented market can be bought in the pure market only by these agents and costs at least $r$ times its augmented price.
+The virtual-good expenditure of row $i$ is $1/(kw_i)$, so the budget comparison gives
+\[
+r\leq1+\max_i\frac1{ku_i}\leq2,
+\]
+the first inequality accounting for the removed virtual-good spending and the second using $u_i\ge v_i(U)/k$ with normalized totals.
+Thus pure prices are at most $P$.
+Positive rescaling of individual rows does not change these prices.
+
+Assign whole cells only to maximizing agents while keeping each agent's stack price $g_i$ in $[1-P,1+P]$.
+To do so, sort each agent's fractions in decreasing item price and divide their total count into unit bins, adding dummy items of price zero to fill final bins.
+By Hall's theorem the fractional incidence graph admits a perfect matching of items to bins; assign an item to the agent owning its matched bin.
+Within one agent, each bin's price spread is bounded by the difference of consecutive bin-boundary prices; these spreads telescope to at most $P$, bounding the difference from fractional expenditure one.
+
+\par\smallskip\noindent\textbf{One allocation round.}\enspace
+Keep the original parameter $k$ throughout this recursion, including calls with fewer positive agents, and set the precision and size parameters
+\[
+a=10^{-5}k^{-1/100},\quad B=k^{1/4},\quad
+s=\frac{a}{10^4B^2},\quad P=\frac{a}{10^6B\sqrt{k}},\quad
+\gamma=\frac{a}{10^6k^{10}}.
+\]
+At each node, support the current fixed-label matching by prices $q_j$ of minimum zero and range at most $a/20$, measured in the utilities $u_i$ of its price grid; this is the alternative entrance condition.
+The hypothesis of the lemma implies it: by $u_i\ge v_i(U)/k$, the normalized deficits sum to at most $3k^2(1000k)^{-8}$ in these units, and Section~\ref{phys:s2.1} supplies the support.
+
+Choose a first reserve $R$ before the new allocations.
+Regard every stack as a circle in price units, choose an arc of length $ag_i$, and retain each whole cell whose price midpoint lies in it; its price differs from $ag_i$ by at most $2P$, hence lies between $a/2$ and $2a$.
+Choose offsets so that every agent $h$ values their union $R$ at most $20a\log(2k+2)v_h(U)$.
+For existence, choose offsets independently and uniformly: the expected reserved value in row $h$ is $av_h(U)$, and one stack contributes at most $2au_h$.
+For independent variables $Y_j\in[0,A]$, $A>0$, bounding each exponential by its chord on $[0,1]$ and multiplying expectations gives
+\[
+\mathbb E\exp\left(\sum_jY_j/A\right)
+\leq\exp\left((e-1)\sum_j\mathbb E Y_j/A\right).
+\]
+Markov's inequality and a union bound over rows give the desired common choice, using $u_h\leq v_h(U)$ (agent $h$'s equilibrium allocation lies in $U$).
+Enumerate the finitely many midpoint patterns to choose it deterministically.
+
+Build a price grid on $R$ with the same cap, with each old stack's entitlement a union of grid cells.
+Order the piece by old stack and force a seam at each change; these recorded endpoints add only $O(k^2)$ queries, while the append analysis counts all other endpoints.
+Let $u_i^*$ be the new utilities and $r_i=u_i/u_i^*$.
+Each agent's original entitlement in $R$ has own value at least $(a/2)u_i$, the entitlements are disjoint, and their new total price is at most $k$; lower-bounding the price of each entitlement by its own value divided by $u_i^*$ and summing,
+\[
+\sum_i r_i\leq2k/a.
+\]
+In particular $R$ is positive in every row.
+
+For label $M(i)$, request expenditure $1-4a+q_{M(i)}+b_i$ in stack $i$ outside $R$, with expenditure bonus $b_i=sr_i$ in the smaller-ratio branch $r_i\leq B$ and the capped bonus $b_i=sB+3P$ otherwise.
+The requests fit because $2P\leq a/10^5$ and $sB+3P\leq a/10^3$.
+Use a translated price arc.
+In the smaller-ratio branch, take cells with midpoints in the arc, and let $d_i$ be its expenditure minus $1-4a+q_{M(i)}$; the midpoint error gives $|d_i-sr_i|\leq2P$.
+In the larger-ratio branch, use the exact fractions intersected by the arc, with at most two fractional cells, so $d_i=sB+3P$ exactly; this is the largest spending deviation.
+By the bound on $\sum_ir_i$ there are at most $2k/(aB)$ such agents.
+
+Let $L$ be the unused cake outside $R$.
+Choose offsets so that its provisional value in row $h$ is at most $100a\log(2k+2)v_h(U)$.
+Every stack's unused price is between $a$ and $6a$, and its price outside $R$ is at least $1-3a$.
+Under independent uniform rotations the expected unused value is at most $10av_h(U)$, with at most $6au_h$ from one stack, and the preceding exponential argument applies.
+Between consecutive price events, each fractional boundary contribution is affine in its offset, so enumerate such intervals and solve finite linear feasibility problems for the simultaneous bounds.
+
+Realize every fractional boundary cell by Lemma~\ref{phys:lem5} with two colors, normalized separately on the cell, with per-row error at most $\gamma$ times that row's cell value; a null row imposes no condition.
+Each split cell costs $O(k^2\log(k/\gamma))$ queries.
+Since each boundary cell has price at most $P$, the error per label in observer $h$ is at most $2\gamma Pu_h$ and the total increase in unused value is at most $2k\gamma Pu_h$.
+Thus both $R$ and $L$ have value at most $\lambda v_h(U)$ in every row, where
+\[
+\lambda=150a\log(2k+2)
+\]
+absorbs the reserve and rounding bounds.
+
+\par\smallskip\noindent\textbf{Maintaining the supporting prices on the reserve.}\enspace
+Let $A'$ be the actual fixed table after the new allocations, and transfer each spending deviation to its label: $d(M(i))=d_i$.
+By the maximizing property of each stack and the rounding error, every addition to label $j$ has value in row $h$ at most
+\[
+u_h\bigl(1-4a+q_j+d(j)+2\gamma P\bigr),
+\]
+and its holder has the corresponding lower bound with $-2\gamma P$.
+Let $\Phi(x)=x^2/(2s)$ be the quadratic correction applied to a column's spending deviation.
+Subtracting the two allocation values, changing from $u_i$ to $u_i^*$ units, and applying the column correction, the advantage of $M(i)$ over $j$ in the corrected table on $R$ is at least
+\[
+r_i(d_i-d(j))-\Phi(d_i)+\Phi(d(j))-4r_i\gamma P.
+\]
+In the smaller-ratio branch, completing the square shows that its first three terms equal
+\[
+\frac{(d(j)-sr_i)^2-(d_i-sr_i)^2}{2s}.
+\]
+In the larger-ratio branch, $d_i\geq d(j)$ since $d_i$ is the largest spending deviation, so replacing $r_i$ by $B$ gives a lower bound; then use $d_i-sB=3P$.
+By the parameter choices and the bound on $\sum_ir_i$, the summed row shortfalls (square-completion errors plus physical rounding errors) are at most
+\[
+5kP^2/s+4\gamma P\sum_i r_i<a/1000.
+\]
+The range of $\Phi(d_i)$ is at most $(sB+3P)^2/(2s)<a/1000$.
+Support an optimal matching of the corrected table, add the correction $-\Phi(d(j))$ to its column prices, and translate to minimum zero.
+Their range in the actual table in $u_i^*$ units is below $a/20$, so the entrance condition is preserved.
+
+Recurse on $R$ with this state.
+Independently allocate $L$ with empty fixed holdings and a complete comparison graph, omitting its null rows, and add its awards by agent to the labels chosen by the recursion on $R$; the two resulting comparison errors add.
+An agent null on $L$ sees all its awards as zero, and a positive agent does not envy a null agent's empty award.
+At the chosen depth, assign the remaining cake arbitrarily in the current supported matching; its error is at most $(1+a/20)$ times its value.
+Building the grids and realizing the split cells, a node uses
+\[
+O\!\left(k^2\log(2k)/P+k^3\log(k/\gamma)/(aB)\right)
+=O\!\left(k^{11/4+1/100}\log(2k)\right)
+\]
+queries.
+For sufficiently large $k$, $2\lambda\leq k^{-1/200}$ by the definition of $a$.
+Summing the leaf errors over the binary recursion of depth $\lceil200(b+1)\rceil$ gives
+\[
+(1+a/20)(2\lambda)^{\lceil200(b+1)\rceil}v_i(U)
+\leq k^{-b}v_i(U).
+\]
+For the floor, the top round gives label $M(i)$ permanently its requested part of stack $i$ outside $R$, of expenditure $1-4a+q_{M(i)}+d_i\ge1-4a-2P$ in $i$'s price units, so worth at least $(1-4a-2P-2\gamma P)u_i\ge9u_i/10$ to $i$; the entrance support puts $M(i)$ within $(a/20)u_i$ of $i$'s largest open value, and the final shortfall against $M(i)$ is at most $k^{-b}v_i(U)$.
+Since $u_i\ge v_i(U)/k$, the shortfall is at most $k^{1-b}u_i\le u_i/4$ when $b\ge3$ and $k\ge2$, which gives the floor.
+The number of nodes is $\exp(O(b+1))$, proving the lemma.
+\end{proof}
+
+\subsubsection{A measured division with many agents on both sides}\label{phys:s3.3}
+This subsection turns a measured gap between two large sets of agents into a physical division.
+Let $Q$ be a recorded step function with values in $[0,1]$ and $O(k)$ breakpoints, and suppose a gap $\Gamma$ in its normalized means separates the positive agents into $I^+,I^-$.
+Assume entrance shortfall at most $N^{-12}$ and an actual favorite for every null row.
+We construct a physical division into these two groups and a frozen null group, with any prescribed inverse-polynomial child tolerance; when no row is null, the null group is empty and only the two positive groups are formed.
+The construction proceeds in $O(\log(2k))$ rounds.
+Each round offers, for chosen triples of a label and two agents on opposite sides, two options that the two agents rank oppositely, allocates almost all remaining cake, and closes at least one comparison per triple; it continues on a small reserve $R$ until every label is compared only by agents of one side.
+Apart from calls to Lemma~\ref{phys:lem7}, the cost is $O(ke)$ plus $O(k^2\log(2k))$ per round times a polynomial in the precision exponents, where $e$ counts the comparisons actually closed.
+
+The reserve, measured-difference, and remaining-tail scales are
+\[
+\alpha=N^{-30},\quad t=\frac{\alpha\Gamma}{100N^2},\quad
+h=t^2/10^4,\quad\rho=hN^{-10}.
+\]
+For the requested child tolerance $\tau_{\rm next}$, take an inverse power $\epsilon$ of $N$ with
+\[
+\epsilon\leq\rho N^{-105},\qquad
+\epsilon\leq\rho\Gamma N^{-20},\qquad
+\epsilon\leq\rho\tau_{\rm next}/(20k),
+\]
+which respectively preserve the entrance accuracy, the distinguishing gap, and the child accuracy.
+
+At each current unallocated piece $V$, normalize every positive total to one.
+Use Lemma~\ref{phys:lem5} on $O(k)$ moments to reserve disjoint pieces $T,R$ of rates $\alpha,\rho$, preserving their masses and $Q$-moments to accuracy $\epsilon$.
+The remainder is the main piece.
+The next round continues on $R$ with $Q$ restricted to it.
+Dividing the mass and moment errors by the remaining mass, this restriction changes a normalized mean by at most $2\epsilon/(\rho-\epsilon)$ per round.
+Over the $O(\log(2k))$ rounds the gap therefore stays at least $\Gamma/2$, by the second bound on $\epsilon$.
+The scales above are fixed once from the input $\Gamma$, and the argument below uses the current gap only through this bound.
+
+For a triple $(j,i,i')$ consisting of a label and two positive agents on opposite sides who compare it, we construct two disjoint options whose value differences favor the two agents in opposite directions by more than $h$.
+Every positive row has $v_i(T)\ge\alpha/2$, and, as for $R$, the normalized means $q_i^T$ of $Q$ on $T$ keep the two sides separated by a gap of at least $\Gamma/3$; let $c$ be its midpoint.
+Let $m\le k^2$ be the number of triples in a round, and give the two options of every triple the rates
+\[
+f^\pm=\frac{1\pm(Q-c)/2}{2m}\qquad\text{on }T;
+\]
+they are nonnegative and the $2m$ rates sum to one.
+In a positive row the first option exceeds the second by $\int_T(f^+-f^-)\,dv_i=v_i(T)(q_i^T-c)/(2m)$, which is at least $\alpha\Gamma/(24m)$ on $I^+$ and at most $-\alpha\Gamma/(24m)$ on $I^-$.
+Round the $2m$ options together by Lemma~\ref{phys:lemblock}.
+Its $D=4m$ moments are each option's value in the two named rows of its triple, so $s=2$ and $R\le k$; take $\ell=\lceil\log_2k\rceil$ and accuracy $\alpha\Gamma/(96m)$.
+Since all precision exponents are absolute, a bounded number of blocks suffices, so this costs $O(km)$ queries; the cell values on $T$ are already recorded.
+The named readers then prefer opposite options by at least $\alpha\Gamma/(48m)>h$, since $m\le N^2$.
+All options are disjoint finite unions inside $T$, and their public endpoints give their values in every row.
+
+Freeze null labels in this round.
+For each positive column add, row by row, the maximum of the two values in each offered pair; this numerical table increases the old shortfall by at most $2\alpha$.
+The main piece has value at least $0.9$ in every positive row, so its grid utilities and Section~\ref{phys:s2.1} satisfy the entrance condition of Lemma~\ref{phys:lem7}; allocate it with this numerical table to additive accuracy $\epsilon$ in $V$ units.
+Give each pair's preferred arm to the actual holder of its label: she attains the numerical maximum, and every other row's comparison to that label only improves.
+Each triple then has at least one of its two incidences with discrepancy exceeding $h$.
+
+Allocate the unused options from empty holdings on the positive population by Lemma~\ref{phys:lem7}, to accuracy $\epsilon$ in the old units, and attach the awards by agent.
+All endpoints created by Lemma~\ref{phys:lem7} are public, so every award's value is recorded in every positive row, and the number of award intervals is at most the call's query count.
+In calls from empty holdings omit rows null on their current piece.
+Positive rows retain shortfall at most $3\epsilon$, and by the choice of the tail rate and the error bounds the designated edges have actual witness gaps at least
+\[
+h-3\epsilon>2v_i(R).
+\]
+Close the designated comparisons and keep only $R$ for later additions.
+
+The first round also closes all comparisons of positive agents with null labels.
+There the floor of Lemma~\ref{phys:lem7} on the main piece gives every positive agent at least $0.9/(2k)$ above her largest open numerical value, while frozen null labels gain nothing; this covers both the initial shortfall against null labels and twice the value of $R$.
+For this reason the first round is always performed, even if no label has agents on both sides.
+In that case $m=0$, no options are built, $T$ is merged into the main piece, and the main piece is allocated by Lemma~\ref{phys:lem7} as above, so the floor still closes the null comparisons.
+Close these comparisons and freeze null agents, who see all new cake as zero.
+By the lower bound on the reserved mass and the prescribed accuracy, the next normalized shortfall is at most
+\[
+\frac{3\epsilon}{\rho-\epsilon}\leq N^{-12}.
+\]
+
+At each label with readers on both sides, let $a\le b$ be their counts and start with $z=1$.
+Give each smaller-side reader $\lfloor z\rfloor$ larger-side partners, all distinct across that label.
+For the new sorted counts $a'\le b'$, stop at this label if $a'=0$, and otherwise set $z'=\min\{2z,b'/a'\}$.
+Thus $1\le z\le b/a$, so the partners fit and $m\le k^2$.
+Each first-round triple forces a distinct deletion.
+At least $a'$ readers from the original smaller side survive, even if the sides switch order, so at least $a'\lfloor z\rfloor$ of their partners leave.
+This pays for the next $a'\lfloor z'\rfloor\le 3a'\lfloor z\rfloor$ triples up to a constant factor.
+
+For a label still active, $b'/z'=\max\{b'/(2z),a'\}\le b/z$.
+If this exceeds $b/(2z)$, then $a'>b/(2z)$ and more than $b/4$ partners leave, since $\lfloor z\rfloor\ge z/2$.
+Thus either $b/z$ halves or $a+b$ falls by at least an eighth.
+Their product lies between $1$ and $k^2$, giving $O(\log(2k))$ rounds.
+Once, after the first round, every label has only one side, the matching separates into the required groups.
+Divide the final unallocated piece proportionally among its $p$ positive agents by successive earliest marks for one $p$th of each agent's value of that final piece, removing the attaining agent after each allocation, and pool the resulting pieces by side; each agent's child receives at least her proportional value.
+The last bound on $\epsilon$ ensures the required child tolerance after this factor $p$.
+
+Every closed comparison stays protected, whatever happens to the reserve.
+Suppose $ij$ was closed with witness $ih$ in a round with reserve $R$.
+At that time label $h$ exceeds label $j$ in row $i$ by more than $2v_i(R)$, all later additions to $j$ lie in $R$, and $h$ only gains.
+If $ih$ is itself closed in a later round with reserve $R'\subseteq R$, its witness $ih'$ exceeds $h$ by more than $2v_i(R')$.
+Meanwhile $j$ has gained at most $v_i(R)-v_i(R')$, so $h$ still exceeds $j$ by more than $v_i(R)+v_i(R')\ge2v_i(R')$, and $h'$ exceeds $j$ by more than $2v_i(R')$ as well.
+By induction, at every time some open label exceeds $j$ in row $i$ by more than twice the value of the current reserve, which covers every allocation of that reserve, including the final proportional division.
+
+\paragraph{Starting with refund rates.}
+The measured division above assumes an adequate entrance matching; we reduce to that case when the input is a plan on $U$ of which only the unspent allocation is known to be affordable.
+Let $g_j$ be its named refunds, with residual density
+\[
+r=1-\sum_jg_j\geq r_*>0,
+\]
+where $r_*$ is a supplied lower bound, and require its post-refund shortfall to be at most $N^{-8}\int_Ur\,dv_i$.
+Use Lemma~\ref{phys:lem5} to pay the refunds and reserve a uniform piece $W$ of rate $r_*/8$, preserving its mass, its $Q$-moment, and the individual refund amounts to sufficiently fine inverse-polynomial accuracy.
+Only labels with nonzero refunds are colors. There are at most $2H+O(1)$ such labels by \cref{phys:s7.4}.
+This call therefore has $O(k(H+1))$ moments and costs $O(k^2(H+1)\log(2k))$ queries, which are charged in \cref{cubic:sec5}.
+By the reserve rate and rounding accuracy the complementary piece $L$ satisfies
+\[
+v_i(L)\geq\tfrac12\int_Ur\,dv_i,
+\]
+and its new normalized shortfall is at most $3N^{-8}$; the gap on $W$ loses at most half.
+Apply Lemma~\ref{phys:lem7} on $L$ with these holdings, with error much less than $N^{-15}r_*v_i(U)$; only their values on open comparisons are used, and these are recorded.
+Frozen null labels need no extra stock: the floor of Lemma~\ref{phys:lem7}, at least $v_i(L)/(2k)\ge\int_Ur\,dv_i/(4k)$, exceeds the old deficit against them.
+After these allocations the matching has shortfall at most $N^{-12}$ in $W$ units, so apply the preceding measured division to $W$.
+An already adequate ordinary entrance on the physical piece needs no such initialization.
+
+\subsubsection{Compiling the fractional division}\label{phys:s3.4}
+This subsection realizes a fractional division by physical pieces, running the representative rounding of Section~\ref{phys:s3.1} under a budget on the number of classes.
+If the rounding succeeds within the budget, the planned division is realized.
+If the class count overruns the budget, the compiler designates one agent per class in the largest group $C$, doubles the budget, and rounds again with extra pieces; success then also prescribes the next division, which splits $C$ with a number of agents on each side proportional to the work spent.
+If the number of representatives reaches $k^{0.95}$, the compiler abandons the plan for the measured division of Section~\ref{phys:s3.3}, whose smaller side has $\Omega(k^{0.95})$ agents.
+
+\emph{Preparing the plan.}
+Suppose a fractional division on $U$ has margin parameter $\beta$, unallocated rate $S\geq\beta$, and rates of bounded span in the recorded ordered piece.
+Freeze null agents, and in each positive group maximize the planned total over its remaining matchings.
+Section~\ref{phys:s2.1} bounds each agent's loss by $k\tau_k\beta$ and supplies constant supporting prices of total less than $\beta/8$.
+Add them and give each positive label a further constant rate $\beta/(8k)$, so that the matching is supported exactly inside each positive group.
+Every positive agent's advantage over an open outside label is then at least $\beta/(20k)$, including against a null label formerly in her group: rematching loses only $O(k^2\tau_k\beta)$ from the original margins, while the extra positive-label rate protects against same-group null labels.
+Null comparisons do not change.
+
+\emph{Parameters.}
+Let positive constants $b_0$ and $T_0$ bound, respectively, the exponent of an ordinary plan's inverse margin and the exponent of the strongest next true entrance tolerance $N^{-T_0}$, and let $D_0$ be a positive constant chosen after these exponents.
+The group reserves and the ordinary and designated accuracies are
+\[
+P_0=L_0(k+2),\quad\Lambda=P_0^{-D_0},\quad
+\gamma_0=\beta/P_0^3,\quad\eta=\Lambda^{10}\gamma_0,
+\quad\delta=\Lambda^5\eta.
+\]
+Give each group a reserve of rate $\gamma_0$; the null group may assign its reserve to any frozen label.
+An ordinary plan is promised $\beta\geq P_0^{-b_0}$; a prescribed plan (constructed below) is promised $S\geq3/4$ and $\beta\geq\Lambda^{30}$.
+Choose
+\[
+D_0>\max\{a_0+12,b_0+8,T_0+8\},
+\]
+which makes every subsequent error smaller than its relevant margin.
+After reserving any extra colors described below, distribute the balance equally among labels.
+The cross-group advantage before rounding exceeds $20\gamma_0$.
+
+\emph{Budgets, restarts and the stopping rule.}
+Let $C$ be a largest positive group and $s=k-|C|$ the number of agents outside it.
+Start with one ordinary representative class and budget $8(s+1)$, and apply Section~\ref{phys:s3.1} to all labels and group reserves with ordinary accuracy $\eta$ and designated accuracy $\delta$; every attempt uses the original piece order.
+If the ordinary class count exceeds the budget before the large-rank stopping rule, select one agent of $C$ from each class meeting $C$, designate them, and restart with twice the current ordinary count as budget.
+If there are $r$ ordinary classes at this restart and $t$ designated agents, then $t\geq r-s$, as at most $s$ classes can avoid $C$.
+Since one prefix test splits any class at most in two, $r$ is at most twice the old budget, so new budgets at least double.
+With $r$ ordinary classes and $t$ designated rows, the total representative count is $R=r+t$, and the \emph{large-rank stopping rule} stops before another cut whenever
+\[
+R=r+t\geq k^{0.95}.
+\]
+Designated agents remain in distinct ordinary classes, since classes only refine.
+
+\emph{The separating statistic.}
+From all accumulated prefix tests compute a step function $Q$ with values in $[0,1]$ such that agents in distinct classes have mean difference at least
+\[
+d=\eta/P_0^{a_0+7}.
+\]
+If the number $m_0$ of tests is positive, average their indicators with coefficients from a grid of $P_0^6$ points in $[0,1]$.
+A pair from distinct classes has some test-mean difference at least $\eta/P_0^{a_0}$.
+Conditional on the other coefficients, the fraction of choices leaving final difference below $d$ is at most
+\[
+2m_0dP_0^{a_0}/\eta+2/P_0^6,
+\]
+the length of the forbidden interval divided by the coefficient range plus its grid endpoints.
+There are at most $k-1$ tests and $k^2$ pairs, so the union bound is less than one for the chosen $L_0$; enumerate a successful choice.
+Its breakpoints and their values are already recorded.
+
+\emph{Outcome at the large-rank stop.}
+At the large-rank stop there are at least $k^{0.95}/2$ ordinary classes.
+Take a central gap between their representatives and a subgap between all agent means; its width is at least $d/(k+1)$, since inserting all other means subdivides a gap at most $k+1$ times.
+Both sides have $\Omega(k^{0.95})$ agents.
+Restore the original piece and its unspent allocation.
+The initialization and measured division of Section~\ref{phys:s3.3} give a physical division with that many agents on its smaller side.
+All precision exponents there are bounded in terms of $a_0,b_0,D_0,T_0$ and the exponent of the minimum unspent density; in particular the conditional residual density in the initialization has the supplied positive lower bound.
+The $O(\log(2k))$ calls to Lemma~\ref{phys:lem7} are accounted for at the large-population cutoff below.
+
+\emph{Extra colors at a restart.}
+At a restart below the stopping rule, order the designated agents of $C$ by their $Q$-means, and let $c_0$ be the midpoint of a central gap; at least $\lfloor t/2\rfloor$ designated means on each side are at distance at least $d/2$.
+If there are $p$ positive agents, add $p$ copies (one per positive agent; frozen null agents receive none) of each of the two families of extra pieces with rates
+\[
+\Lambda\bigl(1+(Q-c_0)/4\bigr),\qquad
+\Lambda\bigl(1-(Q-c_0)/4\bigr).
+\]
+By the choice of $D_0$ they fit within the spare, since $2k\Lambda<P_0^{-b_0-3}$ for ordinary plans and $2k\Lambda<1/4$ for prescribed plans.
+They add at most two dimensions to the rate span.
+Round all colors together with the same representative budget.
+
+\emph{Successful rounding without extra colors.}
+On a successful rounding without extra colors, the outside margin exceeds $20\gamma_0-2\eta$ and the within-group shortfall is at most $2\eta$, since each comparison contains two rounding errors.
+Each group reserve has value between $\gamma_0-\eta$ and $\gamma_0+\eta$ in every positive row.
+These bounds give both the required stronger entrance and the wider cross-group protection.
+
+\emph{Successful rounding with extra colors.}
+With extra colors, first rescale each positive row so that its own group reserve has value $\gamma_0$.
+In each family separately take a maximum-weight bijection between pieces and agents and support it with subtractive prices of minimum zero.
+By their common fractional rate and the rounding error, any two pieces in one family differ in a row by at most $4\eta$; comparing the holder of a priced piece to a zero-price piece bounds every price by $4\eta$.
+Within each family the best net value lies between the value of its zero-price piece and its largest raw value, so in a designated row the difference between the two best net values is within $4\delta$ of
+\[
+c_i\,\frac{\Lambda}{2}\left(\int Q\,dv_i-c_0\right)
+\]
+in the scaled units, where $c_i\in[1-2\Lambda^{10},1+2\Lambda^{10}]$ is the row's rescaling factor.
+Put $g=\Lambda^3\eta$, the gap used to choose a family.
+Since $d>\Lambda\eta$ by the chosen exponents, at least $\lfloor t/2\rfloor$ agents of $C$ have net differences above $g$, and as many below $-g$.
+
+Shift all prices of the first family by the midpoint of a largest interval in $[-g,g]$ containing no net difference in its interior.
+Each agent takes her assigned piece in her preferred family; this gives a net favorite among all selected pieces and net advantage at least $g/(p+1)$ against the other family, since at most $p$ differences subdivide the interval.
+The unused extra pieces are cleaned up next.
+Round their union $L$ among all base labels at the common rate $1/k$ by Section~\ref{phys:s3.1}, with the same representatives and accuracies; a failed test refines the classes exactly as in that section.
+Every label then receives $v_i(L)/k$ up to $\eta$ in every positive row, so every comparison changes by at most $2\eta$.
+Each cleanup share is attached to its base label, so the rematch below sees it.
+Before attaching the selected pieces, rematch the base labels inside positive groups in the actual scaled table, whose entries are the true values of the old bundles together with their base pieces and cleanup shares.
+Its shortfall is at most $6\eta$, including the cleanup, so rematching loses at most $6k\eta$ from the old matching and has supporting-price range at most $6k^2\eta$.
+Add these prices to the negatives of the selected-piece prices and translate to minimum zero within each group; the combined range is at most $16k^2\eta$, supporting the new matching with the extra cross-family margin.
+
+In the original units the outside margins stay above $18\gamma_0$.
+Rounding and cleanup lose $4\eta$, base rematching loses at most $6k\eta$ in scaled units, and selected-piece comparisons lose at most $8\eta+g$ there; returning to original units multiplies by at most $1+\eta/\gamma_0$, by the reserve mass bound.
+The prescribed separation of scales absorbs these losses.
+
+\emph{The prescribed division of $C$.}
+On its own reserve $W_C$, of value $\gamma_0$ in the scaled units, give $C$ the prescribed division between the chosen families.
+Its matching is the new matching restricted to $C$, and its two groups are the agents of $C$ selecting the first and the second family.
+Each label $\ell$ of $C$ receives on $W_C$ the constant rate $\pi_\ell/\gamma_0$, where $\pi_\ell\in[0,16k^2\eta]$ is its combined price; all these data are recorded.
+The combined prices cost less than one quarter of that reserve.
+The resulting internally supported plan has cross-family advantage greater than $4\Lambda^{15}$ in child units and at least $\lfloor t/2\rfloor$ agents per side.
+This support is exact in the true child holdings: the base part is supported exactly in the actual table, and the selected pieces and family shift are priced on their true values, so the rounding and cleanup errors cancel.
+Let $\Lambda_C$ be the parameter $\Lambda$ computed for the child population $C$.
+The margin parameter $\Lambda^{15}$ is at least $\Lambda_C^{30}$, because $|C|>k/2$ (the ordinary class count exceeds the initial budget $8(s+1)$ and is at most $k$).
+In every group the physical holdings alone have shortfall at most $16k^2\eta/\gamma_0$ in child units, within the required true tolerance.
+
+\paragraph{Query charges.}
+We now charge the compiler's queries to its divisions.
+\Cref{cubic:sec5} (paragraphs \emph{The statistic at a high-rank restart} and \emph{Charging physical divisions}) modifies the high-rank stop and refines these charges.
+At low rank, if every precision exponent is at most $E$, a cut uses $O(E+1)$ private blocks.
+By the per-block representative cost and the initial budget, the cost before the first successful division with $s$ agents outside $C$ is
+\[
+O\bigl((d_0+2)(E+1)k^2(s+1)\bigr).
+\]
+After a restart, budget doubling gives $O((d_0+2)(E+1)k^2t)$.
+Charge it to the immediately prescribed division in $C$, whose smaller side has $\Omega(t)$ agents even if it changes to the large-rank construction: here $t<k^{0.95}$ because the restart precedes the large-rank stopping rule, and $|C|>k/2$ by the budget-overrun bound.
+At large rank the smaller side has $\Omega(k^{0.95})$ agents, and the cost at the chosen cutoff is $O(k^{2.95}+ke)$.
+A division pays only its own work and its immediate parent's work.
+
+The agents outside a largest child pay for this division when leaving the phase, as in \cref{cubic:sec6}.
+Each closed incidence contributes its $O(k)$ evaluation cost at most once.
+Below the population cutoff, use Lemma~\ref{phys:lem5} directly on the base labels and reserves with $O(k^2)$ moments and accuracy $\eta$; this also realizes a prescribed division without creating another prescription.
+
+\subsection{Stock, placements and transfers}\label{phys:sec4}
+Each trial uses $m$ comparison pairs, an equal-reference stock of spare pieces, and an ordered working slot.
+We give the placement rules, construct the stock, and specify the physical transfers and private-price marks used by \cref{phys:sec7} at every depth.
+The placement proof uses the independent graph argument of \cref{phys:lem15}, which requires only connectivity after deleting one label.
+
+\subsubsection{Choosing destinations for pairs}\label{phys:s4.1}
+A stage places $m$ pairs of small pieces at labels, and each pair can be oriented in two ways.
+The positions are chosen so that, for a suitable orientation, many edges have large assignment loss; the payment then closes them.
+Each pair gives a value difference in every row: \cref{phys:lem8} uses only the two classes of agents induced by a threshold on these differences, and \cref{phys:lem9} uses the differences themselves.
+
+\begin{lemma}[Placing threshold comparisons]\label{phys:lem8}
+Let $m$ nonconstant binary vectors be indexed by the agents of $G$.
+One can choose a label for each vector with the following property.
+For any choice of one bit per vector, remove from its chosen label all incidences having that bit.
+Then either at least $m$ distinct incidences are removed, or all surviving labels are monochromatic for one common nonconstant vector.
+\end{lemma}
+\begin{proof}
+Keep a partition of the readers of every label into blocks, starting with one block per label, and process the vectors in order.
+If the current vector takes both values on some block, choose a label carrying such a block and split every block there by this vector's bit.
+Otherwise stop, and give this and all remaining vectors arbitrary labels.
+For any choice of bits, the surviving readers of a label agree on the bits of all vectors chosen there, so they lie in one block.
+If the procedure stopped, the stopping vector is constant on every block, hence on the survivors of every label, and it is nonconstant by assumption.
+Otherwise each of the $m$ vectors created at least one new block; a label whose final partition has $b_j$ blocks loses all readers of at least $b_j-1$ nonempty blocks, so at least $\sum_j(b_j-1)\ge m$ distinct incidences are removed.
+\end{proof}
+
+\emph{Applying \cref{phys:lem8} to pairs.}
+For a pair $P_s,Q_s$, write $z_{is}$ for its first minus second value in the placement table, the \emph{score} of agent $i$.
+Let $c_s$ be a threshold with both values of $\mathbf1_{\{z_{is}>c_s\}}$ occurring, and suppose every score lies at distance at least $\alpha>0$ from $c_s$.
+Apply Lemma~\ref{phys:lem8} to these binary vectors.
+Put one arm of pair $s$ at the label selected for its vector and the other arm at a second label, its \emph{mate} label; let the orientation variable $\epsilon_s$ be one when $P_s$ is placed at the selected label and zero when $Q_s$ is.
+Jointly choose the matching and orientations to maximize weight minus the orientation adjustment
+\[
+\sum_s\epsilon_sc_s.
+\]
+Any wrong-bit edge at that label has assignment loss at least $\alpha$: for a matching containing it, reversing that pair increases the joint objective by at least $\alpha$.
+If the mate label has one common pair difference $z_s^{\rm mate}$, replace the adjustment by $\epsilon_s(c_s-z_s^{\rm mate})$; this cancels the mate's contribution, leaving orientation change $z_{is}-c_s$.
+If its differences merely have absolute value at most $\alpha/8$, the original adjustment gives loss at least $7\alpha/8$, by subtracting the mate error.
+Positions and their multiplicities are chosen before orientations.
+
+\emph{A common-measure mate label.}
+In particular, suppose a designated label has all adjacent agents using the same measure and every pair has score range at least $g$.
+Put every mate at that label and choose the midpoint of a widest consecutive score gap as threshold; both bits occur and $\alpha\geq g/(2k)$, since at most $k-1$ gaps cover the score range.
+Lemma~\ref{phys:lem8} now gives at least $m$ deletions or a graph monochromatic for a nonconstant vector.
+A label with a constant bit retains all its incidences, since otherwise changing its pair alone would improve the joint optimum; thus each marked incidence lies at a label with nonconstant scores.
+In the monochromatic case the surviving perfect matching uses both agent bits, so the graph splits properly.
+This stronger $m$-deletion alternative is used at the bottom of the nested construction.
+
+\begin{lemma}[Placement at a reader of maximum degree]\label{phys:lem9}
+Suppose $G$ is matching-covered, its maximum agent degree is $\Delta$, and each of $m$ score vectors has range at least $g>0$.
+One can fix two positions per pair before seeing the background table so that, for any such table, some orientation marks edges of assignment loss at least $g/(64k^2)$ whose removal either disconnects $G$ or deletes $\Omega(\min\{m,\Delta\})$ distinct edges.
+\end{lemma}
+\begin{proof}
+Choose a reader $x$ of degree $\Delta$.
+Subtract $z_{xs}$ from every score of pair $s$ for this calculation, since a flip changes matching weight by the difference of its two holders' scores.
+If at least $m/2$ pairs have a mate label at which all translated scores have absolute value at most $g/(32k)$, apply \cref{phys:lem8} to these pairs.
+Midpoints of widest gaps give separation $\alpha\ge g/(2k)$, so the mate error is below $\alpha/8$.
+Mark the wrong-bit edges as above, obtaining at least $m/2$ deletions or a disconnected graph.
+
+Otherwise assign $\min\{\lceil m/2\rceil,\Delta\}$ different pairs without such mates to distinct labels adjacent to $x$.
+At each assigned label $j$ a reader $i_j$ differs from $x$ in the assigned score by more than $g/(32k)$.
+Apply \cref{phys:lem15} with all agents in $H$ and $q_H=0$ to get $\Omega(\min\{m,\Delta\})$ edge-disjoint cycles through distinct designated angles $x,j,i_j$.
+On each cycle, traverse the labels in order and at each take the preceding reader's score minus the following reader's score for this one pair.
+These differences telescope to zero, so put the pair at $j$ and a second label on that cycle with opposite sign.
+Flipping it changes the alternating weight by more than $g/(32k)$, even when the cycle visits every label.
+In either case fix unused pairs arbitrarily.
+
+For every setting of the other orientations, at least one setting of a designated pair gives absolute alternating weight at least $g/(64k)$ on its cycle.
+Averaging over orientations and enumerating selects a setting attaining this on at least half the cycles.
+Row and column potentials cancel, so the two alternating sums of nonnegative slacks differ by at least $g/(64k)$ in absolute value on each such cycle.
+Mark one edge of slack, hence assignment loss, at least $g/(64k^2)$ per such cycle. These edges are distinct.
+\end{proof}
+
+\subsubsection{The stock of payment pieces}\label{phys:s4.2}
+This subsection cuts the \emph{stock} of small pieces of equal reference value and sorts it into one of three cases (equal, comparable, fine) according to how much the agents disagree about these pieces.
+Each case supplies the $m$ distinguished pairs placed by Section~\ref{phys:s4.1}, when any are needed, and a large supply of interchangeable pieces whose values differ, in every recorded row, by at most a known multiple $e_0$ of that row's value of a calibration prefix $B$.
+
+\emph{Entrance checks.}
+Fix a reference agent $r$ and normalize the (positive) entrance residue to one in each current measure.
+Handle any later null rows as in Section~\ref{phys:s2.2} at the tests specified below.
+If the entrance graph is not matching-covered, use the component division of Section~\ref{phys:s2.1}.
+Whenever two normalized entrance measures differ on a recorded piece by more than a specified inverse power of $N$, evaluate that piece in every row and apply Lemma~\ref{phys:lem1} to its indicator on the original piece; the entrance matching is the unspent allocation for this outcome (an \emph{entrance division}).
+
+\emph{The pieces.}
+Let $F=N^{-3}$ be the reference size of a small piece, let $\delta>0$ be a value-reading tolerance, and let $q,\eta>0$ be the comparison thresholds of \cref{cubic:sec5}, with $\delta=\delta_{\rm raw}$.
+Make a public collection of $1000m+100$ pieces of reference value $F$, a calibration piece $W_c$, and two local backup pieces per label, leaving the rest intact for the large base allocations.
+Since $m\leq k$ and each small piece has reference value $F$, these small pieces together use less than unit reference value.
+In an ordinary trial choose a minimum-degree label $d$ as the common location for unused public pieces and mates; a local piece for label $j$ is evaluated by the agents adjacent to $j$ or $d$.
+A trial with shared measures may instead specify a label $d$ whose adjacent agents all use one measure.
+Check every observed value against $F$ to tolerance $\delta$; on failure use the entrance division.
+Choose parameters with
+\[
+0<\eta\leq q,\qquad 2\delta/\eta<F-\delta,
+\]
+so that all calibration requests below fit.
+
+\emph{Promotion and the calibration prefix.}
+Let $w_i$ be row $i$'s median on the original public collection.
+For both scales $4q$ and $4\eta$, and every available local reading on a piece $V$, mark in $W_c$ the value $|v_i(V)-w_i|$ divided by that scale; a zero target uses the starting point.
+At each scale promote the $100m$ local pieces with latest maximum marks, or all local pieces if there are fewer (the two promotion lists may overlap).
+Evaluate promoted pieces publicly and check them against $F$.
+Let $\mathcal S$ be their union with the original public collection.
+For each $V\in\mathcal S$, let $x_V$ be the latest mark for target $|v_i(V)-w_i|/q$ over all agents.
+Let $B$ be the prefix of $W_c$ ending at the $(|\mathcal S|-20m)$th smallest such point, and write $b_i=v_i(B)$.
+This is the cutoff piece $C$, with $c_i=b_i$ in the trial notation of \cref{phys:s7.2}.
+
+\emph{The three cases.}
+Call a piece \emph{early} if its mark $x_V$ is no later than the end of $B$ (the cutoff) and \emph{late} otherwise; at most $20m$ pieces are late.
+Early pieces have values within $qb_i$ of $w_i$ in every row, and at least $20m+1$ pieces have marks at or after the cutoff.
+If $B$ is empty, the early pieces have identical value vectors and no distinguished pair is needed; this is the \emph{equal case}.
+Otherwise a cutoff attainer has $0<b_i\leq2\delta/q$ (positivity from its nonzero cutoff mark, the upper bound from the deviation checks), and each of those $20m+1$ pieces has positive deviation at least $qb_i$ in a witnessing row.
+Select $m$ of them and pair each with a distinct piece on the opposite side of that row's original public median.
+Half of the original public collection is available on either side, including ties, so excluding selected first pieces and previous mates still leaves enough choices.
+These $m$ pairs have difference at least $qb_i$ in a witnessing row, with positive difference even when that row assigns zero value to $B$.
+
+Now find a maximum matching of pairs in $\mathcal S$ whose values differ positively by at least $\eta b_i$ in some row.
+If it has at least $60m$ pairs, discard pairs touching the at most $20m$ late pieces and choose $m$ remaining pairs to be placed separately in the allocation; keep other early pieces as stock.
+Their row diameter is at most $2qb_i$, as are the differences within every chosen pair; this is the \emph{comparable case}.
+Otherwise remove the endpoints of that maximum matching and of the original $m$ pairs from the early stock, and use those original pairs.
+Every two remaining stock pieces now differ by at most $\eta b_i$ in each row, since a violating pair could be added to the maximum matching; this is the \emph{fine case}.
+In each case more than half the original public collection remains as stock; we call the pieces kept as stock \emph{eligible}.
+
+\emph{Backups.}
+An unpromoted local backup is within $4qb_i$ of $w_i$ on its recorded rows.
+Otherwise all $100m$ pieces promoted at scale $4q$ would have maximum marks after $B$, so their witnessing deviations would be at least $4qb_i$ and positive when that row assigns zero value to $B$; their scale-$q$ marks would then all lie strictly after $B$, contradicting the cutoff.
+In the fine case the same argument at scale $4\eta$ gives $100m$ promoted pieces with deviations at least $4\eta b_i$; matching them to distinct original pieces across their witnessing medians contradicts the bound of $60m$ on the maximum matching.
+In the equal case the scale-$4q$ argument forces zero deviation.
+
+The original median lies between the extrema of the remaining original collection.
+Let $e_0$ be $0$, $q$, or $\eta$ in the equal, comparable, or fine case, respectively.
+Then an unpromoted backup and an eligible public stock piece differ by at most $5e_0b_i$ on their recorded rows.
+Replace promoted backups from the eligible public stock.
+There is enough stock for all replacements and the constant number of special pieces used below: at most $200m$ pieces are promoted, while at least $500m+50$ original pieces remain, and a promoted piece retained as stock is counted only once.
+The reference agent assigns value $F$ to every full piece.
+The argument uses only monotonicity of prefix values and therefore remains valid on zero-value intervals.
+
+A positive cutoff has an attaining row with $b_i\le 2\delta/q$.
+Check the values of $B$ in all rows. If any exceeds $4\delta/q$, its indicator on the entrance residue gives a measured difference of more than $2\delta/q$.
+Thus a retained cutoff fits the withdrawal and conversion budgets in \cref{cubic:sec5}.
+
+\subsubsection{Moving equal-reference pieces and withdrawing the reserve}\label{phys:s4.3}
+An exchange uses two physical operations: moving a pair of equal-reference arms to two chosen labels, which shifts matching weights by a signed difference of the arms' values, and withdrawing a reserve interval while spreading its cost evenly over the labels by small transfers (\cref{phys:lem11}).
+
+\emph{Moving a pair of arms.}
+Suppose two intact eligible public pieces at $d$ contain equal-reference arms $X,Y$, and let $z_i=v_i(X)-v_i(Y)$.
+Move their containing pieces to two distinct target labels, swapping with corresponding local backups or eligible public replacements; no move is needed at a target equal to $d$.
+Since both pieces were evaluated by its agent, these full-piece swaps change each affected entry by $O(e_0b_i)$.
+Swapping the arms and choosing the order of the two modified pieces realizes the two signs of
+\[
+z_{M^{-1}(j)}-z_{M^{-1}(h)}
+\]
+in matching weights, up to $O(e_0b_i)$ entry errors from the full-piece swaps.
+An agent adjacent only to the former containing label needs only the full-piece value there.
+In a private application, arm values are needed only at the two targets.
+
+\begin{lemma}[Withdrawing a reserve by transfers]\label{phys:lem11}
+Let $C$ be the currently reserved piece and $c_i=v_i(C)$.
+Suppose a reserve interval $R$ lies in an intact piece at label $d$.
+In a paid trial, suppose every other label has a disjoint payment worth at least $F/(4k)$ to an attaining agent $i_*$, and $v_{i_*}(R)\leq F/(100k)$ (so all transfer targets fit).
+For any rooted tree of labels with root $d$ and any $\theta\in(0,1/3]$, one can either withdraw $R$ at net cost
+\[
+v_i(R)/k+O(k\theta)(c_i+v_i(R))
+\]
+per remaining entry, or find a failing transfer piece $Q$ disjoint from $R$, in which case all proposed transfers can be reversed.
+For its prescribed weight $w$, the failing piece has attaining value $v_{i_*}(Q)=wv_{i_*}(R)$ (the transfer's cut target), while an agent of an affected entry fails the transfer test:
+\[
+|v_i(Q)-wv_i(R)|>\theta(c_i+v_i(R)+v_i(Q)).
+\]
+\end{lemma}
+\begin{proof}
+From a nonroot label's payment send to its parent a piece worth $wv_{i_*}(R)$ to the attainer, where $w$ is the subtree size divided by $k$; all targets fit by the value assumptions.
+Test the displayed inequality, with the reverse weak sign, on every agent adjacent to either of the two labels (each such agent has an entry whose value the transfer changes; this costs $O(k)$ readings per transfer), and return a transfer that fails.
+If every transfer passes, its deviation from $wv_i(R)$ is at most $3\theta(c_i+v_i(R))$: bound $v_i(Q)$ by its target plus the error and move the error term to the left, using $\theta\le1/3$.
+Each label's outgoing weight exceeds the weights of its children by $1/k$, including the root's outgoing withdrawal of weight one; summing errors over the incident transfers proves the net-cost bound.
+No transfer is committed before these tests finish.
+\end{proof}
+
+\subsubsection{Prices when agents share a measure}\label{phys:s4.6}
+For each incoming class use the recorded amounts of \cref{cubic:lem2}(a).
+Let $\mu$ be its common incoming measure, $v_r$ the new representative or reference, and $W$ the working slot.
+Test nullity first.
+For each amount $z\le L$, write $z$ as at most four whole copies of $\mu(W)$ and a remainder in $[0,\mu(W))$.
+Mark the remainder once in $\mu$ on $W$, using the empty piece for zero, and read this prefix in $v_r$.
+Price $z$ by the sum of the reference values of the copies and prefix.
+For each deficit use the signed sum of its recorded prices, pricing zero by zero.
+
+Let $J$ bound the number of whole copies and prefixes in any one expanded deficit, counting repetitions.
+By \cref{cubic:lem2}, $J$ is an absolute constant in the cubic protocol.
+For the required conversion tolerance $\epsilon$, check each term to accuracy $\epsilon/J$ as specified in \cref{phys:s7.2,cubic:sec5}.
+A failed check exhibits a measured difference on the untouched entrance residue.
+Otherwise the total conversion error is at most $\epsilon$ by the triangle inequality.
+For a signed comparison, put negative terms on the opposite list.
+The lists then realize the price exactly in $v_r$ and the posted deficit exactly in $\mu$.
+Only a bounded number of comparisons per incoming measure need expansion, chosen by the worst deficit or gap in each required test.
+
+The direct marks cost $O(k^{3/2})$ queries across all classes.
+The ordering and charging of readings in enclosing valuations are given in \cref{phys:s8.1}.

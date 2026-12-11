@@ -1,0 +1,287 @@
+\subsection{Counting queries}\label{cubic:sec6}
+This section proves that a phase of entrance size $K$ uses $O(K^3)$ individual Robertson--Webb (RW) queries outside physical compilation, and that the phases together use $O(n^3)$ queries.
+Together with the physical-division charges of Section~\ref{cubic:sec5}, this gives the query bound of Theorem~\ref{cubic:main}, whose proof is completed in Section~\ref{cubic:sec7}.
+
+\paragraph{Section dependencies.}
+The count uses the scales and the procedure of \cref{cubic:sec1}, the four-cycle mark count and private-price payments of \cref{cubic:sec2}, the event counts of \cref{cubic:sec3,cubic:sec4}, the one-slot test \cref{phys:lem18} and the scheduling of \cref{phys:s7.6}, the ordered-piece bookkeeping of \cref{phys:s8.1} and \cref{phys:lem19}, and the certificate product bound of \cref{phys:s2.3}.
+It treats the two interfaces of \cref{app:interfaces} as black boxes.
+
+\paragraph{Overview of the accounting.}
+Every return of a launched subtree to its caller is assigned a \emph{weight}, and the returns retained on the actual path of the protocol are the \emph{verified} returns (\emph{Discarded slots}).
+All queries made inside a subtree, including its discarded slots and rejected descendants, number at most a constant times the weight of its verified return, so it suffices to bound the total weight of the verified returns of a phase.
+Each verified return is one of the events of \cref{tab:ledger}, and for each row the number of events times the weight per event is $O(K^3)$.
+
+\begin{lemma}[Charging summary]\label{cubic:lem:charging}
+Fix a phase of entrance size $K$ above the absolute cutoff, with the scales $T_j,A_j,d_j$ below.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Launch cost.} One physical launch at depth $j$, including its contribution to every live enclosing audit, costs at most $B_jA_{j-1}$ queries, with $B_j=B_0(j+2)^r$ polynomial in $j+2$ (\emph{The actual launch tree}).
+\item \emph{Overhead.} Slot quotas grow geometrically with ratio $\rho_j=(j+2)^2$, every level-$j$ return has weight at most $w_j=\pi_jA_{j-1}$, and the ratio $\alpha_j$ of total queries in a launched subtree (discarded slots, rejected descendants, and the launch included) to its verified return weight satisfies $\alpha_j=O(1)$ uniformly in depth and population (\emph{Discarded slots}).
+\item \emph{Ledger.} Every verified return is charged to one of the four accounts (L1)--(L4) of \cref{tab:ledger}, with the event counts and weights stated there, and the total weight charged to each account in the phase is $O(K^3)$.
+\end{enumerate}
+Consequently the phase uses $O(K^3)$ individual RW queries outside physical compilation.
+The same phases pay for the local division bills of \cref{cubic:sec5}.
+\end{lemma}
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm} l >{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+ & Event (one verified return) & Number of events & Weight & Total weight\\
+\midrule
+L1 & bulk payment at depth $j\le H$ of $\Omega(d_j)$ chargeable edges & $O(Ku_j)$ & $w_j$ & $O(K^3\pi_j u_j/T_{j-1})$\\
+   & payment recording at least $k>K/2$ edges, including capped batches & $O(K)$ & $\sup_j w_j$ & $O(K^3)$\\
+L2 & a decrease in heavy incidence rank at depth $j$ & $O(K)$ & $w_j$ & $O(K^3\pi_j/T_{j-1})$\\
+L3 & strong certificate decrease by a placement or an exchange & $O(K)$ & $\sup_j w_j$ & $O(K^3)$\\
+   & last level, placement or constant-factor certificate decrease & $O(K\log(2K))$ & $w_{H+1}$ & $O(K^3\pi_{H+1}\log(2K)/T_H)$\\
+L4 & population division or completion & $O(K)$ & $\sup_j w_j$ & $O(K^3)$\\
+\bottomrule
+\end{tabularx}
+\caption{Verified returns in one phase, with $w_j=\pi_jK^2/T_{j-1}$. Count a batch once. The two rows indexed by a dense depth are summable because $u_j$ and $\pi_j$ grow polynomially whereas $T_{j-1}$ grows at least geometrically.}
+\label{tab:ledger}
+\end{table}
+
+The rest of this section proves the lemma.
+Parts (a) and (b) are proved in the paragraphs named there (part (a) also uses \emph{Ordered-piece bookkeeping}).
+The following estimates sum the verified weights of part (c), then add the actual division costs.
+\emph{Summing over phases} then gives $\sum_{\mathrm{phases}}K^3\leq4n^3/3$.
+
+\paragraph{Scales.}
+Within a phase, start with $K$ agents and follow the unique child with more than $K/2$ agents, if there is one.
+For this phase fix the cumulative scale ratio $T_j$, the incidence allowance $A_j$, the degree cutoff $d_j$, and the number $m_j$ of comparison pairs:
+\[
+T_0=1,\qquad T_j=\prod_{b=1}^{j}u_b,\qquad
+A_j=K^2/T_j,\qquad d_j=\lfloor K/T_j\rfloor,
+\qquad m_j=\lceil K/T_j\rceil.
+\]
+The degree ratios are polynomial: for absolute constants $C,p$ fixed below, choose integers
+\[
+u_j=\lceil C(j+2)^p\rceil.
+\]
+For a fixed exponent $v$, also chosen below, let $H$ be the first index with $T_H\geq(H+2)^v\log(2K)$; this threshold separates the dense levels from the last level.
+Then
+\[
+H=O(1+\log\log(2K)),\qquad
+T_H\leq(H+2)^{O(1)}\log(2K),
+\]
+the first by the growth of the product, the second by the minimality of $H$ and the polynomial final factor.
+Above an absolute cutoff on $K$, the quantities $K/T_j$ and $d_j$ agree within a constant factor at all used levels.
+
+\paragraph{Entry levels and trial sizes.}
+The outermost experiment enters the first level $j$ at which the number of actual incidences exceeds $500A_j$; if no level qualifies, it enters depth $H+1$ directly.
+A bottom trial at depth $H+1$ uses $m_H$ pairs.
+A dense trial at depth $j$ uses $\min\{k,m_{j-1}\}$ special public pairs; this is $k$ at level one and $m_{j-1}$ thereafter, and at least $u_jd_j/2$ for large $K$.
+Choose $u_1>1000$, so that the first incidence threshold is below $K^2$.
+
+The $1000m+100$ public pieces, the two backups per label, the additional eligible pieces (of order $m$), and the constantly many special hosts have total reference value $O(kF)=O(k^{-2})$, where $F=(1000k)^{-3}$ is the reference value of a small stock piece specified earlier.
+With the chosen constant panel factors, even all placed pieces at one bundle label use less than $1/(2k)$, leaving positive large bases.
+Choose the classes afresh by \cref{cubic:sec4}. A modeled slot at the last level completes immediately by \cref{phys:base}.
+Earlier slots stop only at the quota, a division or a completion.
+
+Once $C,p,v$ are chosen, an absolute cutoff on $K$ suffices for all floors and degree conditions at every dense level, because $T_H$ grows only polylogarithmically.
+In particular take $d_H\ge2000$ and $K/d_H^2<1/1000$ above this cutoff. Below the cutoff set $H=0$, $m_0=K$ and use only \cref{phys:base} with $m=k$ and the direct division compiler of Lemma~\ref{phys:lem5} and Section~\ref{phys:s8.3}.
+This preserves inherited closed-comparison witnesses and prescribed partitions.
+Disjoint maximal subtrees of bounded population have total cost $O(n)$, with a constant depending only on the cutoff.
+
+\paragraph{The actual launch tree.}
+This paragraph and the next supply the depth-dependent counts for \cref{phys:lem19}.
+There are constants $B_0,r$ such that the cost of a physical launch at depth $j$, including its contribution to every live enclosing audit, is at most
+\[
+B_jA_{j-1},\qquad B_j=B_0(j+2)^r,
+\qquad 1\leq j\leq H+1;
+\]
+the polynomial $B_j$ accounts for the local and enclosing query audiences, and the range runs from the first dense depth through the last level.
+
+At a genuine entrance the whole graph has $O(A_{j-1})$ edges.
+At an enclosed launch, the public bundle labels of the preceding entry-private partition have total degree $O(A_{j-1})$; this includes the $O(Kd_{j-1})$ edges of light bundle labels and of heavy bundle labels in suppressed components.
+A bundle label already private to a preceding incoming class is read once, in that representative valuation, for its common grants.
+The direct amounts of \cref{cubic:lem2} need $O(K^{3/2})$ marks, which fit in $O(A_{j-1})$ since $T_H$ is polylogarithmic.
+The list for one old deficit has bounded length. Base values, entrance credits and public prices are read at their own launch.
+An ancestor uses its own old-price marks and the physical grants of its descendants; it never expands a descendant's intermediate numerical conversion.
+
+\paragraph{Ordered-piece bookkeeping.}
+The ordering, private pooling, recutting, and deputy choices are those of \cref{phys:s8.1}; we supply only the block count.
+For a live depth $b$ let $\sigma_b$ denote the partition of the bundle labels into the classes private at the entrance of depth $b$ (a label is private to a class when all its entrance readers lie in that class; \cref{phys:s7.2}), with inherited classes retained on suppressed components, together with one public class.
+Each dense depth $b$ has $O(K/d_b)$ private blocks and one public block. The all-agent model at $H+1$ contributes only one block.
+Their common refinement has, for an absolute constant $C_B$ (the implied constant in $1+O(K/d_b)$), at most
+\[
+B^*=\prod_{b=1}^{H}(2+C_BK/d_b),
+\qquad \log B^*=O(H(1+\log T_H))
+\]
+blocks: the product bounds all simultaneous block choices, and the second bound uses $K/d_b=O(T_H)$, by the constant-factor floor bound and the monotonicity of the cumulative scales through the final level.
+This is the quantity $B_*$ of \cref{phys:s8.1}.
+On exiting depth $b$, the working-slot grants at labels private in a class of $\sigma_b$ are pooled and recut in its common modeled representative valuation as there, before any comparison is reconstructed in incoming measures.
+Public pieces and special moves number $O(m_{j-1})$, and block changes number $O(B^*)$; together they contribute $O(k(m_{j-1}+B^*))$ all-row readings per ancestor.
+
+The single-piece installation uses boundedly many home or common-destination swaps and one selected target, computed from existing audience readings.
+Rejected numerical placements are never executed physically.
+Settling the calibration residue $C$ of \cref{cubic:sec5} on a significant depth-$b$ lift adds one ordinary grant pass and, on failure, a test of one selected part, with the same block orders and audiences.
+These grants are made by the depth-$b$ launch after its own slot stops.
+That launch pays $O(B_bA_{b-1})$, including older audiences, even if a deeper child caused the stop.
+Only contributing older boundaries already present in its stopped ordered piece remain charged to their generating launches.
+
+A reserve-settlement grant at depth $b$ is cut after the local working-slot redivision, so its first opportunity for pooling is at the parent stop.
+There it is one of the parent's working-slot grants and is pooled at every label private at the depth-$(b-1)$ entrance in the modeled classes.
+If it remains individually visible farther out, it was public at that entrance.
+At a genuine launch, the open incidence count bounds its direct audience.
+All settling-launch tests use the frozen entry graph, including comparisons provisionally retired in the trial.
+
+By the proof of \cref{phys:lem19} (\emph{Individual descendant grants}), the labels whose descendant grants are individually visible in an ancestor have total degree $O(A_{j-1})$ in that ancestor's entry graph.
+For the compensating transfers, the deputy (block representative) chosen in \cref{phys:s8.1} is charged, in each of the at most $j+1$ contributing graphs, at most $j+1$ times the block's degree sum, and at most $B^*-1$ transfers between bottom blocks need all-row readings.
+At a genuine entrance, a minimum-degree common destination suffices for backup grants.
+Every grant from a working slot and every term of a selected test reuses its stored readings, including those from rejected tests of the same payment.
+
+There are at most $j$ local or enclosing audiences, each with boundedly many screens and layouts.
+Hence the ordinary grant, deputy, price, and $km_{j-1}$ terms multiply $A_{j-1}$ by only a polynomial in $j+2$.
+Held rates and statistics have $O(H+1)$ distinguished parts under the restrictions and substitutions of Section~\ref{phys:s8.1}.
+Dyadic bisections and the $kB^*$ boundary terms, including enclosing screens, cost
+\[
+KB^*(H+1)^{O(1)}(1+\log K)^{O(1)}
+=K^{1+o(1)}
+\]
+per launch, by the bound on $\log B^*$ and the height bound.
+This includes logarithmic precision in signed-list probes.
+Even the smallest allowance $A_H$ is at least $K^2/((H+2)^{O(1)}\log(2K))$, so these additive costs fit in it.
+
+Individual signed lists can likewise be bounded without a full-height leading factor.
+Write $Q_{j,L}$ for the child-weight quota of the final allowed working slot at depth $j$ (defined below).
+Each child has weight at least $A_j$, so a depth-$j$ slot launches at most $1+Q_{j,L}/A_j=(j+2)^{O(1)}$ children, by the polynomial local quota factors.
+A complete tree of all attempted slots has $\exp(O(H\log(H+2)))=K^{o(1)}$ nodes, by the height bound.
+Multiplying by the common-refinement and scalar-search bounds of Section~\ref{phys:s8.3} still gives $k^{2+o(1)}$ ordinary terms and a fixed polynomial coefficient in the transfer probe.
+These additive terms may depend on the full height without placing a height factor on large ordinary audiences.
+This proves the launch bound.
+Ordered-piece seams and null plateaus use the recorded-endpoint convention of Section~\ref{phys:sec2}.
+
+\paragraph{Discarded slots.}
+Let $L=2$, the maximum number of working slots tried per invocation.
+Define $c_j=A_{j-1}$ and $\rho_j=(j+2)^2$.
+Run slot $\ell$ at depth $j$ until its first stopping condition or until its child weight reaches the progressively larger quota
+\[
+Q_{j,\ell}
+=B_j(j+2)^2\rho_j^{\ell-1}c_j.
+\]
+Apply \cref{phys:lem18} before trying a second slot, as in \cref{phys:s7.6}.
+An accepted ordinary list comes from the last attempted slot and has weight at least its target.
+A replacement, division or completion has the exceptional-return weight
+\[
+w_j=\pi_jc_j,\qquad
+\pi_j=16LB_j(j+2)^2\rho_j^{L-1}.
+\]
+Every last-level return has this weight at $H+1$.
+
+Choose $C,p$ so that $u_j\geq8L\pi_{j+1}$ at every depth; then a final child contributes at most the allocated overshoot fraction of the parent's scale.
+The exponent $r$ of the polynomial $B_j$ depends only on the grant passes and audiences, so it is fixed before $C,p$; changing these constants changes only the absolute cutoff needed for the $K^{1+o(1)}$ terms.
+Finally choose $v$ at least four larger than the degree of the polynomial $\pi_j$.
+
+By downward induction, every level-$j$ return has weight at most $w_j$.
+Indeed, a slot overshoots its target by at most $w_{j+1}\leq c_j/(8L)$, because $c_{j+1}=c_j/u_j$ and $u_j$ dominates $8L\pi_{j+1}$.
+Thus the last ordinary weight is below $w_j$, and all attempted slots of an exceptional return use at most $w_j/2$ child weight.
+
+If an ordinary return has weight $W$, the earlier discarded slots have total child weight $O(W/(j+2)^2)$, by the geometric targets and the final-child bound, and the launch itself costs at most $W/(j+2)^2$ queries.
+Let $\alpha_j$ bound the ratio of total queries to returned weight for a complete launched subtree, including rejected descendants.
+Starting with a large absolute constant at the bottom,
+\[
+\alpha_j\leq
+\left(1+\frac{C_3}{(j+2)^2}\right)\alpha_{j+1}
++\frac{C_3}{(j+2)^2}.
+\]
+For ordinary returns this adds the discarded child work and the launch cost to the retained weight.
+For exceptional returns it follows from the half-weight bound and $B_jc_j\leq w_j/16$ (the multiplier $\pi_j$ contains the factor $16B_j$, and its remaining factors are at least one).
+The infinite product of the multiplicative factors and the sum of the additive terms converge, so iterating the recurrence gives $\alpha_j=O(1)$ uniformly in depth and population.
+
+Each retained list has weight equal to the sum of its child weights.
+When a call replaces its children by a local outcome, charge only that outcome.
+Thus every charge below refers to the verified graph sequence.
+
+\paragraph{Bulk payments (L1).}
+At depth $j$ the union bound of \cref{cubic:sec4} gives $O(Kd_{j-1})$ distinct chargeable incidences, counting $d_0=K$.
+Every dense local bulk payment retires $\Omega(d_j)$ of them.
+Since each edge is retired once, all such payments at this depth weigh
+\[
+ O\left(w_j Kd_{j-1}/d_j\right)
+   = O\left(K^3\pi_j u_j/T_{j-1}\right).
+\]
+The sum is $O(K^3)$ by the growth of $T_j$.
+Any payment recording at least $k>K/2$ edges can instead use the $K^2$ total edges of the phase.
+There are at most $2K$ of these payments, covering both the private-price test and any truncation under \cref{par:cap}.
+Their total weight is $O(K^3)$ since $\sup_j w_j=O(K^2)$.
+
+\paragraph{Heavy incidence rank (L2).}
+By \cref{cubic:sec4} at most $2K$ charges at depth $j$ use a rank decrease.
+Their total weight over the dense depths is $O(K^3\sum_j\pi_j/T_{j-1})=O(K^3)$.
+
+\paragraph{Certificates and the last level (L3).}
+The direct placement of \cref{cubic:s3.4} and the signed exchange of \cref{phys:lem14} can give a successor with at most an $O(K/d_j^2)$ fraction of the certificates, at most $K^{-1/2}$ above the cutoff.
+The logarithm of the certificate count starts at $O(K\log(2K))$ and cannot increase along the continuing population, by the division injection of \cref{phys:s2.3}.
+Thus there are $O(K)$ such payments across all dense depths, weighing $O(K^3)$ in total.
+
+At depth $H+1$, the same logarithm pays for $O(K\log(2K))$ constant-factor decreases.
+For an enclosed placement, $m_H$ public deletions use the $O(Kd_H)$ distinct available incidences of \cref{cubic:sec4}, giving $O(K)$ batches.
+At a genuine entrance with $e$ edges we have $e\le500 A_H$ and $e/k\le 1000m_H$.
+By \cref{phys:base} each continuing placement retires $\Omega(e/K)$ edges.
+Since the number of edges can only fall from at most $K^2$ to at least one, at most $O(K\log(2K))$ such multiplicative decreases are possible.
+All these last-level charges together weigh
+\[
+ O\left(K^3\pi_{H+1}\log(2K)/T_H\right)=O(K^3)
+\]
+by the choice of $H$ and $v$.
+
+\paragraph{Divisions and completions (L4).}
+Every division removes at least one agent from this phase.
+There are $O(K)$ returns of this kind, each of weight at most $\sup_j w_j$.
+Also charge the physical work of \cref{cubic:sec5} at the split to which its local bill is assigned, including any obligation from the immediate parent.
+The $s$ agents outside a largest child pay $O(K^2)$ each for the $O(k^2s)$ bill.
+If the phase continues, its continuing child is the unique largest child.
+Otherwise every participant exits, and ties for largest child may be broken arbitrarily.
+This argument applies to multiway and null divisions as well.
+Each agent pays at most once, giving $O(K^3)$ in the phase.
+The separately billed comparisons close only once and cost $O(n)$ each over the entire protocol.
+
+\paragraph{Summing over phases.}
+Including physical compilation, the phase bill is $O(K^3)$ apart from separately charged closures.
+For each named agent, successive phase sizes decrease by at least a factor of two.
+Summing squared phase sizes over agents counts each phase of size $K$ with weight $K^3$.
+Each agent's sum of squared sizes is at most $n^2\sum_{r\geq0}4^{-r}=4n^2/3$, with $r$ indexing her phases from the first; summing over the $n$ agents,
+\[
+\sum_{\mathrm{phases}}K^3\leq4n^3/3.
+\]
+Adding the one-time comparison charges gives $O(n^3)$ individual RW queries.
+
+\subsection{Proof of the upper bound}\label{cubic:sec7}
+We combine the procedure of \cref{cubic:sec1} and the interfaces of Sections~\ref{cubic:sec2}--\ref{cubic:sec5} with the count of Section~\ref{cubic:sec6} and with \cref{phys:sec2,phys:sec3,phys:base} to prove Theorem~\ref{cubic:main}, which gives \cref{thm:upper} of the main text: the protocol is exactly envy-free on every legal reply sequence and uses $O(n^3)$ RW queries.
+
+\begin{proof}[Proof of Theorem~\ref{cubic:main}]
+\emph{Initialization and substitution.}
+Start with identical empty holdings and the full interval as residue.
+Normalize each positive agent by her residue value; the initial matching has zero shortfall.
+At a speculative entry, substitute numerical component representatives only on new cake.
+Every substituted representative valuation is the normalized restriction of a named actual incoming representative to that cake.
+Fixed scores remain the incoming rows' scores, re-expressed in the representative's units on the working slot after the entrance shift by the deficit-and-debit conversion of Section~\ref{phys:s7.2} (private entries by its represented-value conversion, via Section~\ref{phys:s4.6}).
+
+\emph{Every audit terminates in a payable outcome.}
+By \cref{cubic:lem2}, private errors fit the discrepancy reserve, and a triggered private-price payment certifies $k$ comparisons.
+Sections~\ref{cubic:sec3} and~\ref{phys:base} choose actual placements. Sections~\ref{phys:s5.3} and~\ref{phys:base} supply progress from a funded signed discrepancy.
+With the interfaces of Section~\ref{cubic:sec5}, every stopped audit certifies its child list, installs a payable event at its own scale, returns a division, or completes the allocation.
+This is a downward induction on the bounded remaining speculative depth, with the direct modeled completion of \cref{phys:base} as its base.
+Cuts used to inspect alternative layouts are only records until one layout is adopted.
+
+\emph{Envy-freeness.}
+On the actual path, every retired comparison has a surviving matched witness protecting it on the actual remainder.
+In a transition from a matching-covered graph to components, retain the unmarked cross-component comparisons until the component division pays them.
+A positive/null or measured division pays the corresponding cross-group margins, gives each child its prescribed internal shortfall, and partitions the whole parent ordered piece.
+Sections~\ref{phys:sec2}--\ref{phys:sec3} therefore permit an arbitrary valid continuation inside the children.
+Induction on true divisions and paid transitions proves exact envy-freeness once every component terminates.
+
+\emph{Termination and the form of the pieces.}
+Section~\ref{cubic:sec6} bounds the actual transitions, all speculative work needed to install them, and the roundings.
+A singleton takes its entire child residue.
+Other terminal assignments distribute the full residue and pass the actual favorite test of \cref{phys:s7.4}.
+Thus every physical point is assigned to a bundle label, and every final piece is a finite union of intervals.
+
+\emph{Query bound.}
+The query budget in a phase of entrance size $K$ is $O(K^3)$ apart from one-time comparison charges.
+Section~\ref{cubic:sec6} sums the phase and comparison costs to an absolute multiple of $n^3$.
+Graph searches, choices among placements, certificate counts, and computations on recorded answers use no valuation queries; we claim no bound on their computational complexity.
+Every mark and boundary test uses the attained interval value and the order on a common ordered piece, so the argument holds for every legal answer on a plateau.
+This proves the worst-case query bound.
+\end{proof}

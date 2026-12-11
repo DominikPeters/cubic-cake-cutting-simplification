@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,xcolor,microtype,tikz,fancyhdr}
+\usepackage[left=.88in,right=.88in,top=.9in,bottom=.87in,headheight=24pt]{geometry}
+\definecolor{ink}{HTML}{163047}
+\definecolor{uc}{HTML}{0A676B}
+\definecolor{negc}{HTML}{AA4530}
+\definecolor{body}{HTML}{1C2932}
+\definecolor{grey}{HTML}{465B68}
+\usepackage[colorlinks=true,urlcolor=uc,pdftitle={One trial procedure at every scale},pdfauthor={Independent research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textsf{\small\bfseries\color{uc}EXACT ENVY-FREE CAKE CUTTING}}
+\fancyhead[R]{\textsf{\small\color{grey}RESEARCH NOTE \quad / \quad DECEMBER 2026}}
+\fancyfoot[L]{\textsf{\footnotesize\color{grey}Independent revision of \href{https://github.com/YQL-Skorpion/cubic-EF-cake-cutting-slop/tree/7e35f195a8dedc1ef86242293a5941fb7af4c7f9}{YQL-Skorpion, commit 7e35f19}}}
+\fancyfoot[R]{\textsf{\small\bfseries\color{uc}\thepage\quad / \quad 3}}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{uc!50}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[1]{{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{uc}\large #1\par}\vspace{-2pt}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\note}[1]{{\small\color{grey}#1\par}}
+\newcommand{\slot}{\mathcal{W}}
+\newcommand{\gap}{\operatorname{gap}}
+\begin{document}
+\color{body}
+\pagehead{One trial procedure at every scale}
+The most useful change is to reuse the ordinary trial for the last level. Use a single representative valuation for everyone on the working piece. Supporting prices plus equal shares of the surplus then finish the modeled allocation directly. The same audit checks the result in the incoming valuations. This removes a separate allocation procedure and its precision schedule.
+
+\labeltext{Target.} A complete, exactly envy-free allocation for every legal reply sequence, using deterministic worst-case $O(n^3)$ Robertson--Webb queries. The revised manuscript supplies a proof argument. The new results are provisional and have no formal verification.
+
+\topic{What changed in the actual procedure}
+\labeltext{One or two attempts per invocation.} Test a proposed continuation immediately. If it fails, use the opposite working piece. Both layouts retain the other's working piece intact. Calibration now uses the existing cutoff $C$. No extra pair of calibration trials is needed.
+
+\labeltext{A fixed stopping rule.} Stop a trial when it reaches its quota, divides the population or completes the allocation. For a new continuing payment, verify its entire proposed deletion set, then record at most $K$ closures, where $K$ is the phase's initial population. This removes the need to interrupt a trial when an ancestor's graph changes too much.
+
+\labeltext{A different choice of exchanges.} Use medians of reader scores and intersections of graphs sharing a certificate. This replaces the tight-cut decomposition, label centers, degree bands and the rules for updating them. The next page gives the main argument.
+
+\labeltext{Private prices.} Greedily chosen four-cycles and a rounded correction replace the optimization over additive bounds and the early payment for excessive pricing error. The audit still needs a payment when the remaining private error is large relative to the residue.
+
+\labeltext{Measured divisions.} During a large split, keep doubling the number of opposite-side partners per reader up to the available ratio. The product of the total population at a label and the larger side divided by this ratio parameter contracts each round. This reduces the round bound for that subroutine from $O(\log^2 k)$ to $O(\log k)$.
+
+\topic{How much shorter is the proof?}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\labeltext{Measure} & \labeltext{Source} & \labeltext{Revision} & \labeltext{Drop}\\
+\midrule
+Proof roles in Figure 4, excluding the theorem & 19 & 17 & 10.5\%\\
+Technical appendices B and C, source tokens & 57,633 & 44,363 & 23.0\%\\
+Dense graph progress section, source tokens & 5,138 & 2,559 & 50.2\%\\
+Whole paper, PDF pages & 128 & 104 & 18.8\%\\
+\bottomrule
+\end{tabularx}
+
+The strict score remains \textbf{2 of 19}. The earlier savings were the general oscillation lemma and the sum-of-cubes lemma. A direct cycle argument and phase charges take their places. This pass earns no further whole-role credit. The final level still needs its own progress estimate, and one graph-rank case survives.
+
+\note{Source tokens are whitespace-separated strings, including mathematics, commands and diagrams. Count files \texttt{app1.tex} through \texttt{app6.tex}. The dense section is the initial subsection of \texttt{app6.tex}. Length measures describe the exposition. They do not estimate running time or query savings.}
+\newpage
+
+\pagehead{Why the cubic bound can survive}
+A label is a persistent bundle. An edge connects it to a reader who can still compare against it. A payment turns a numerical advantage into a physical lead larger than the value of the remaining cake. A failed payment can expose a disagreement used to divide the population.
+
+\topic{Choosing two destinations without a factor tree}
+\labeltext{Section C.4.2, pp.\ 80--82.} A certificate is a perfect matching together with a sparse spanning connected subgraph in which every edge belongs to a perfect matching. There are $\exp(O(K\log K))$ certificates. They can be counted using only recorded numbers.
+
+Let $k$ be the current population and $d$ the threshold for a heavy label. An exchange at $j,h$ changes a matching's score by the difference of the signed readings of their holders, up to small controlled errors. Suppose neither a large batch nor a division nor the graph-rank alternative is available. A label with almost constant readings gives a direct choice of mate. In the remaining case the argument has three steps.
+
+\begin{enumerate}[leftmargin=1.8em,topsep=1pt,itemsep=5pt]
+\item \labeltext{Generate many pairs.} A common reader sees $\Theta(d)$ heavy labels. Every triple contains a pair with a matching whose gain exceeds the difference of its two median readings by a definite amount. Otherwise a cycle through two specified edges at one label, avoiding another, contradicts the first label's score range. Keep $\Omega(d^2)$ ordered pairs across a bipartition.
+\item \labeltext{Fix one certificate.} Draw only the pairs whose successors retain it. Along a path intersect these successor graphs. This step handles the fact that different exchanges can delete different edges. The intersection still contains the certificate. On an even subpath the alternating sum of the exchange tables cancels the base table and every interior column.
+\item \labeltext{Rule out long paths.} A path of length $2\lceil8k/d\rceil-1$ leaves more than $2k$ incidences on each side. A reader meets three path labels there. Cycle sums force a small score range at one of them and then at all labels on that side. Some disjoint pair keeps over half the original readers at both ends. Its medians remain inside these small ranges, contradicting its gain.
+\end{enumerate}
+The graph of pairs retaining any one certificate has only $O(k)$ edges. Averaging gives a pair retaining $O(k/d^2)$ of all certificates, at most $K^{-1/2}$ at the dense scales. Only the selected physical payment uses new queries. These large drops occur $O(K)$ times per phase.
+
+\topic{Why trials no longer need graph interruptions}
+\labeltext{Sections B.1, B.4, B.6 and C.7.} Recording fewer closures leaves extra rivals open. The matching still beats them, and adding edges to a spanning matching-covered graph preserves that property. Each capped payment records $K$ distinct closures and can occur at most $K$ times in a phase. Replaying a verified child list keeps all its batches.
+
+A phase follows the unique child with more than half its original population. The quota tree within one invocation has $K^{o(1)}$ attempted calls. A live ancestor can have at most $K^{1+o(1)}$ extra edges, less than even the smallest incidence budget. Quota overheads multiply to a constant because $\sum_j(j+2)^{-2}$ converges. 
+At the last level, an exchange can destroy a constant fraction of the certificates, or a placement can reduce the current edge count by a factor of $1-\Omega(1/K)$. The possible $O(K\log K)$ such events each have a budget of $O(K^2/\log K)$ queries. Enclosed placements can be charged directly to distinct public edges. Each phase costs $O(K^3)$ apart from one-time closure charges. Successive phase sizes containing any one agent at least halve, so $\sum K^3\le4n^3/3$.
+\newpage
+
+\pagehead{What still needs a separate case}
+\topic{A single edge defeats the stronger exchange claim}
+Take a complete bipartite core of size $r+r$ and add the path below between a core row $u$ and a core label $j$. Add the red shortcut $x_2j$. The circles are agents and the squares are labels. Both graphs, with and without the shortcut, are connected and matching-covered.
+\begin{center}
+\begin{tikzpicture}[x=1.44cm,y=1cm,font=\small,
+  row/.style={draw,circle,fill=uc!7,inner sep=1pt,minimum size=6.5mm},
+  col/.style={draw,rectangle,fill=black!4,inner sep=1pt,minimum size=6.5mm}]
+ \node[row] (u) at (0,0) {$u$};
+ \node[col] (j) at (9,0) {$j$};
+ \foreach \i in {1,2,3,4}{
+   \node[col] (b\i) at ({2*\i-1},0) {$b_{\i}$};
+   \node[row] (x\i) at ({2*\i},0) {$x_{\i}$};
+   \draw (b\i)--(x\i);
+ }
+ \draw (u)--(b1) (x1)--(b2) (x2)--(b3) (x3)--(b4) (x4)--(j);
+ \draw[rounded corners,uc] (u.north)--++(0,.4)--node[midway,fill=white]{both in the complete core} (9,.725)--(j.north);
+ \draw[negc,thick,rounded corners] (x2.south)--++(0,-.5)--node[midway,fill=white]{shortcut} (9,-.825)--(j.south);
+\end{tikzpicture}
+\end{center}
+For $d=\lfloor r/1000\rfloor$ and large $r$, the heavy component contains the core, $x_2$ and $x_4$. Each $b_i$ has a reader outside this component. Only core labels are private to it. Give $x_2$ score $g>0$ and the other agents score zero. Give $x_2j$ base entry $-2g$ and all other entries zero. An exact private exchange changes only that entry, by at most $g$. With the lemma's thresholds every choice deletes exactly the shortcut.
+
+Every certificate contains every path edge because the four new labels have degree two. Erasing the shortcut permits any matching that used it to reroute along the path. The resulting certificate has at most three preimages, according as the shortcut was absent, present but unused, or used. At least a third survive. Deleting the shortcut isolates $x_2$ in the heavy graph, so its rank drops. This gives a useful charge when both large batches and strong certificate drops fail.
+
+\labeltext{Scope.} This rules out deleting the rank alternative under the local hypotheses of Lemma C.12. It does not prove that some cake instance forces every protocol to encounter this graph. A stronger invariant on reachable tables or a different set of allowed moves could bypass the obstruction.
+
+\topic{Where to check the rest of the proof}
+\labeltext{Private prices, pp.\ 32--34.} Remove up to $k$ edge-disjoint four-cycles greedily by alternating sum. In the remainder, store each edge unless three stored edges already complete its cycle. Counting pairs of rows gives $O(k^{3/2})$ marks overall. The skipped deficits use three entries and a rounded correction. If the error matters, the original disjoint cycles supply $k$ distinct large slacks.
+
+\labeltext{Calibration and the last level, pp.\ 89--101.} A failed interval comparison can be used on the opposite layout. Remove the interval $T$ from the intact slot and refund the minimum share $v_i(T)/(v_i(C)+v_i(T))$ to a minimizing holder. At least half remains available. Check nullity before division by $v_i(C)$. The last level has empty modeled residue and still needs a two-order exchange estimate.
+
+\topic{Reproducibility}
+In a clean checkout of the pinned source, with the supplied patch in the root, run
+\begin{flushleft}
+\ttfamily\small
+git apply simpler-cubic.patch\\
+python3 research/check\_simplifications.py
+\end{flushleft}
+The script checks 6,820 small connected matching-covered graphs with binary scores, 2,078 reconstructed deficits, 66,398 scheduling transitions and 59,481 dyadic targets. The test also counts certificates in two small copies of the diagram. These finite checks cover local claims. The full allocation and its worst-case bound require the mathematical proof.
+\end{document}
