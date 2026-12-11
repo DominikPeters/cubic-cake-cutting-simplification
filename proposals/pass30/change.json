@@ -1,0 +1,706 @@
+{
+  "name": "Historical proposal on the reconstructed baseline",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "add": {
+    "A.fixedratio": {
+      "meaning": "Use one large constant degree ratio and choose the terminal depth by a logarithmic threshold.",
+      "cases": [
+        "scale choice"
+      ],
+      "ref": "report.md §1"
+    },
+    "A.twocalls": {
+      "meaning": "Run a maximum of two children per slot, stopping on a final outcome or large first batch.",
+      "cases": [
+        "first trial",
+        "paired trial"
+      ],
+      "ref": "report.md §1"
+    },
+    "I.two": {
+      "meaning": "Every ordinary result achieves its depth-dependent minimum graph potential decrease.",
+      "cases": [
+        "ordinary return",
+        "query accounting"
+      ],
+      "ref": "report.md §1"
+    },
+    "P.all": {
+      "meaning": "Bound the complete attempted tree by a geometric budget with at most four children per call.",
+      "cases": [
+        "all attempts"
+      ],
+      "ref": "report.md §1"
+    },
+    "P.split": {
+      "meaning": "Two successive child drops telescope, or one first result pays for the parent directly.",
+      "cases": [
+        "query accounting"
+      ],
+      "ref": "report.md §1"
+    },
+    "B.big": {
+      "meaning": "Stop the slot after a first continuation with at least K deletions.",
+      "cases": [
+        "first continuation"
+      ],
+      "ref": "report.md §1"
+    },
+    "P.scale": {
+      "meaning": "Bound the graph potential and prove a uniform payment inequality at all depths.",
+      "cases": [
+        "bulk accounting",
+        "terminal accounting"
+      ],
+      "ref": "report.md §1"
+    },
+    "A.expression": {
+      "meaning": "Minimize maximum one-sided error over whole copies and a bounded family of prefix differences.",
+      "cases": [
+        "private price construction"
+      ],
+      "ref": "report.md §2"
+    },
+    "P.realize": {
+      "meaning": "Ordered prefix differences realize the table within the mark budget.",
+      "cases": [
+        "modeled entrance",
+        "launch budget"
+      ],
+      "ref": "report.md §2"
+    },
+    "P.anchor": {
+      "meaning": "Too few large slacks would yield a smaller error via dual-potential residues.",
+      "cases": [
+        "private payment"
+      ],
+      "ref": "report.md §2"
+    },
+    "P.direct": {
+      "meaning": "Check simultaneous guards through a significant lift with no fresh payment.",
+      "cases": [
+        "ordinary verification",
+        "graph return"
+      ],
+      "ref": "report.md §3"
+    },
+    "I.accuracy": {
+      "meaning": "Return a depth-dependent total continuation error stricter than the shared entrance tolerance.",
+      "cases": [
+        "ordinary verification"
+      ],
+      "ref": "report.md §3"
+    },
+    "P.fragment": {
+      "meaning": "Extract a single sufficiently separated surplus interval from aligned lists.",
+      "cases": [
+        "failed nomination"
+      ],
+      "ref": "report.md §4"
+    },
+    "A.best": {
+      "meaning": "Choose a division or the best potential decrease among permitted tables before payment.",
+      "cases": [
+        "dense signed exchange",
+        "pendant placement",
+        "terminal exchange"
+      ],
+      "ref": "report.md §5"
+    },
+    "P.sharedcount": {
+      "meaning": "A common certificate forces a flat label through three neighbors and bounds survival by double counting.",
+      "cases": [
+        "dense signed exchange",
+        "pendant placement"
+      ],
+      "ref": "report.md §5"
+    },
+    "P.bad": {
+      "meaning": "Only a few partners can track one pivot on every cheap matching.",
+      "cases": [
+        "dense signed exchange"
+      ],
+      "ref": "report.md §5"
+    },
+    "P.insert": {
+      "meaning": "Use strict Hall to insert a single pivot edge into an otherwise common matching.",
+      "cases": [
+        "dense signed exchange"
+      ],
+      "ref": "report.md §5"
+    },
+    "A.batch": {
+      "meaning": "Process batches with one continuation color carrying a basis of the remaining targets.",
+      "cases": [
+        "ordinary rounding"
+      ],
+      "ref": "report.md §7"
+    }
+  },
+  "extend": {
+    "A.settle": [
+      "ordinary verification",
+      "graph return"
+    ],
+    "P.settle": [
+      "ordinary verification",
+      "graph return"
+    ],
+    "A.refund": [
+      "recorded interval"
+    ],
+    "P.refund": [
+      "recorded interval"
+    ],
+    "A.screen": [
+      "failed compensation",
+      "recorded interval"
+    ],
+    "A.moment": [
+      "valuation transfer",
+      "final reserve by side"
+    ],
+    "P.moment": [
+      "valuation transfer",
+      "final reserve by side"
+    ],
+    "A.fees": [
+      "comparable stock"
+    ],
+    "P.front": [
+      "comparable stock"
+    ],
+    "P.cycle": [
+      "fixed pivot",
+      "common survivors"
+    ],
+    "P.head": [
+      "protected extreme"
+    ],
+    "P.privateBlock": [
+      "arbitrary label batches"
+    ],
+    "A.finish": [
+      "bounded singleton",
+      "bounded two-agent entry"
+    ],
+    "P.pack": [
+      "two-agent terminal angle"
+    ],
+    "I.guard": [
+      "simultaneous verification"
+    ],
+    "I.dominate": [
+      "one common witness per row"
+    ],
+    "P.drift": [
+      "first-child stop"
+    ],
+    "A.blocks": [
+      "path transfers"
+    ]
+  },
+  "edits": [
+    {
+      "remove": {
+        "A.scales": [
+          "scale choice"
+        ],
+        "A.quota": [
+          "first trial",
+          "paired trial"
+        ],
+        "I.weight": [
+          "ordinary aggregation",
+          "exceptional return"
+        ],
+        "I.winner": [
+          "ordinary return"
+        ],
+        "P.overshoot": [
+          "quota accounting"
+        ],
+        "P.reject": [
+          "exceptional return"
+        ],
+        "P.product": [
+          "ordinary return",
+          "global charge"
+        ]
+      },
+      "by": [
+        "A.fixedratio",
+        "A.twocalls",
+        "I.two",
+        "P.all",
+        "P.split",
+        "P.scale"
+      ],
+      "why": "A fixed attempt budget pays for both alternatives. Only a retained graph drop is passed upwards, with no weight or quota prediction.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "A.early": [
+          "positive continuation"
+        ],
+        "B.early": [
+          "positive continuation"
+        ],
+        "I.memo": [
+          "paired verification"
+        ],
+        "P.early": [
+          "ordinary return"
+        ]
+      },
+      "by": [
+        "A.twocalls",
+        "P.all",
+        "A.settle"
+      ],
+      "why": "Run paired verification directly. No chronological test must predict whether a prior layout would be accepted.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "A.cap": [
+          "dense payment",
+          "terminal payment"
+        ],
+        "B.cap": [
+          "dense payment",
+          "terminal payment"
+        ],
+        "P.cap": [
+          "dense payment",
+          "terminal payment"
+        ]
+      },
+      "by": [
+        "B.big",
+        "P.drift",
+        "P.split"
+      ],
+      "why": "Stop after a large first result and retain the full verified set. Each preceding short result contributes fewer than K stale edges.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "A.replay": [
+          "verified continuation",
+          "graph return"
+        ],
+        "I.list": [
+          "continuation",
+          "graph return"
+        ]
+      },
+      "by": [
+        "I.guard",
+        "I.dominate",
+        "P.direct"
+      ],
+      "why": "The caller subtracts graphs and keeps a matching that simultaneously witnesses every removed edge. It needs no batch order.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "A.deputy": [
+          "compensating transfers",
+          "neutral destination"
+        ]
+      },
+      "by": [
+        "A.compensate",
+        "A.blocks",
+        "P.blocks",
+        "I.pool"
+      ],
+      "why": "The historical estimate charged a path under compensation and proposed that no weighted block choice was needed. The inherited neutral destination needs its own check in review.json.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "P.lastPublic": [
+          "enclosed terminal placements"
+        ]
+      },
+      "by": [
+        "P.public",
+        "P.bulk",
+        "P.scale",
+        "P.last"
+      ],
+      "why": "Use the same graph-state calculation for eligible batches down to terminal depth. Keep the terminal event-size argument.",
+      "ref": "report.md §1"
+    },
+    {
+      "remove": {
+        "A.cycles": [
+          "private price construction"
+        ],
+        "A.skeleton": [
+          "private price construction"
+        ],
+        "A.grid": [
+          "private price construction"
+        ],
+        "B.store": [
+          "private price construction"
+        ]
+      },
+      "by": [
+        "A.expression",
+        "A.convert"
+      ],
+      "why": "One family of prefix expressions prices all private edges without a four-cycle scan or digit corrections.",
+      "ref": "report.md §2"
+    },
+    {
+      "remove": {
+        "P.size": [
+          "launch budget"
+        ],
+        "P.grid": [
+          "conversion",
+          "reserve"
+        ],
+        "P.cycles": [
+          "private payment"
+        ]
+      },
+      "by": [
+        "P.realize",
+        "P.anchor"
+      ],
+      "why": "Bound the mark count using shared prefixes. Obtain k large slacks by contradicting the optimization with anchors from dual prices.",
+      "ref": "report.md §2"
+    },
+    {
+      "remove": {
+        "A.install": [
+          "ordinary verification",
+          "graph return",
+          "early test"
+        ],
+        "B.measured": [
+          "significant lift"
+        ],
+        "P.install": [
+          "ordinary verification",
+          "graph return"
+        ]
+      },
+      "by": [
+        "A.settle",
+        "P.settle",
+        "I.guard",
+        "P.direct",
+        "I.accuracy",
+        "A.twocalls"
+      ],
+      "why": "Use the child matching and a single calibration grant test for every significant lift. The early verification site is also removed.",
+      "ref": "report.md §3"
+    },
+    {
+      "remove": {
+        "A.release": [
+          "measured exit",
+          "null exit"
+        ],
+        "B.fee": [
+          "measured exit",
+          "null exit"
+        ],
+        "P.release": [
+          "measured exit",
+          "null exit"
+        ]
+      },
+      "by": [
+        "A.fees",
+        "I.fees",
+        "P.front",
+        "A.settle"
+      ],
+      "why": "Keep bonuses numerical until a successful payout. Test the original unspent account for every division.",
+      "ref": "report.md §3"
+    },
+    {
+      "remove": {
+        "A.opposite": [
+          "conversion record",
+          "nomination record"
+        ],
+        "P.opposite": [
+          "conversion record",
+          "nomination record"
+        ]
+      },
+      "by": [
+        "A.refund",
+        "P.refund",
+        "A.record",
+        "I.host",
+        "P.fragment"
+      ],
+      "why": "Use the same two-coordinate refund with an empty second interval after either kind of adverse record. The other layout and intact hosts remain necessary.",
+      "ref": "report.md §4"
+    },
+    {
+      "remove": {
+        "B.bite": [
+          "failed compensation"
+        ]
+      },
+      "by": [
+        "A.screen",
+        "B.share",
+        "P.refund"
+      ],
+      "why": "One range screen for normalized shares implies the restoration bound whenever it passes.",
+      "ref": "report.md §4"
+    },
+    {
+      "remove": {
+        "A.dyadic": [
+          "valuation transfer"
+        ],
+        "P.dyadic": [
+          "valuation transfer"
+        ]
+      },
+      "by": [
+        "A.moment",
+        "P.moment",
+        "P.list"
+      ],
+      "why": "Scale the signed integrand to a two-color moment target with a positive error buffer in both rows.",
+      "ref": "report.md §4"
+    },
+    {
+      "remove": {
+        "A.median": [
+          "wide exchange"
+        ],
+        "A.simple": [
+          "flat exchange"
+        ],
+        "A.signs": [
+          "terminal exchange"
+        ],
+        "B.range": [
+          "dense signed exchange"
+        ],
+        "B.pendant": [
+          "movable piece"
+        ]
+      },
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ],
+      "why": "Use the same enumeration and potential selector. The distinct existence proofs for flat, protected and terminal cases remain charged.",
+      "ref": "report.md §5"
+    },
+    {
+      "remove": {
+        "P.median": [
+          "median triples"
+        ],
+        "P.path": [
+          "intersection path"
+        ],
+        "P.half": [
+          "intersection path"
+        ],
+        "P.count": [
+          "wide exchange"
+        ]
+      },
+      "by": [
+        "P.sharedcount",
+        "P.bad",
+        "P.insert",
+        "P.cycle"
+      ],
+      "why": "A fixed pivot and one strict Hall insertion replace the median triples, long paths and two-endpoint survival proof.",
+      "ref": "report.md §5"
+    },
+    {
+      "remove": {
+        "A.joint": [
+          "genuine comparable",
+          "enclosed common mate",
+          "terminal comparable"
+        ],
+        "P.joint": [
+          "genuine comparable",
+          "enclosed common mate",
+          "terminal comparable"
+        ]
+      },
+      "by": [
+        "A.fees",
+        "P.front",
+        "A.support",
+        "A.bits"
+      ],
+      "why": "Apply posted maxima and minima also at comparable exits including common and terminal mates. Keep the ordinary choice of orientation on cycles.",
+      "ref": "report.md §6"
+    },
+    {
+      "remove": {
+        "A.exceptional": [
+          "exceptional refunds"
+        ],
+        "P.exceptional": [
+          "exceptional refunds"
+        ]
+      },
+      "by": [
+        "A.batch",
+        "A.privateBlock",
+        "P.privateBlock",
+        "I.rates"
+      ],
+      "why": "Process refund labels in the same ordered batches as the other colors. Keep a dimension bound on the rate family.",
+      "ref": "report.md §7"
+    },
+    {
+      "remove": {
+        "A.proportional": [
+          "final high-rank reserve"
+        ]
+      },
+      "by": [
+        "A.moment",
+        "P.moment"
+      ],
+      "why": "Constrain both final sides by a two-color moment division of the reserve.",
+      "ref": "report.md §7"
+    },
+    {
+      "remove": {
+        "A.short": [
+          "equalizing prefix",
+          "large old difference",
+          "missing cross edge"
+        ],
+        "B.two": [
+          "population entry",
+          "finite solver"
+        ],
+        "B.single": [
+          "population entry",
+          "child leaf",
+          "physical primitive",
+          "finite solver"
+        ]
+      },
+      "by": [
+        "A.finish",
+        "P.finish",
+        "B.small",
+        "P.pack",
+        "P.orient",
+        "B.allnull"
+      ],
+      "why": "The estimate assumes every eligible one- and two-person input goes through the ordinary bounded solver, including a singleton after a genuine division. The null and prescribed priorities remain.",
+      "ref": "report.md §8"
+    },
+    {
+      "remove": {
+        "I.budget": [
+          "fee release"
+        ],
+        "I.stat": [
+          "fee release"
+        ],
+        "I.fees": [
+          "fee release"
+        ]
+      },
+      "by": [
+        "A.settle"
+      ],
+      "why": "Only the release use disappears. Verification and settlement still need the other promises.",
+      "ref": "report.md §3"
+    },
+    {
+      "remove": {
+        "P.cycle": [
+          "median triples",
+          "intersection path"
+        ]
+      },
+      "by": [
+        "P.sharedcount",
+        "P.bad"
+      ],
+      "why": "Replace two old applications and keep the underlying cycle argument for the pivot and common survivors.",
+      "ref": "report.md §5"
+    }
+  ],
+  "claim": [
+    "A.scales",
+    "A.quota",
+    "I.weight",
+    "A.early",
+    "B.early",
+    "I.memo",
+    "I.winner",
+    "P.early",
+    "P.overshoot",
+    "P.reject",
+    "P.product",
+    "A.cap",
+    "B.cap",
+    "P.cap",
+    "A.replay",
+    "I.list",
+    "A.deputy",
+    "P.lastPublic",
+    "A.cycles",
+    "A.skeleton",
+    "A.grid",
+    "B.store",
+    "P.size",
+    "P.grid",
+    "P.cycles",
+    "A.install",
+    "B.measured",
+    "P.install",
+    "A.release",
+    "B.fee",
+    "P.release",
+    "A.opposite",
+    "P.opposite",
+    "B.bite",
+    "A.dyadic",
+    "P.dyadic",
+    "A.median",
+    "A.simple",
+    "A.signs",
+    "B.range",
+    "B.pendant",
+    "P.median",
+    "P.path",
+    "P.half",
+    "P.count",
+    "A.joint",
+    "P.joint",
+    "A.exceptional",
+    "P.exceptional",
+    "A.proportional",
+    "A.short",
+    "B.two",
+    "B.single"
+  ],
+  "evidence": {}
+}

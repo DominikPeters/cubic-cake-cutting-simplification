@@ -1,0 +1,4 @@
+# Keep manuscript and rubric fingerprints stable across checkouts.
+* text=auto eol=lf
+*.pdf binary
+proposals/pass30/historical-changes.csv -text

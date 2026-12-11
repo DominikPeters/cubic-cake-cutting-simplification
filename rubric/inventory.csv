@@ -1,0 +1,229 @@
+id,area,meaning,cases,sources,id_origin
+A.support,core,Optimize the open assignment and compute nonnegative support.,payments|entrance credits|terminal slot,prelim:65-94,excerpt
+A.raise,core,Raise every designated high-loss entry simultaneously to force positive slack.,fresh closures|verification payments,prelim:94-108,excerpt
+A.pay,core,Cut priced grants and a protected tail and inspect each required reading.,local progress|verified lists|terminal payments,app5:168-184,excerpt
+A.components,core,Contract the matched pairs and separate strong components.,entrance|after payment,app5:52-63,excerpt
+A.statistic,core,Use a gap in the means of a statistic to design separated fractional awards.,failed grant|inherited measurement,app5:80-114,excerpt
+A.null,core,Freeze null readers at favorites and protect the positive group.,entrance|effective residue|compiler,app5:115-122,excerpt
+A.short,core,Use an equalizing prefix or a protected whole-residue assignment with two agents.,equalizing prefix|large old difference|missing cross edge,app3:18-28,proposal
+B.single,core,Give the sole agent the residue and her label.,population entry|child leaf|physical primitive|finite solver,app3:16-17 app4:277 app5:43 app6:1204,proposal
+B.two,core,Dispatch pairs to the direct two-agent rule.,population entry|finite solver,app3:16-30 app6:1204,proposal
+B.null,core,Separate a mixture of null and positive rows.,entrance|effective account,app5:115-122,excerpt
+B.allnull,core,Complete immediately when all rows are null on the residue.,entrance|effective account,app5:115-122,excerpt
+B.split,core,A graph without matching coverage triggers a component division.,entrance|after payment,app5:52-63,excerpt
+B.fail,core,A failed grant or tail reading changes the payment to a measured return.,local progress|verified lists,app5:168-184,excerpt
+R.groups,core,Solve smaller populations with inherited holdings and dominated rivals.,real division,app4:250-287,excerpt
+I.dominate,core,A retired rival has a witness covering all future additions.,later grants|division|final assignment,prelim:30-64,excerpt
+I.open,core,The named matching obeys the entrance shortfall in current residue units.,launch|after payment,app1:57-69,excerpt
+I.plan,core,A fractional plan protects each outside comparison by its margin.,component plan|null plan|measured plan,app5:64-94,excerpt
+P.chain,core,Follow a witness through later deletions to a surviving comparison.,later grants|division,prelim:49-64,excerpt
+P.dual,core,Cancel dual prices to express assignment loss as a minimum sum of nonnegative slacks.,prices|private slacks|certificate tests,prelim:65-93,excerpt
+P.price,core,Control the price range by path gains and summed shortfalls.,entrance shift|terminal slot|trial support,prelim:94-108,excerpt
+P.raise,core,Raising all designated entries together preserves optimality.,fresh payment|verified lists,prelim:94-108,excerpt
+P.tail,core,Convert the payment test tolerance to domination and next-tail accuracy.,fresh payments|verified lists,app5:168-184,excerpt
+P.component,core,Order the components while retaining cross rivals until margins are supplied.,component plan,app5:52-63,excerpt
+P.measured,core,Centering the statistic preserves inside comparisons and separates both sides.,fresh division|measured return,app5:80-114,excerpt
+P.null,core,Resolve zero denominators and protect null comparisons through completion.,mixed rows|frozen labels,app5:115-122,excerpt
+A.panel,stock,"Read a panel, promote eligible backups and form the median cutoff.",stock formation,app5:846-912,excerpt
+A.bits,stock,Split reader blocks on threshold bits to select front labels.,common mate|neutral placement|comparable stock,app5:784-845,excerpt
+A.joint,stock,Optimize over matchings and orientations together with a mate correction.,genuine comparable|enclosed common mate|terminal comparable,app5:799-830 app6:511-515 app6:1006-1012,proposal
+A.angle,stock,Pair terminals along trees to find edge-disjoint cycles through a designated incidence.,nonneutral placement|terminal placement|comparable angles,app6:198-229 app6:1006-1024 app5:831-845,excerpt
+A.orient,stock,Place the mate at an opposite sign and enumerate orientations.,comparable stock|nonneutral placement|terminal cycle,app6:230-243,excerpt
+A.fees,stock,"Post the front maximum and back minimum, then credit a realized front fee.",neutral placement,app6:527-544,excerpt
+A.heads,stock,Match nonneutral pairs to heads through nonpendant readers.,direct fine placement,app2:66-116,excerpt
+A.topup,stock,Extend the cutoff by a latest-mark prefix covering the relevant audiences.,movable piece,app2:117-167,excerpt
+A.move,stock,Enumerate placements of the movable piece by exchange with eligible backups.,movable piece,app2:168-204,excerpt
+B.comparable,stock,Enough disjoint separated pairs give a comparable-stock batch.,stock formation,app5:846-912,excerpt
+B.equal,stock,An empty cutoff permits the equal-stock placement.,stock formation,app5:846-912,excerpt
+B.fixed,stock,A null cutoff row requires fixed placements without nominations.,nonempty cutoff,app6:495-527,excerpt
+B.mate,stock,Enough neutral mates permit threshold placement with fees.,fine stock,app6:527-591,excerpt
+B.flat,stock,Enough nearly constant mates permit the joint placement.,comparable stock,app5:821-845 app6:511-515,excerpt
+B.heads,stock,Insufficient pair-to-head matching switches to a movable piece.,direct fine placement,app2:94-116,excerpt
+I.near,stock,Backups obey the required movement error in each exposed row.,backup swaps|failed compensation|signed exchange,app5:846-912,excerpt
+I.host,stock,The inactive hosts remain intact at the required sites.,interval refund|signed exchange|failed compensation,app6:446-454,excerpt
+I.fees,stock,Front rates obey both a per-label bound and a total cap.,neutral verification|fee release|settlement,app6:527-544 app6:882-909,proposal
+P.panel,stock,Order statistics and promotion leave enough usable pieces even with ties.,stock formation,app5:846-912,excerpt
+P.bits,stock,Split blocks give distinct deletions or a monochromatic separation.,common mate|neutral placement|comparable stock,app5:784-820,excerpt
+P.joint,stock,A wrong bit improves the joint objective despite mate error.,genuine comparable|enclosed common mate|terminal comparable,app5:799-830 app6:511-515 app6:1006-1012,proposal
+P.pack,stock,Bound conflicts in the terminal paths to pack enough cycles.,nonneutral placement|terminal placement,app6:198-229 app6:1006-1024,excerpt
+P.orient,stock,Telescope the alternating weights and average over orientations.,comparable stock|nonneutral placement|terminal cycle,app6:230-243,excerpt
+P.front,stock,A matched front realizes the post and a wrong bit loses a gap.,neutral verification,app6:527-544 app6:819-881,excerpt
+P.heads,stock,Use the cover of a matching or a second heavy edge to bound missing angles.,direct fine placement,app2:66-116,excerpt
+P.topup,stock,Bound movement costs while retaining the signed score witness.,movable piece,app2:117-204,excerpt
+A.scales,schedule,Set depth-dependent degree ratios and choose the last dense depth against overhead.,scale choice,app4:49-69,proposal
+A.entry,schedule,Enter a genuine call at its first qualifying scale and descend one level for a modeled call.,genuine launch|enclosed launch,app1:77-84 app4:70-85,inferred
+A.quota,schedule,Accumulate child weights to a larger quota on the later trial.,first trial|paired trial,app4:155-169 app6:971-982,proposal
+A.early,schedule,Test a proposed list alone on its restored table before launching the alternative.,positive continuation,app6:925-978,proposal
+A.cap,schedule,Record at most K new closures on a successful local continuing payment.,dense payment|terminal payment,app1:138-148,proposal
+A.replay,schedule,Install the verified deletions with their original order and batch boundaries.,verified continuation|graph return,app1:138-148 app6:910-919,proposal
+A.finish,schedule,Use one representative and split the surplus over supported prices to exhaust the modeled piece.,last level|bounded population,app6:984-1005,excerpt
+B.depth,schedule,Terminal depth calls the direct modeled finish instead of another child.,trial execution,app1:102-113 app6:984-1005,inferred
+B.proposedSplit,schedule,A child division stops repetition and returns an unspent account for verification.,trial execution,app6:361-389,inferred
+B.done,schedule,A child completion stops repetition and supplies its full assignment for checking.,trial execution,app6:352-389,inferred
+B.outer,schedule,Compile a genuine division physically while an enclosed division returns its account.,division,app1:125-136 app6:352-354,inferred
+B.early,schedule,An approved single-slot list can skip the second layout.,positive continuation,app6:971-982,proposal
+B.cap,schedule,An oversized paid batch leaves extra beaten rivals open.,dense payment|terminal payment,app1:138-148,proposal
+R.trial,schedule,"Recurse with the same names and a modeled valuation on new cake, subject to an enclosing audit.",first trial|paired trial,app1:57-113 app6:344-359,inferred
+I.weight,schedule,Report the verified weight used by the caller's stopping test.,ordinary aggregation|exceptional return,app4:155-194,proposal
+I.memo,schedule,Preserve early payment choices and the actual legal cut replies.,paired verification,app6:941-968,proposal
+I.winner,schedule,A retained ordinary list reached the last attempted slot's quota.,ordinary return,app4:155-180 app6:971-982,proposal
+I.list,schedule,Every listed deletion keeps the witness and position of its original batch.,continuation|graph return,app6:361-383 app6:910-919,proposal
+P.early,schedule,Every ordinary paired acceptance would also pass its candidate-only test.,ordinary return,app6:925-969,proposal
+P.overshoot,schedule,Bound the final child overshoot at every depth.,quota accounting,app4:155-178,proposal
+P.reject,schedule,Control all abandoned weight when an exceptional result replaces the trials.,exceptional return,app4:176-190,proposal
+P.product,schedule,Sum earlier slot costs and iterate the convergent multiplicative overhead.,ordinary return|global charge,app4:180-194,proposal
+P.cap,schedule,Keeping beaten rivals open preserves matching coverage and entrance tolerance.,dense payment|terminal payment,app1:138-148,proposal
+P.finish,schedule,The last slot can exhaust the cake and give every modeled reader a favorite.,last level|bounded population,app6:984-1005,excerpt
+A.classes,model,Join whole incoming classes using heavy incidences and choose representatives by individual heavy degree.,dense launch,app2:270-289 app6:418-425,inferred
+A.shift,model,Shift the large base targets by entrance credits.,dense slot|terminal slot,app3:32-50,inferred
+A.layouts,model,"Place working slots, payment pieces and disjoint spares so the other trial retains intact hosts.",first trial|paired trial,app6:418-454,inferred
+A.bases,model,Cut positive large bases and balanced caps after fixing label multiplicities.,trial setup,app6:446-469,inferred
+A.convert,model,Express deficits and debits by marks read in representative units.,public deficits|private deficits|debits,app6:470-493,excerpt
+A.cycles,model,Set aside edge-disjoint four-cycles of maximum imbalance.,private price construction,app1:150-179,proposal
+A.skeleton,model,Store a four-cycle-free support and interpolate missing entries along three edges.,private price construction,app1:183-202,proposal
+A.grid,model,Correct deficits downwards using shared radix marks.,private price construction,app1:190-208,proposal
+B.select,model,A suppressed component keeps its incoming classes.,dense launch,app2:270-289,inferred
+B.private,model,Private labels admit a shared valuation mechanism while public labels need separate audiences.,price construction|pooling,app6:418-425 app6:470-489,inferred
+B.clip,model,Cap a large deficit for physical conversion while guarding the original rival.,deficit conversion,app6:470-481,inferred
+B.store,model,An edge completing a stored four-cycle is reconstructed.,private price construction,app1:183-198,proposal
+I.class,model,Incoming classes stay whole on the slot and can only merge below it.,enclosed launch|common mate|private pooling,app2:270-289,inferred
+I.zero,model,The matched deficits after the credit shift stay exactly zero.,converted entrance,app3:32-50 app6:483-489,inferred
+I.debit,model,Every physical cap debit is nonnegative and total caps agree across labels.,conversion|raw audit,app6:446-479,inferred
+I.price,model,One-sided private score errors are bounded and a positive bound can fund k true losses.,reserve|private payment|verification,app1:173-179 app1:215-232,inferred
+P.classes,model,Private labels persist on a continuing path and the number of nonsingleton classes is controlled.,common mate|launch budget,app2:281-289,inferred
+P.public,model,Bound all distinct public incidences using first light or suppressed exposure.,direct charges|enclosed charges,app2:290-304,excerpt
+P.shift,model,The entrance shift keeps physical credits feasible and eliminates the matched deficits.,converted entrance,app3:32-50,inferred
+P.clip,model,A clipped rival cannot be assigned and its comparison is conservative.,modeled entrance|verification,app6:470-493,excerpt
+P.size,model,Count common neighbors and exceptional edges to bound private pricing marks.,launch budget,app1:200-207,proposal
+P.grid,model,Bound interpolation error and realize the correction with constantly many digits.,conversion|reserve,app1:183-208,proposal
+P.cycles,model,The disjoint alternating sums force k different large slacks.,private payment,app1:210-213 app1:233-244,proposal
+A.compare,audit,"Align opposed lists, cancel overlap and take equal-reference arms.",valuation transfer|raw angle check,app5:204-230 app6:313-326,excerpt
+A.dyadic,audit,Realize a fractional region by repeated bisection favoring the lighter true half.,valuation transfer,app6:244-312,proposal
+A.worst,audit,Choose the largest excess after subtracting each row's own allowance.,valuation transfer,app3:51-117 app6:635-676,excerpt
+A.reserve,audit,Mark the largest demand and extend the reserve for the signed arms.,discrepancy demand|private price demand,app6:677-708 app1:224-232,excerpt
+A.compensate,audit,Use a tree of transfers to spread a reserve withdrawal.,withdrawal,app5:928-949,excerpt
+A.refund,audit,Restore owners by minimum shares of the union of two removals and calibration cake.,failed compensation,app5:123-167 app6:709-741,excerpt
+A.screen,audit,Inspect relative shares for a separating statistic.,effective shares|restored shares,app6:709-762,excerpt
+A.settle,audit,Cut the caller's calibration cake into grants and test them.,inherited measurement,app3:118-192,excerpt
+A.install,audit,Rebuild actual losses and verify each proposed deletion through payment.,ordinary verification|graph return|early test,app6:763-797 app6:925-970,proposal
+A.signed,audit,Move equal-reference arms between eligible whole hosts.,dense exchange|terminal exchange,app5:913-927 app6:798-818,excerpt
+A.privatePay,audit,Pay for k private incidences on the true entrance graph.,small price-funded tail,app1:233-251,excerpt
+A.record,audit,Record a working interval whose relative share disagrees with the reference.,angle conversion|failed nomination,app6:545-591 app6:819-881,excerpt
+A.opposite,audit,Use the other layout's intact slot and refund its minimum share.,conversion record|nomination record,app6:819-881,proposal
+A.release,audit,Release promised front fees and recenter the statistic.,measured exit|null exit,app6:882-909,proposal
+B.measure,audit,Failed entrance measurements give an immediate division.,stock|conversion,app6:428-494,excerpt
+B.transfer,audit,A failed transfer requires a saved source layout.,compensation,app6:709-741,excerpt
+B.bite,audit,A large removed share gives a split before restoration.,failed compensation,app6:709-741,proposal
+B.share,audit,A large variation in shares leads to a measured division.,effective shares|restored shares,app6:709-762,excerpt
+B.significant,audit,A significant share admits a verified inherited outcome.,held piece|opposite layout,app6:763-818,excerpt
+B.measured,audit,Settle a measurement separately from verifying a graph result.,significant lift,app3:118-192 app6:763-797,proposal
+B.funded,audit,An affordable funded discrepancy supersedes calibrated placement.,small held tail,app6:798-818,excerpt
+B.price,audit,A private-price attainer requires its own funding witness.,reserve demand|small held tail,app1:224-251,excerpt
+B.record,audit,A recorded discrepancy forces the opposite-layout test.,calibrated exit,app6:819-881,excerpt
+B.fee,audit,A division carrying current fees needs release.,measured exit|null exit,app6:882-909,proposal
+I.budget,audit,The sum of relative shortfalls stays within the depth allowance.,valuation transfer|settlement|fee release,app3:51-117,proposal
+I.density,audit,Remaining density is uniformly bounded away from zero.,two-piece refund|interval refund|compiler,app5:95-122 app6:361-383,excerpt
+I.stat,audit,Named readers retain a usable gap on the actual account.,settlement|fee release|measured division,app6:361-383 app3:118-192,proposal
+I.guard,audit,Every deleted comparison has sufficient modeled lead in held units.,trial stop|payment replay,app6:397-410,excerpt
+I.intact,audit,The failed test leaves its named unspent matching and physical layout available.,failed transfer|failed payment,app6:709-762,excerpt
+I.signal,audit,The reserve covers all errors and its attainer supplies a signal.,small held tail|restoration,app6:677-708 app6:798-818,excerpt
+I.nominate,audit,Each passing cycle identifies a distinct edge with a tested raw gap.,angle check|calibrated exit,app6:545-591,excerpt
+P.compare,audit,Extract an interval pair from an adverse aggregate comparison.,valuation transfer|raw angle check,app5:204-230,excerpt
+P.dyadic,audit,Bound the lighter-half construction in both measures at logarithmic cost.,valuation transfer,app6:244-312,proposal
+P.list,audit,Encode signed comparisons with refunds and control selection losses.,verification,app6:244-326,excerpt
+P.reserve,audit,The last mark bounds every demand and the signal survives extension.,error coverage|small held tail,app6:677-708,excerpt
+P.compensate,audit,Sum transfer imbalances to a common debit with bounded error.,withdrawal,app5:928-949,excerpt
+P.refund,audit,Two refunds leave either a measurable separation or small restorable shares.,failed compensation,app5:123-167,excerpt
+P.share,audit,Transfer statistics between densities without losing all separation.,effective shares|restored shares,app5:95-114 app6:742-762,excerpt
+P.settle,audit,A success preserves the old account and a failure supplies a fresh gap.,inherited measurement,app3:118-192,excerpt
+P.guard,audit,Bound losses of an earlier witness through successive child calls.,trial stop,app6:397-410,excerpt
+P.install,audit,Translate transferred guards into affordable assignment loss in the true table.,ordinary verification|graph return,app6:763-797,proposal
+P.signal,audit,A relative trigger and a small held share give an absolute signal.,signed exchange|private payment,app6:798-818 app1:233-251,excerpt
+P.nominate,audit,Keep alternating weight through modeled grants and test nominations.,nonneutral placement,app6:545-591 app6:635-676,excerpt
+P.opposite,audit,"The opposite minimum-share refund protects the owner, spare density and discrepancy.",conversion record|nomination record,app6:819-881,proposal
+P.fixed,audit,Exclude a positive calibrated exit after fixed placements.,equal stock|null cutoff,app6:819-881,excerpt
+P.release,audit,Removing promised rates preserves a usable gap and bounded shortfall.,measured exit|null exit,app6:882-909,proposal
+P.precision,audit,Order tolerances so no child gap chooses the parent's precision.,all depths,app3:217-370,excerpt
+A.cert,progress,Enumerate sparse marked certificates and compare surviving counts.,movable piece|dense exchange|terminal exchange,app5:185-203 app2:205-269,excerpt
+A.rank,progress,Recognize loss of rank in the graph of individual heavy incidences.,dense signed exchange|pendant placement,app2:305-311,excerpt
+A.median,progress,Choose oriented pairs by the gain over endpoint medians.,wide exchange,app6:80-112,proposal
+A.simple,progress,Use a nearly flat mate and favor the smaller color at a mixed label.,flat exchange,app6:63-79,proposal
+A.signs,progress,Find opposed holders on a path and try both signs at the same pair.,terminal exchange,app6:1025-1059,proposal
+B.rank,progress,A rank loss can pay for a deletion below bulk size.,dense signed exchange|pendant placement,app2:305-311 app6:158-197,excerpt
+B.range,progress,Low range at one label enables the flat mate.,dense signed exchange,app6:63-112,proposal
+B.pendant,progress,A nearly constant head allows direct comparison with a protected reader.,movable piece,app2:225-239,proposal
+B.terminal,progress,The terminal level can accept a constant certificate reduction.,funded exchange,app6:1025-1059,excerpt
+I.certificate,progress,Certificate counts decrease monotonically and dominate the product for descendant groups.,real split|verified step,app5:185-203,excerpt
+P.certificate,progress,Inject tuples of child certificates by connecting contracted parts with trees.,real split,app5:185-203,excerpt
+P.rank,progress,Count strict rank losses with departed vertices retained as isolates.,dense signed exchange|pendant placement,app2:305-311 app4:209-212,excerpt
+P.cycle,progress,Build a cycle through two incidences that avoids a third neighbor.,movable piece|median triples|intersection path,app6:10-27,proposal
+P.head,progress,Bound the number of heads surviving a fixed certificate using a protected extreme.,movable piece,app2:205-269,excerpt
+P.flat,progress,Color connectivity through inherited classes persists unless rank drops.,flat exchange,app6:63-79,excerpt
+P.median,progress,A positive gain in every triple yields many oriented candidates.,median triples,app6:80-112,proposal
+P.path,progress,Cancel internal columns on an even path in a common surviving graph.,intersection path,app6:113-157,proposal
+P.half,progress,Force small endpoint ranges with both original median bounds available.,intersection path,app6:113-157,proposal
+P.count,progress,Bound edges of the path-free candidate graph and double-count survivors.,wide exchange,app6:113-157,proposal
+P.signs,progress,Opposite signs cannot both retain a common cheap matching.,terminal exchange,app6:1025-1059,excerpt
+A.moment,compile,Round moment constraints by refining the fractional cells.,bounded division|market boundary|exceptional refunds,app5:231-251,excerpt
+A.privateBlock,compile,Use private refinement blocks and make only the relevant run boundaries public.,ordinary rounding,app5:315-362,excerpt
+A.represent,compile,Split an ordinary class when a prefix reveals a failed approximation.,ordinary rounding,app5:260-292 app5:315-362,excerpt
+A.restart,compile,Double the budget and designate separated rows for a restart.,low rank,app5:636-683,excerpt
+A.menu,compile,Offer two families of pieces with supported assignments.,designated restart,app5:669-756,excerpt
+A.cleanup,compile,Redistribute unchosen offers and rematch base grants.,designated restart,app5:669-756,excerpt
+A.prescribe,compile,Prepare a supported follow-on division on the largest group's reserve.,designated restart,app5:669-756,excerpt
+A.exceptional,compile,Round exceptional labels before the remaining rates.,exceptional refunds,app3:371-397,proposal
+A.stat,compile,Combine prefix tests into a separating statistic.,high rank|designated restart,app3:398-426 app5:636-708,excerpt
+A.options,compile,Construct rival options for opposite-side readers at a mixed label.,high rank,app5:524-601,excerpt
+A.partners,compile,Double opposite partners up to the available ratio.,high rank,app5:524-615,excerpt
+A.proportional,compile,Take earliest marks for proportional pieces and pool them by side.,final high-rank reserve,app5:606-615,proposal
+B.small,compile,Use direct rounding for bounded populations.,population entry|division,app3:15-30 app5:636-670,excerpt
+B.refine,compile,An unrepresented row forces another ordinary class.,ordinary rounding,app5:260-292 app5:315-362,excerpt
+B.restart,compile,An overrun triggers designation and a fresh attempt.,ordinary rounding,app5:636-683,excerpt
+B.menu,compile,A restarted attempt needs additional offer families and cleanup.,low rank,app5:669-756,excerpt
+B.high,compile,A large class count triggers the high-rank measured split.,ordinary rounding,app3:398-426 app5:636-683,excerpt
+R.prescribed,compile,Compile a prescribed next split on the largest child's reserve.,designated restart,app5:669-773,excerpt
+I.margin,compile,Physical rounding preserves planned separation with sufficient child accuracy.,rounding|child entry,app5:636-756,excerpt
+I.prescribed,compile,The designated split delivers stronger margins and a minority bound.,next compilation,app5:669-773,excerpt
+I.rates,compile,The exceptional rate labels remain controlled across lifts.,exceptional refunds|ordinary rounding,app3:371-397,excerpt
+P.moment,compile,Vertex sparsity and weighted bisection make all moment errors small.,bounded division|market boundary|exceptional refunds,app5:231-251,excerpt
+P.switch,compile,Surrogate moments can be realized with few switches.,private blocks,app5:293-314,excerpt
+P.privateBlock,compile,Charge private refinement and public endpoints within the representative budget.,ordinary rounding,app5:315-362,excerpt
+P.restart,compile,Charge doubling restarts to the minority they force.,low rank,app5:757-773 app3:434-457,excerpt
+P.menu,compile,Preserve a true cross-family gap after cleanup and rematching.,designated restart,app5:669-756,excerpt
+P.exceptional,compile,Handle exceptional labels without an additional depth factor.,exceptional refunds,app3:371-397,proposal
+P.stat,compile,Conversion of the statistic keeps enough positive agents on both sides.,high rank,app3:398-426,excerpt
+P.options,compile,Each conflicting option forces guarded progress and preserves the next round.,high rank,app5:524-615,excerpt
+P.partners,compile,Charge later partners to earlier losses and contract the product of ratios.,high rank,app5:524-615,excerpt
+A.market,market,Solve an equal-budget market on measured cells and split costly goods.,market entrance|reserve repricing,app5:385-421,excerpt
+A.stacks,market,Round the spending into stacks of nearly unit price.,market entrance,app5:420-425,excerpt
+A.reserveGrid,market,Choose starting boundaries and form a small reserve with a priced grid.,reserve repricing,app5:435-451 app3:427-433,excerpt
+A.spend,market,Choose capped spending deviations and physically realize split boundary cells.,market grants,app5:452-477,excerpt
+A.correct,market,Correct the numerical table and find supporting prices on the reserve.,market continuation,app5:478-501,excerpt
+A.merge,market,Attach the independent leftover solution by agent to the labels won on the reserve.,market leftovers,app5:502-523,excerpt
+B.spend,market,An extreme utility ratio calls for a capped grant.,market grants,app5:452-477,excerpt
+R.reserve,market,Solve the reserve with corrected holdings and inherited market prices.,market continuation,app5:478-518,excerpt
+R.left,market,Solve the leftover cake with fresh holdings and attach by winner.,market leftovers,app5:502-518,excerpt
+I.grid,market,Pass measured cells with a price cap supporting the reserve entrance.,market continuation,app3:427-433 app5:447-451,excerpt
+I.floor,market,Every positive winner receives a minimum gain.,high rank|null comparisons,app5:519-523,excerpt
+P.market,market,Bound expensive-cell refinements through growth of log utilities.,market entrance|reserve repricing,app5:385-421,excerpt
+P.stacks,market,Bound stack prices and the value of their goods.,market grants,app5:420-425,excerpt
+P.reserveGrid,market,Control reserve size while retaining enough utility for spending correction.,reserve repricing,app5:435-451,excerpt
+P.correct,market,The support error admits a quadratic spending correction.,market continuation,app5:478-501,excerpt
+P.merge,market,"Combine both solution errors under the winning permutation, including null rows.",market leftovers,app5:502-523,excerpt
+P.binary,market,Sum precision losses and costs over the two recursive children.,market accuracy,app5:502-523,excerpt
+P.floor,market,The top-round gain survives terminal approximation.,market grants,app5:519-523,excerpt
+A.blocks,cost,Order grants by the common refinement of all live partitions.,descendant grants|compensating transfers,app6:1078-1142,excerpt
+A.pool,cost,Pool private grants and recut the modeled quotas exactly.,descendant grants,app6:1128-1167 app3:193-216,excerpt
+A.deputy,cost,Choose block representatives by total normalized reading cost.,compensating transfers|neutral destination,app6:1100-1110 app6:1136-1142,proposal
+I.endpoints,cost,Preserve ordered run values and reuse recorded endpoints in every live audience.,grant passes|held regions,app3:193-216 app6:1168-1192,excerpt
+I.pool,cost,A private recut preserves the required modeled values.,ancestor audit,app6:1128-1167,excerpt
+P.blocks,cost,"Bound owner-block changes, endpoint crossings and transfer audiences.",launch budget,app4:102-154 app6:1136-1167,excerpt
+P.drift,cost,Control stale incidences and the size of the attempted subtree.,ancestor readings,app4:86-154 app6:1078-1127,excerpt
+P.launch,cost,"Fit ancestor readings, price marks and additive work into the launch allowance.",all launches,app4:86-154,excerpt
+P.bulk,cost,Sum public batches across scales and charge truncated batches to distinct edges.,dense payments|capped batches,app4:196-208,excerpt
+P.strong,cost,Charge a polynomial certificate reduction to a logarithmic count.,dense exchanges,app4:213-228,excerpt
+P.last,cost,Control final placements by geometric edge loss and exchanges by certificate loss.,genuine terminal placements|terminal exchanges,app4:213-228,excerpt
+P.lastPublic,cost,Charge final enclosed placements against public incidences of the predecessor.,enclosed terminal placements,app4:213-228 app6:390-396,proposal
+P.compile,cost,"Assign compilation costs to real minorities and closures, including inherited work.",low rank|high rank|frozen null group,app3:434-457 app5:757-773,excerpt
+P.depart,cost,A minority agent is charged at most once on leaving the phase.,real division,app4:229-239,excerpt
+P.phases,cost,Sum squared phase sizes per agent and pay once per named comparison.,global bound,app4:240-249,excerpt

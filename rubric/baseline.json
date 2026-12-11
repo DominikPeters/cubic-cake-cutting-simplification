@@ -1,0 +1,28 @@
+{
+  "version": "R1",
+  "inventory_sha256": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "axes": {
+    "A": "Protocol rules",
+    "B": "Branches",
+    "R": "Recursive roles",
+    "I": "Handoffs",
+    "P": "Proof arguments"
+  },
+  "totals": {
+    "A": 71,
+    "B": 42,
+    "R": 5,
+    "I": 29,
+    "P": 81
+  },
+  "cases": 366,
+  "source_sha256": {
+    "app1": "6d49660883588ae40489bd4e416a4cc7ae79ca85c0309e7a3cf8671a051b9591",
+    "app2": "5f64ca9a2ec4abb41e91749cbfb4551d587bff7e17193d5a1d1b90f16e4b600e",
+    "app3": "b8c0bc2fc101ad523c62fb5ed3e8cfe76f9875e8fb0994fac82196ec014b8e4b",
+    "app4": "1b3e98fe8518465a18d5a4d82bed7e2e329ad6797143c36e0394df84ea131dbc",
+    "app5": "720cae8b315a0f43005dab1e6b8ce8737d1791ed1cf7f0f96324301f611aa0ff",
+    "app6": "698d8bab9a2c1445e3142418991bf611ea49f709c0c3418a92a8c4c2fc970401",
+    "prelim": "05b4391fa5e07bc7002a16e8956f77d975c27689917dbf342f44c8bae525ae3c"
+  }
+}

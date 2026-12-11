@@ -1,0 +1,12 @@
+{
+  "name": "Withhold the unresolved neutral-destination use",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [
+    {
+      "id": "A.deputy",
+      "case": "neutral destination",
+      "why": "app6.tex lines 1109–1110 and 1141 also invoke the minimizer for a neutral destination inside a private class. The archived path paragraph addresses transfer edges. Require an explicit replacement and cost argument for this second use."
+    }
+  ],
+  "add": {}
+}
