@@ -6,34 +6,33 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
-- [Current proposal and audit](proposals/next/README.md), [two-child handoff](proposals/next/handoff.md) and [optional market chain](proposals/next/division.md)
-- [Earlier 35-point proposal](proposals/pass30/report.md) and [review of that estimate](proposals/pass30/README.md)
+- [Current proposal](proposals/compiler/README.md) with the [common reserve](proposals/compiler/common.md), [rounding theorem](proposals/compiler/rounding.md) and [high-rank exit](proposals/compiler/ballots.md)
+- [Two-child trial](proposals/next/README.md), [handoff audit](proposals/next/handoff.md) and [optional market chain](proposals/next/division.md)
+- [Earlier proposal](proposals/pass30/report.md) and [review of that estimate](proposals/pass30/README.md)
 
 ## Current research state
 
-The **experimental manuscript** remains the mathematical baseline. The current candidate uses at most two children per layout, one comparison inequality for the returned graph, delayed placement with no provisional fees, and one pivot for signed exchanges. Its local proofs and tests are in [the research notes](proposals/next/README.md). Integration and a full mathematical review are outstanding.
+The **experimental manuscript** remains the mathematical baseline. The current research candidate combines the earlier two-child trial with a division procedure that keeps the same population through all retries. It returns a single actual division. A child no longer has to carry out a specially prescribed second split. The new [cost proof](proposals/compiler/common.md#cost-and-termination) charges the entire attempt to the minority of the actual split and the comparisons closed. The [trial audits](proposals/compiler/README.md#corrections-to-the-trial-and-scope) include corrections to the order of choosing threshold bits and to tied reserve marks.
 
 The reconstructed **R1 rubric** tracks 228 items and 366 named uses. One remaining use keeps an item fully charged. Shortening the write-up earns zero.
 
-| Dimension | Baseline | Earlier proposal after review | Current proposal | With market chain |
+| Dimension | Baseline | Earlier proposal after review | Two-child trial | With new compiler |
 |---|---:|---:|---:|---:|
-| Rules | 71 | 57 | 56 | 57 |
+| Rules | 71 | 57 | 56 | 54 |
 | Branches | 42 | 33 | 32 | 32 |
-| Recursive roles | 5 | 5 | 5 | 5 |
+| Recursive roles | 5 | 5 | 5 | 4 |
 | Handoffs | 29 | 27 | 26 | 26 |
-| Proof arguments | 81 | 72 | 72 | 73 |
-| Total | **228** | **194** | **191** | **193** |
-| Points saved | — | **34** | **37** | **35** |
+| Proof arguments | 81 | 72 | 72 | 72 |
+| Total | **228** | **194** | **191** | **188** |
+| Points saved | — | **34** | **37** | **40** |
 
-The goal is to save at least 30 points while preserving the exact guarantee. The [destination argument](proposals/next/audience.md) addresses both uses of the previously disputed representative rule. The current proposal saves **37 points (16.2%)** conditionally. Charging the same five supplementary duties as before gives **32**, up from 29. [Five more disputed charges](proposals/next/stress.json) give **27**. No score certifies correctness.
+The working saving is **40 points (17.5%)**, pending integration and review. Counting up to fifteen disputed costs in [successive groups of five](proposals/compiler/README.md#score-and-sensitivity) gives 35, 30, then 25. The target is at least 30. The independent market chain is excluded. No score certifies correctness.
 
-The [one-reserve alternative](proposals/next/division.md) replaces a binary recursion inside the market by a chain. Allocating unused options still requires the independent allocation contract elsewhere. The chain adds two duties on balance. The [connector construction](proposals/next/global.md) also shows why widening a representative class alone cannot justify dropping the movable case under the present local progress estimates.
-
-**Next mathematical work.** Integrate the [current proposal](proposals/next/README.md) in a separate copy of the manuscript. Check the global choice of exponents, all recursive return paths and the individual endpoint charges including rejected work. The [handoff audit](proposals/next/handoff.md) covers a failed withdrawal after a measured second child.
+**Next mathematical work.** Integrate the modified trial and compiler in a separate manuscript. Verify every true entrance and backup against the common contract, the precision of all nested returns and the full individual query bound, including discarded attempts. Preserve all six review areas in [the rubric](rubric/README.md). The [stronger rounding problem](proposals/compiler/rounding.md#a-sharp-bound-for-rounding-at-low-linear-rank) has its own matching bounds in the stated low-rank regime. Its lower bound does not apply to an arbitrary envy-free protocol.
 
 ## Reproduce the comparison
 
-Use Python 3.10 or later with assertions enabled. No Python packages are required.
+Use Python 3.10 or later with assertions enabled. No Python packages are required. The independent checks use Node.js 18 or later.
 
 ```sh
 python3 rubric/score.py
@@ -41,11 +40,15 @@ python3 rubric/score.py proposals/pass30/change.json
 python3 rubric/score.py proposals/pass30/change.json --overlay proposals/pass30/review.json
 python3 proposals/next/compare.py
 for check in proposals/next/check_*.py; do python3 "$check" || exit 1; done
+python3 rubric/score.py proposals/compiler/change.json --require-coverage
+node proposals/compiler/check_score.mjs
+node proposals/compiler/check_compiler.mjs
+python3 proposals/compiler/check_precision.py
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
 
-The first three commands inspect R1 and the earlier proposal. The current comparison checks the declared changes and restores each retired use individually. The finite examples exercise specific local arguments. The final two commands run the baseline unit tests and the experimental revision checks. The original v1 scoring program and historical scripts were missing at reconstruction. Their results are recorded in the historical report.
+See the [new test scope](proposals/compiler/README.md#reproduce-from-the-repository-root) and [v1 comparison](proposals/compiler/rubrics.md) before interpreting the numbers. The final two commands cover the original experimental revision.
 
 ## Source and provenance
 

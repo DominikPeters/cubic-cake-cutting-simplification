@@ -1,0 +1,42 @@
+{
+  "name": "Five questions specific to the one-loop revision",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [],
+  "add": {
+    "A.ballot": {
+      "meaning": "Count fixed two-sided selection separately from ballot construction.",
+      "cases": [
+        "mixed labels"
+      ],
+      "ref": "ballots.md"
+    },
+    "P.poolGain": {
+      "meaning": "Count summing complete-graph inequalities as an independent gain proof.",
+      "cases": [
+        "frozen competitors"
+      ],
+      "ref": "ballots.md"
+    },
+    "P.outlier": {
+      "meaning": "Charge the pivot loss bound on returning outliers separately from the earlier sign proof.",
+      "cases": [
+        "fixed pivot"
+      ],
+      "ref": "progress.md"
+    },
+    "A.splice": {
+      "meaning": "Charge reintroducing unused pieces between batches separately from redistribution.",
+      "cases": [
+        "offers"
+      ],
+      "ref": "common.md"
+    },
+    "P.restartGrowth": {
+      "meaning": "Charge growth across changes of physical residue independently of same-piece doubling.",
+      "cases": [
+        "renewal"
+      ],
+      "ref": "common.md"
+    }
+  }
+}
