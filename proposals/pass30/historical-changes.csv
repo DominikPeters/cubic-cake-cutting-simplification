@@ -1,0 +1,72 @@
+Report section,Proposed change,Inventory ID,Dimension
+1,Remove,A.scales,Protocol rules
+1,Remove,A.quota,Protocol rules
+1,Remove,I.weight,Handoffs
+1,Remove,A.early,Protocol rules
+1,Remove,B.early,Branches
+1,Remove,I.memo,Handoffs
+1,Remove,I.winner,Handoffs
+1,Remove,P.early,Proof arguments
+1,Remove,P.overshoot,Proof arguments
+1,Remove,P.reject,Proof arguments
+1,Remove,P.product,Proof arguments
+1,Remove,A.cap,Protocol rules
+1,Remove,B.cap,Branches
+1,Remove,P.cap,Proof arguments
+1,Remove,A.replay,Protocol rules
+1,Remove,I.list,Handoffs
+1,Remove,A.deputy,Protocol rules
+1,Remove,P.lastPublic,Proof arguments
+1,Add,A.fixedratio,Protocol rules
+1,Add,A.twocalls,Protocol rules
+1,Add,I.two,Handoffs
+1,Add,P.all,Proof arguments
+1,Add,P.split,Proof arguments
+1,Add,B.big,Branches
+1,Add,P.scale,Proof arguments
+2,Remove,A.cycles,Protocol rules
+2,Remove,A.skeleton,Protocol rules
+2,Remove,A.grid,Protocol rules
+2,Remove,B.store,Branches
+2,Remove,P.size,Proof arguments
+2,Remove,P.grid,Proof arguments
+2,Remove,P.cycles,Proof arguments
+2,Add,A.expression,Protocol rules
+2,Add,P.realize,Proof arguments
+2,Add,P.anchor,Proof arguments
+3,Remove,A.install,Protocol rules
+3,Remove,B.measured,Branches
+3,Remove,P.install,Proof arguments
+3,Remove,A.release,Protocol rules
+3,Remove,B.fee,Branches
+3,Remove,P.release,Proof arguments
+3,Add,P.direct,Proof arguments
+3,Add,I.accuracy,Handoffs
+4,Remove,A.opposite,Protocol rules
+4,Remove,P.opposite,Proof arguments
+4,Remove,B.bite,Branches
+4,Remove,A.dyadic,Protocol rules
+4,Remove,P.dyadic,Proof arguments
+4,Add,P.fragment,Proof arguments
+5,Remove,A.median,Protocol rules
+5,Remove,A.simple,Protocol rules
+5,Remove,A.signs,Protocol rules
+5,Remove,B.range,Branches
+5,Remove,B.pendant,Branches
+5,Remove,P.median,Proof arguments
+5,Remove,P.path,Proof arguments
+5,Remove,P.half,Proof arguments
+5,Remove,P.count,Proof arguments
+5,Add,A.best,Protocol rules
+5,Add,P.sharedcount,Proof arguments
+5,Add,P.bad,Proof arguments
+5,Add,P.insert,Proof arguments
+6,Remove,A.joint,Protocol rules
+6,Remove,P.joint,Proof arguments
+7,Remove,A.exceptional,Protocol rules
+7,Remove,P.exceptional,Proof arguments
+7,Remove,A.proportional,Protocol rules
+7,Add,A.batch,Protocol rules
+8,Remove,A.short,Protocol rules
+8,Remove,B.two,Branches
+8,Remove,B.single,Branches
