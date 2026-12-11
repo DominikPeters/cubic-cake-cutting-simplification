@@ -1,0 +1,42 @@
+{
+  "name": "Additional independent objections to the granularity of the comparison",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [],
+  "add": {
+    "P.score": {
+      "meaning": "Combining the score terms and charging the best successor.",
+      "cases": [
+        "independent charge"
+      ],
+      "ref": "schedule.md"
+    },
+    "P.majorities": {
+      "meaning": "Overlapping the two majorities separately from pivot insertion.",
+      "cases": [
+        "independent charge"
+      ],
+      "ref": "placement.md"
+    },
+    "A.repost": {
+      "meaning": "Creating the second numerical posting as a separate operation.",
+      "cases": [
+        "independent charge"
+      ],
+      "ref": "placement.md"
+    },
+    "P.mustFund": {
+      "meaning": "Excluding the unfunded movable case separately from signal control.",
+      "cases": [
+        "independent charge"
+      ],
+      "ref": "movable.md"
+    },
+    "P.leaves": {
+      "meaning": "Checking all positive endpoint sizes separately from existing terminal arguments.",
+      "cases": [
+        "independent charge"
+      ],
+      "ref": "leaves.md"
+    }
+  }
+}

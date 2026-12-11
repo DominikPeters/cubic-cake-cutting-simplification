@@ -1,0 +1,88 @@
+{
+  "name": "One-reserve market in place of binary recursion",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "add": {
+    "A.grow": {
+      "meaning": "Append the portions released by the old stacks and recompute the equilibrium until no prefix changes.",
+      "cases": [
+        "market round"
+      ],
+      "ref": "division.md"
+    },
+    "P.stable": {
+      "meaning": "Prove monotone releases, termination and at most one physical split per exceptional stack.",
+      "cases": [
+        "market updates"
+      ],
+      "ref": "division.md"
+    },
+    "P.marketChain": {
+      "meaning": "Sum accuracy and grid-query charges down a single contracting sequence.",
+      "cases": [
+        "one reserve"
+      ],
+      "ref": "division.md"
+    }
+  },
+  "extend": {
+    "P.market": [
+      "appending measured goods during release"
+    ],
+    "I.grid": [
+      "no change to earlier goods while appending"
+    ],
+    "R.left": [
+      "unused high-rank options"
+    ],
+    "A.merge": [
+      "unused high-rank options"
+    ],
+    "P.merge": [
+      "unused high-rank options"
+    ]
+  },
+  "edits": [
+    {
+      "remove": {
+        "P.binary": [
+          "market accuracy"
+        ]
+      },
+      "by": [
+        "A.grow",
+        "P.stable",
+        "P.marketChain",
+        "P.market",
+        "I.grid",
+        "R.reserve"
+      ],
+      "why": "The binary error and cost recurrence disappears. Replacement costs include a new convergence proof. The unused-option contract still survives.",
+      "ref": "division.md"
+    },
+    {
+      "remove": {
+        "R.left": [
+          "market leftovers"
+        ],
+        "A.merge": [
+          "market leftovers"
+        ],
+        "P.merge": [
+          "market leftovers"
+        ]
+      },
+      "by": [
+        "A.grow",
+        "I.grid",
+        "P.stable",
+        "R.reserve"
+      ],
+      "why": "One remaining reserve consumes all the released cake inside the allocator. The same three duties still operate on unused options in the high-rank routine.",
+      "ref": "division.md"
+    }
+  ],
+  "claim": [
+    "P.binary"
+  ],
+  "evidence": {}
+}

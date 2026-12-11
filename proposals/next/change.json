@@ -1,0 +1,837 @@
+{
+  "name": "Fixed pairs, delayed placement and shared reserve, with original market",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "add": {
+    "A.fixedratio": {
+      "meaning": "Use one fixed degree ratio and the ceiling of a double logarithm for the last dense depth.",
+      "cases": [
+        "scale choice"
+      ],
+      "ref": "schedule.md"
+    },
+    "A.twocalls": {
+      "meaning": "Run at most two sequential children per layout. Restart the other layout from the saved entrance.",
+      "cases": [
+        "first layout",
+        "paired layout"
+      ],
+      "ref": "schedule.md"
+    },
+    "B.big": {
+      "meaning": "Stop a layout immediately after a first continuation deleting at least K edges.",
+      "cases": [
+        "first continuation"
+      ],
+      "ref": "schedule.md"
+    },
+    "I.two": {
+      "meaning": "A retained continuing lift preserves one entire qualifying layout. A replacement pays on the frozen entrance.",
+      "cases": [
+        "graph returned",
+        "local substitution"
+      ],
+      "ref": "schedule.md"
+    },
+    "P.all": {
+      "meaning": "Bound every attempted subtree geometrically, including abandoned tests and ancestor costs.",
+      "cases": [
+        "attempted work"
+      ],
+      "ref": "schedule.md"
+    },
+    "P.split": {
+      "meaning": "Expand retained graph changes as a full binary tree in the proof, paying every leaf by the graph charges.",
+      "cases": [
+        "retained work"
+      ],
+      "ref": "schedule.md"
+    },
+    "A.fit": {
+      "meaning": "Fit one additive lower bound with fewer than k exceptional incidences before either slot.",
+      "cases": [
+        "price fit"
+      ],
+      "ref": "prices.md"
+    },
+    "B.largePrice": {
+      "meaning": "Pay immediately on the entrance if any private fit exceeds the permitted reserve error.",
+      "cases": [
+        "before cutting stock"
+      ],
+      "ref": "prices.md"
+    },
+    "P.realize": {
+      "meaning": "Represent the fitted values on either slot by potential residues and circular intervals within the common mark budget.",
+      "cases": [
+        "modeled entrance",
+        "launch budget"
+      ],
+      "ref": "prices.md"
+    },
+    "P.anchor": {
+      "meaning": "Any true support gives a feasible additive lower table, forcing at least k large slacks when the optimum is positive.",
+      "cases": [
+        "early payment",
+        "small held tail"
+      ],
+      "ref": "prices.md"
+    },
+    "I.accuracy": {
+      "meaning": "Use a common per-row accuracy at a given nesting depth for every input and output. Reset depth at genuine launches.",
+      "cases": [
+        "siblings",
+        "inherited outcomes",
+        "genuine resumption"
+      ],
+      "ref": "settlement.md"
+    },
+    "P.direct": {
+      "meaning": "A single calibration pass on a significant return keeps both the matching and the guards and preserves inherited measurements.",
+      "cases": [
+        "continuation",
+        "graph",
+        "measurement"
+      ],
+      "ref": "settlement.md"
+    },
+    "A.probe": {
+      "meaning": "Test one fixed prefix in an intact host for both the angle conversion and final nomination comparisons.",
+      "cases": [
+        "conversion",
+        "nomination",
+        "share check"
+      ],
+      "ref": "settlement.md"
+    },
+    "P.probe": {
+      "meaning": "Bound both comparisons by the same screened ratio and show that the host can supply a signed arm.",
+      "cases": [
+        "conversion",
+        "nomination",
+        "host availability"
+      ],
+      "ref": "settlement.md"
+    },
+    "A.best": {
+      "meaning": "Select a split first and otherwise maximize the common local graph score on affordable alternatives.",
+      "cases": [
+        "signed dense",
+        "signed terminal",
+        "movable"
+      ],
+      "ref": "placement.md"
+    },
+    "A.pivot": {
+      "meaning": "Fix a minimum-range label and compare both signs against it throughout the signed family.",
+      "cases": [
+        "signed dense",
+        "signed terminal"
+      ],
+      "ref": "placement.md"
+    },
+    "P.sharedcount": {
+      "meaning": "Count the successors of a fixed certificate using narrow subgraphs, three neighbors and column differences.",
+      "cases": [
+        "dense signed",
+        "movable"
+      ],
+      "ref": "placement.md"
+    },
+    "P.insert": {
+      "meaning": "Insert one common pivot incidence into two narrow subgraphs and use intersecting majorities.",
+      "cases": [
+        "dense signed"
+      ],
+      "ref": "placement.md"
+    },
+    "P.repost": {
+      "meaning": "Bound total shortfall at the new optimum despite possibly unbounded individual changes on a reoriented front.",
+      "cases": [
+        "calibrated neutral pairs"
+      ],
+      "ref": "placement.md"
+    },
+    "A.batch": {
+      "meaning": "Process arbitrary color batches and preserve the future targets through a single continuation color.",
+      "cases": [
+        "ordinary division",
+        "cleanup"
+      ],
+      "ref": "division.md"
+    }
+  },
+  "extend": {
+    "P.drift": [
+      "small first sibling"
+    ],
+    "P.bulk": [
+      "weighted local score"
+    ],
+    "P.lastPublic": [
+      "terminal public part of local score"
+    ],
+    "I.dominate": [
+      "one surviving witness per reader"
+    ],
+    "A.blocks": [
+      "host-last grant pass"
+    ],
+    "A.compensate": [
+      "shift adjacent boundaries"
+    ],
+    "P.blocks": [
+      "parent-private destination"
+    ],
+    "A.privatePay": [
+      "large price at entrance"
+    ],
+    "P.price": [
+      "entrance payment with unshifted support"
+    ],
+    "A.settle": [
+      "continuation",
+      "graph return"
+    ],
+    "P.settle": [
+      "continuation",
+      "graph return",
+      "failure by direct indicators"
+    ],
+    "A.refund": [
+      "fixed probe"
+    ],
+    "P.refund": [
+      "fixed probe"
+    ],
+    "A.screen": [
+      "fixed probe",
+      "failed compensation"
+    ],
+    "A.moment": [
+      "signed comparison",
+      "final reserve by side"
+    ],
+    "P.moment": [
+      "signed comparison",
+      "final reserve by side"
+    ],
+    "I.host": [
+      "dedicated spare for both layouts"
+    ],
+    "A.compare": [
+      "fixed probe"
+    ],
+    "P.compare": [
+      "probe in either host"
+    ],
+    "I.guard": [
+      "whole graph difference"
+    ],
+    "I.budget": [
+      "sum inferred from uniform bound"
+    ],
+    "A.fees": [
+      "zero-threshold posts",
+      "delayed second table"
+    ],
+    "P.front": [
+      "delayed wrong-bit comparison"
+    ],
+    "B.mate": [
+      "comparable stock"
+    ],
+    "P.cycle": [
+      "common certificate",
+      "one pivot"
+    ],
+    "P.signs": [
+      "dense signed orders"
+    ],
+    "P.head": [
+      "narrow head with protected extreme"
+    ],
+    "A.reserve": [
+      "movable head demand"
+    ],
+    "P.reserve": [
+      "movable head demand"
+    ],
+    "P.signal": [
+      "movable head demand"
+    ],
+    "I.signal": [
+      "movable head demand"
+    ],
+    "P.privateBlock": [
+      "uniform batches"
+    ],
+    "P.exceptional": [
+      "common rate span and failed batch cost"
+    ],
+    "A.finish": [
+      "bounded singleton",
+      "bounded pair"
+    ],
+    "P.finish": [
+      "positive singleton"
+    ],
+    "P.pack": [
+      "two-reader terminal cycle"
+    ],
+    "P.market": [
+      "single positive buyer"
+    ],
+    "R.left": [
+      "unused high-rank options"
+    ],
+    "A.merge": [
+      "unused high-rank options"
+    ],
+    "P.merge": [
+      "unused high-rank options"
+    ]
+  },
+  "edits": [
+    {
+      "remove": {
+        "A.scales": [
+          "scale choice"
+        ],
+        "A.quota": [
+          "first trial",
+          "paired trial"
+        ],
+        "I.weight": [
+          "ordinary aggregation",
+          "exceptional return"
+        ],
+        "I.winner": [
+          "ordinary return"
+        ],
+        "P.overshoot": [
+          "quota accounting"
+        ],
+        "P.reject": [
+          "exceptional return"
+        ],
+        "P.product": [
+          "ordinary return",
+          "global charge"
+        ]
+      },
+      "by": [
+        "A.fixedratio",
+        "A.twocalls",
+        "I.two",
+        "P.all",
+        "P.split",
+        "P.bulk",
+        "P.lastPublic",
+        "P.last"
+      ],
+      "why": "A layout has one or two successors. Its caller never requests a quota or a sum of child weights.",
+      "ref": "schedule.md"
+    },
+    {
+      "remove": {
+        "A.early": [
+          "positive continuation"
+        ],
+        "B.early": [
+          "positive continuation"
+        ],
+        "I.memo": [
+          "paired verification"
+        ],
+        "P.early": [
+          "ordinary return"
+        ]
+      },
+      "by": [
+        "A.twocalls",
+        "P.all",
+        "A.settle"
+      ],
+      "why": "Neither positive first-layout results nor their caches skip the paired test.",
+      "ref": "schedule.md"
+    },
+    {
+      "remove": {
+        "A.cap": [
+          "dense payment",
+          "terminal payment"
+        ],
+        "B.cap": [
+          "dense payment",
+          "terminal payment"
+        ],
+        "P.cap": [
+          "dense payment",
+          "terminal payment"
+        ],
+        "P.bulk": [
+          "capped batches"
+        ]
+      },
+      "by": [
+        "B.big",
+        "P.drift",
+        "P.split",
+        "P.bulk"
+      ],
+      "why": "Take all local closures. Only a first sibling with fewer than K deletions can precede a further launch.",
+      "ref": "schedule.md"
+    },
+    {
+      "remove": {
+        "A.replay": [
+          "verified continuation",
+          "graph return"
+        ],
+        "I.list": [
+          "continuation",
+          "graph return"
+        ],
+        "I.guard": [
+          "payment replay"
+        ]
+      },
+      "by": [
+        "I.guard",
+        "I.dominate",
+        "P.direct"
+      ],
+      "why": "The graph difference and one returned matching give all witnesses at once, with no ordered replay.",
+      "ref": "schedule.md"
+    },
+    {
+      "remove": {
+        "A.deputy": [
+          "compensating transfers",
+          "neutral destination"
+        ]
+      },
+      "by": [
+        "A.compensate",
+        "A.blocks",
+        "P.blocks",
+        "I.pool",
+        "P.public"
+      ],
+      "why": "Slide consecutive boundaries and use the first frozen parent-private label as destination. No representative minimizes live degree fractions.",
+      "ref": "audience.md"
+    },
+    {
+      "remove": {
+        "A.cycles": [
+          "private price construction"
+        ],
+        "A.skeleton": [
+          "private price construction"
+        ],
+        "A.grid": [
+          "private price construction"
+        ],
+        "B.store": [
+          "private price construction"
+        ]
+      },
+      "by": [
+        "A.fit",
+        "B.largePrice",
+        "A.convert",
+        "A.privatePay"
+      ],
+      "why": "Choose potentials and exceptions directly. Both slots use the same fitted scores. Too large an error pays before either trial.",
+      "ref": "prices.md"
+    },
+    {
+      "remove": {
+        "P.size": [
+          "launch budget"
+        ],
+        "P.grid": [
+          "conversion",
+          "reserve"
+        ],
+        "P.cycles": [
+          "private payment"
+        ]
+      },
+      "by": [
+        "P.realize",
+        "P.anchor",
+        "P.clip"
+      ],
+      "why": "The residual order statistic supplies both the approximation and the payment. No interpolation path, digit correction or packing argument enters the procedure.",
+      "ref": "prices.md"
+    },
+    {
+      "remove": {
+        "A.install": [
+          "ordinary verification",
+          "graph return",
+          "early test"
+        ],
+        "B.measured": [
+          "significant lift"
+        ],
+        "P.install": [
+          "ordinary verification",
+          "graph return"
+        ]
+      },
+      "by": [
+        "A.settle",
+        "P.settle",
+        "I.guard",
+        "I.accuracy",
+        "P.direct",
+        "A.twocalls"
+      ],
+      "why": "One equal grant pass transfers the whole result. The original supported verification and its early use both disappear.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "A.release": [
+          "measured exit",
+          "null exit"
+        ],
+        "B.fee": [
+          "measured exit",
+          "null exit"
+        ],
+        "P.release": [
+          "measured exit",
+          "null exit"
+        ]
+      },
+      "by": [
+        "A.settle",
+        "P.front"
+      ],
+      "why": "The trial posts zero-threshold maxima and minima. It creates no fee rates to release at a measured or null exit.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "A.record": [
+          "angle conversion",
+          "failed nomination"
+        ],
+        "B.record": [
+          "calibrated exit"
+        ],
+        "A.opposite": [
+          "conversion record",
+          "nomination record"
+        ],
+        "P.opposite": [
+          "conversion record",
+          "nomination record"
+        ]
+      },
+      "by": [
+        "A.refund",
+        "P.refund",
+        "A.probe",
+        "P.probe",
+        "I.host"
+      ],
+      "why": "One preassigned probe replaces the saved interval in both failure modes. Its refund screen acts on the retained layout.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "A.dyadic": [
+          "valuation transfer"
+        ],
+        "P.dyadic": [
+          "valuation transfer"
+        ]
+      },
+      "by": [
+        "A.moment",
+        "P.moment",
+        "P.list"
+      ],
+      "why": "Ordinary two-reader rounding gives a one-sided comparison with four favorable copies and two adverse copies.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "B.bite": [
+          "failed compensation"
+        ]
+      },
+      "by": [
+        "A.screen",
+        "B.share",
+        "P.refund"
+      ],
+      "why": "A passing range screen implies every new share is small, so the separate size decision falls away.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "P.share": [
+          "effective shares",
+          "restored shares"
+        ]
+      },
+      "by": [
+        "A.screen",
+        "P.settle",
+        "P.refund",
+        "I.density",
+        "I.stat"
+      ],
+      "why": "Every new witness is an indicator on the actual account retained. Successful settlement keeps old means. Rates still need physical conversion at the root.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "I.budget": [
+          "fee release"
+        ],
+        "I.stat": [
+          "fee release"
+        ]
+      },
+      "by": [
+        "A.settle",
+        "I.accuracy"
+      ],
+      "why": "Keep the aggregate support budget and the measurement promise for all surviving consumers.",
+      "ref": "settlement.md"
+    },
+    {
+      "remove": {
+        "A.median": [
+          "wide exchange"
+        ],
+        "A.simple": [
+          "flat exchange"
+        ],
+        "A.signs": [
+          "terminal exchange"
+        ],
+        "B.range": [
+          "dense signed exchange"
+        ],
+        "B.pendant": [
+          "movable piece"
+        ]
+      },
+      "by": [
+        "A.best",
+        "A.pivot",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.insert"
+      ],
+      "why": "Always select the same way. The low-range, terminal and protected cases survive as proof arguments. Charge the minimum-range pivot separately.",
+      "ref": "placement.md"
+    },
+    {
+      "remove": {
+        "P.median": [
+          "median triples"
+        ],
+        "P.path": [
+          "intersection path"
+        ],
+        "P.half": [
+          "intersection path"
+        ],
+        "P.count": [
+          "wide exchange"
+        ]
+      },
+      "by": [
+        "P.sharedcount",
+        "P.insert",
+        "P.signs",
+        "P.cycle"
+      ],
+      "why": "Strict Hall insertion couples the two majority subgraphs and removes the median, path and graph extremal arguments.",
+      "ref": "placement.md"
+    },
+    {
+      "remove": {
+        "A.joint": [
+          "genuine comparable",
+          "enclosed common mate",
+          "terminal comparable"
+        ],
+        "P.joint": [
+          "genuine comparable",
+          "enclosed common mate",
+          "terminal comparable"
+        ],
+        "B.flat": [
+          "comparable stock"
+        ],
+        "I.fees": [
+          "neutral verification",
+          "fee release",
+          "settlement"
+        ]
+      },
+      "by": [
+        "A.fees",
+        "P.front",
+        "B.mate",
+        "P.repost",
+        "A.support",
+        "A.settle"
+      ],
+      "why": "Use the same neutral decision on either stock type. The second table is used at the final payment only. The physical allocation has no front fees or cross-stage rate cap.",
+      "ref": "placement.md"
+    },
+    {
+      "remove": {
+        "P.cycle": [
+          "median triples",
+          "intersection path"
+        ]
+      },
+      "by": [
+        "P.sharedcount",
+        "P.insert"
+      ],
+      "why": "Cycle avoidance is needed in the new proof as well.",
+      "ref": "placement.md"
+    },
+    {
+      "remove": {
+        "A.topup": [
+          "movable piece"
+        ]
+      },
+      "by": [
+        "A.reserve",
+        "I.signal",
+        "P.topup",
+        "P.signal",
+        "A.best",
+        "P.reserve"
+      ],
+      "why": "The held-out head difference enters the existing discrepancy maximum. It uses no extra pre-trial prefix or host. Retain the proof of movement and signal size.",
+      "ref": "movable.md"
+    },
+    {
+      "remove": {
+        "A.exceptional": [
+          "exceptional refunds"
+        ],
+        "A.proportional": [
+          "final high-rank reserve"
+        ]
+      },
+      "by": [
+        "A.batch",
+        "A.moment",
+        "P.moment",
+        "P.privateBlock",
+        "P.exceptional",
+        "I.rates"
+      ],
+      "why": "Every color follows the same batch rule. The last reserve uses two half-rate colors. Keep the dimension and repeated-failure proof charged.",
+      "ref": "division.md"
+    },
+    {
+      "remove": {
+        "A.short": [
+          "equalizing prefix",
+          "large old difference",
+          "missing cross edge"
+        ],
+        "B.single": [
+          "population entry",
+          "child leaf",
+          "physical primitive",
+          "finite solver"
+        ],
+        "B.two": [
+          "population entry",
+          "finite solver"
+        ]
+      },
+      "by": [
+        "A.finish",
+        "P.finish",
+        "B.small",
+        "P.pack",
+        "P.orient",
+        "B.allnull",
+        "B.null",
+        "B.split"
+      ],
+      "why": "Use the bounded terminal level at all four dispatch sites. Nulls, components and prescribed divisions retain precedence. The market handles one positive buyer at unchanged size parameter.",
+      "ref": "leaves.md"
+    }
+  ],
+  "claim": [
+    "A.cap",
+    "A.cycles",
+    "A.deputy",
+    "A.dyadic",
+    "A.early",
+    "A.exceptional",
+    "A.grid",
+    "A.install",
+    "A.joint",
+    "A.median",
+    "A.opposite",
+    "A.proportional",
+    "A.quota",
+    "A.record",
+    "A.release",
+    "A.replay",
+    "A.scales",
+    "A.short",
+    "A.signs",
+    "A.simple",
+    "A.skeleton",
+    "A.topup",
+    "B.bite",
+    "B.cap",
+    "B.early",
+    "B.fee",
+    "B.flat",
+    "B.measured",
+    "B.pendant",
+    "B.range",
+    "B.record",
+    "B.single",
+    "B.store",
+    "B.two",
+    "I.fees",
+    "I.list",
+    "I.memo",
+    "I.weight",
+    "I.winner",
+    "P.cap",
+    "P.count",
+    "P.cycles",
+    "P.dyadic",
+    "P.early",
+    "P.grid",
+    "P.half",
+    "P.install",
+    "P.joint",
+    "P.median",
+    "P.opposite",
+    "P.overshoot",
+    "P.path",
+    "P.product",
+    "P.reject",
+    "P.release",
+    "P.share",
+    "P.size"
+  ],
+  "evidence": {}
+}

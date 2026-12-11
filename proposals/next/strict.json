@@ -1,0 +1,42 @@
+{
+  "name": "Same five supplementary charges as the historical sensitivity comparison",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [],
+  "add": {
+    "A.route": {
+      "cases": [
+        "path setup"
+      ],
+      "meaning": "Count the host-last path order separately from the boundary shifts.",
+      "ref": "audience.md"
+    },
+    "A.signedPrice": {
+      "cases": [
+        "physical marking"
+      ],
+      "meaning": "Count circular decoding separately from choosing the fitted table.",
+      "ref": "prices.md"
+    },
+    "P.markCount": {
+      "cases": [
+        "launch budget"
+      ],
+      "meaning": "Count the number of marks independently from exact realization.",
+      "ref": "prices.md"
+    },
+    "P.buffer": {
+      "cases": [
+        "valuation transfer"
+      ],
+      "meaning": "Count the one-sided buffer argument independently from list comparison.",
+      "ref": "settlement.md"
+    },
+    "I.edgeWitness": {
+      "cases": [
+        "simultaneous verification"
+      ],
+      "meaning": "Treat the common matching as a further per-edge witness promise.",
+      "ref": "settlement.md"
+    }
+  }
+}
