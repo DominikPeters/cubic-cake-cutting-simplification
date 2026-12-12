@@ -6,29 +6,29 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
-- [Current proposal](proposals/compiler/README.md) with the [common reserve](proposals/compiler/common.md), [rounding theorem](proposals/compiler/rounding.md) and [high-rank exit](proposals/compiler/ballots.md)
+- [Research toward 60](proposals/sixty/README.md) with [physical settlement](proposals/sixty/refunds.md), [scalar splits](proposals/sixty/scalar.md) and the [one-direction completion lemma](proposals/sixty/directed.md)
+- [Compiler parent](proposals/compiler/README.md) with the [common reserve](proposals/compiler/common.md), [rounding theorem](proposals/compiler/rounding.md) and [high-rank exit](proposals/compiler/ballots.md)
 - [Two-child trial](proposals/next/README.md), [handoff audit](proposals/next/handoff.md) and [optional market chain](proposals/next/division.md)
 - [Earlier proposal](proposals/pass30/report.md) and [review of that estimate](proposals/pass30/README.md)
 
 ## Current research state
 
-The **experimental manuscript** remains the mathematical baseline. The current research candidate combines the earlier two-child trial with a division procedure that keeps the same population through all retries. It returns a single actual division. A child no longer has to carry out a specially prescribed second split. A [single matching](proposals/compiler/entrances.md) now suffices for both the target and restoration. The new [cost proof](proposals/compiler/common.md#cost-and-termination) charges the entire attempt to the minority of the actual split and the comparisons closed. The [trial audits](proposals/compiler/README.md#corrections-to-the-trial-and-scope) include corrections to the order of choosing threshold bits and to tied reserve marks.
+The **experimental manuscript** remains the mathematical baseline. The recommended working proposal is [physical settlement](proposals/sixty/README.md#what-changed-physically), inheriting the [two-child trial](proposals/next/schedule.md) and [common reserve](proposals/compiler/common.md). A failed withdrawal is repaid in actual pieces. No fractional liability returns to a caller. The division routine retains one matching and can use [ordinary scalar splits](proposals/sixty/scalar.md) without a future-color basis.
 
-The reconstructed **R1 rubric** tracks 228 items and 366 named uses. One remaining use keeps an item fully charged. Shortening the write-up earns zero.
+The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining use keeps an item fully charged. The [recovered v1](archive/v1/README.md) reproduces the earlier historical estimate but has a different inventory.
 
-| Dimension | Baseline | Earlier proposal after review | Two-child trial | With new compiler |
-|---|---:|---:|---:|---:|
-| Rules | 71 | 57 | 56 | 54 |
-| Branches | 42 | 33 | 32 | 32 |
-| Recursive roles | 5 | 5 | 5 | 4 |
-| Handoffs | 29 | 27 | 26 | 26 |
-| Proof arguments | 81 | 72 | 72 | 72 |
-| Total | **228** | **194** | **191** | **188** |
-| Points saved | — | **34** | **37** | **40** |
+| Version | Rules | Branches | Recursive roles | Handoffs | Proofs | Total | Saved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Experimental manuscript | 71 | 42 | 5 | 29 | 81 | 228 | 0 |
+| Earlier proposal after review | 57 | 33 | 5 | 27 | 72 | 194 | 34 |
+| Two-child trial | 56 | 32 | 5 | 26 | 72 | 191 | 37 |
+| Compiler | 54 | 32 | 4 | 26 | 72 | 188 | 40 |
+| Physical settlement | 53 | 32 | 4 | 24 | 71 | 184 | **44** |
+| With search and review charges | 50 | 27 | 4 | 25 | 74 | 180 | **48** |
 
-The working saving is **40 points (17.5%)**, pending integration and review. Counting up to fifteen disputed costs in [successive groups of five](proposals/compiler/README.md#score-and-sensitivity) gives 35, 30, then 25. The target is at least 30. The independent market chain is excluded. No score certifies correctness.
+The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
-**Next mathematical work.** Integrate the modified trial and compiler in a separate manuscript. Check that every true path supplies the account and readings used in the common contract, the precision of all nested returns and the full individual query bound, including discarded attempts. Preserve all six review areas in [the rubric](rubric/README.md). The [stronger rounding problem](proposals/compiler/rounding.md#a-sharp-bound-for-rounding-at-low-linear-rank) has its own matching bounds in the stated low-rank regime. Its lower bound does not apply to an arbitrary envy-free protocol.
+**Next mathematical question.** Can we produce the input to the [one-direction completion lemma](proposals/sixty/directed.md) at a high-rank stop? It suffices to break the large component of vulnerable comparisons with small true shortfalls. The [common quota](proposals/sixty/round.md), [simultaneous options](proposals/sixty/signs.md) and [graph rescan](proposals/sixty/global.md) results constrain particular shortcuts. They give no supercubic lower bound for general envy-free division.
 
 ## Reproduce the comparison
 
@@ -44,12 +44,16 @@ python3 rubric/score.py proposals/compiler/change.json --require-coverage
 node proposals/compiler/check_score.mjs
 node proposals/compiler/check_compiler.mjs
 node proposals/compiler/check_entrances.mjs
-python3 proposals/compiler/check_precision.py
+for check in proposals/compiler/check_*.py; do python3 "$check" || exit 1; done
+python3 proposals/sixty/ledger.py
+python3 rubric/score.py proposals/sixty/physical.json --require-coverage
+python3 rubric/score.py proposals/sixty/change.json --overlay proposals/sixty/placement.json --require-coverage
+for check in proposals/sixty/check_*.py; do python3 "$check" || exit 1; done
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
 
-See the [new test scope](proposals/compiler/README.md#reproduce-from-the-repository-root) and [v1 comparison](proposals/compiler/rubrics.md) before interpreting the numbers. The final two commands cover the original experimental revision.
+See the [current test scope](proposals/sixty/README.md#reproduction-and-outstanding-review) and [v1 comparison](proposals/compiler/rubrics.md) before interpreting the numbers. The final two commands cover the original experimental revision.
 
 ## Source and provenance
 
