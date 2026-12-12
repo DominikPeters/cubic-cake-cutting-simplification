@@ -6,6 +6,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
+- [Parallel investigations](proposals/parallel/README.md) with the [single round of high-rank choices](proposals/parallel/split.md), [two-slot assignment](proposals/parallel/cycle.md) and [exact completion after failed rounding](proposals/parallel/failed.md)
 - [Directed cuts and the cost of settling prices](proposals/directed/README.md) with [whole offers](proposals/directed/assignment.md), [trimming](proposals/directed/trim.md), [its sharp limitation](proposals/directed/dense.md) and [one final pool](proposals/directed/pool.md)
 - [Research toward 60](proposals/sixty/README.md) with [physical settlement](proposals/sixty/refunds.md), [scalar splits](proposals/sixty/scalar.md) and the [one-direction completion lemma](proposals/sixty/directed.md)
 - [Compiler parent](proposals/compiler/README.md) with the [common reserve](proposals/compiler/common.md), [rounding theorem](proposals/compiler/rounding.md) and [high-rank exit](proposals/compiler/ballots.md)
@@ -31,6 +32,8 @@ The 60-point target remains open. The optional [placement search](proposals/sixt
 
 **Directed cuts.** [The focused investigation](proposals/directed/README.md) gives a quadratic physical split on a class where simultaneous signs need cubic times logarithmic cost, and two conditional payment methods. With supplied menus and fixed reference owners, even [flexible trimming](proposals/directed/dense.md) can require $\Theta(k^3\log k)$ individual queries. [Small-side doubling](proposals/directed/projection.md) and [a single final pool](proposals/directed/pool.md) reduce repetition while retaining market duties. The next question is whether changing the reference allocation together with the payments can produce a real directed cut on unrestricted inputs. None of these lower bounds is a supercubic bound for general envy-free division.
 
+**Parallel investigations.** The [new high-rank candidate](proposals/parallel/split.md) makes at most one round of separating choices and at most two top-level calls to the full approximate allocator. Its proposed local bound is $O(k^{2.95})$ without charging deleted comparisons. The argument covers both concentrated and dispersed changes in measured market utilities, at the cost of extensive new analysis. The working score stays at **44 saved**. [Other results](proposals/parallel/README.md) include a class where finishing exactly after real rounding failures costs $\Theta(k^2)$ while keeping any positive remainder in a directed split of the required size costs $\Theta(k^2 b)$.
+
 ## Reproduce the comparison
 
 Use Python 3.10 or later with assertions enabled. No Python packages are required. The independent checks use Node.js 18 or later.
@@ -51,6 +54,8 @@ python3 rubric/score.py proposals/sixty/physical.json --require-coverage
 python3 rubric/score.py proposals/sixty/change.json --overlay proposals/sixty/placement.json --require-coverage
 for check in proposals/sixty/check_*.py; do python3 "$check" || exit 1; done
 for check in proposals/directed/check_*.mjs; do node "$check" || exit 1; done
+for check in proposals/parallel/check_*.py; do python3 "$check" || exit 1; done
+python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/parallel/change.json --require-coverage
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
