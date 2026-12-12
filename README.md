@@ -7,6 +7,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
 - [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
+- [Two copies per buyer](proposals/unify/README.md) gives a direct [two-call high-rank split](proposals/unify/split.md), a [matching construction at ordinary overruns](proposals/unify/ordinary.md) and a [limit on fixed tie-breaks](proposals/unify/limit.md).
 - [High rank without repeated ballots](proposals/copies/README.md) uses the approximate allocator on copies of each buyer. The split applies to arbitrary valuation profiles at the physical high-rank entrance.
 - [Can we avoid a second trial?](proposals/one/README.md) with [adaptive transfers](proposals/one/adaptive.md), [a precision barrier](proposals/one/visibility.md) and [a linear-query way past it](proposals/one/surplus.md)
 - [Direct exact completion](proposals/finish/README.md) with [many groups](proposals/finish/groups.md), [a physical test before trimming](proposals/finish/certificate.md) and [a limit on fixed shares](proposals/finish/caps.md)
@@ -37,7 +38,9 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
-**Unrestricted high-rank candidate.** The [copy construction](proposals/copies/README.md) produces a physical split by asking whether two integer combinations of approximate awards separate enough people. Otherwise it pays offer prices with the same awards. It avoids repeated votes at mixed labels and preserves the proposed cubic query budget. It reintroduces the first-market floor proof, retains recursive approximation and allows an offer retry. No gain in the global simplicity score has been established.
+**Latest high-rank investigation.** The [two-copy proposal](proposals/unify/README.md) lets each of two copies inspect the same temporary labels with different offers. It gets a physical split for arbitrary valuation profiles in two top-level calls to the approximate allocator. It eliminates repeated ballots and bypasses the older integer alternative and retry. The tie adjustment and copy comparison cost new work. The [conditional ledger](proposals/unify/compare.py) gives 51 saved, or 45 with the parent's six extra charges. Keep 53 as the leading candidate. The remaining obstacle is to settle choices cheaply both at a small ordinary overrun and at the high-rank exit.
+
+**Earlier high-rank candidate.** The [copy construction](proposals/copies/README.md) produces a physical split by asking whether two integer combinations of approximate awards separate enough people. Otherwise it pays offer prices with the same awards. It avoids repeated votes at mixed labels and preserves the proposed cubic query budget. It reintroduces the first-market floor proof, retains recursive approximation and allows an offer retry. No gain in the global simplicity score has been established.
 
 **Scope of further research.** Prioritize improvements that apply to the unrestricted protocol. Use [restricted examples](proposals/elementary/README.md) to find transferable arguments or falsify proposed replacements. The copy construction uses the comparison of counts from those examples without assuming identical valuations between different people.
 
@@ -80,6 +83,8 @@ for check in proposals/other/check_*.py; do python3 "$check" || exit 1; done
 for check in proposals/one/check_*.py; do python3 -B "$check" || exit 1; done
 for check in proposals/elementary/check_*.py; do python3 -B "$check" || exit 1; done
 node proposals/copies/check.mjs
+python3 -B proposals/unify/check.py
+python3 -B proposals/unify/compare.py
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
