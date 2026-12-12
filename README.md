@@ -7,6 +7,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
 - [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
+- [How to choose the payment](proposals/credits/README.md) includes [four choices of size](proposals/credits/sizes.md), [the precision trade-off](proposals/credits/limits.md) and [one feasibility test for market grants](proposals/credits/market.md).
 - [Two copies per buyer](proposals/unify/README.md) gives a direct [two-call high-rank split](proposals/unify/split.md), a [matching construction at ordinary overruns](proposals/unify/ordinary.md) and a [limit on fixed tie-breaks](proposals/unify/limit.md).
 - [High rank without repeated ballots](proposals/copies/README.md) uses the approximate allocator on copies of each buyer. The split applies to arbitrary valuation profiles at the physical high-rank entrance.
 - [Can we avoid a second trial?](proposals/one/README.md) with [adaptive transfers](proposals/one/adaptive.md), [a precision barrier](proposals/one/visibility.md) and [a linear-query way past it](proposals/one/surplus.md)
@@ -20,7 +21,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 ## Current research state
 
-The **experimental manuscript** remains the mathematical baseline. The parent of the latest proposal is [physical settlement](proposals/sixty/README.md#what-changed-physically), inheriting the [two-child trial](proposals/next/schedule.md) and [common reserve](proposals/compiler/common.md). A failed withdrawal is repaid in actual pieces. No fractional liability returns to a caller. The division routine retains one matching and can use [ordinary scalar splits](proposals/sixty/scalar.md) without a future-color basis.
+The **experimental manuscript** remains the mathematical baseline. The 53-point candidate builds on [physical settlement](proposals/sixty/README.md#what-changed-physically), inheriting the [two-child trial](proposals/next/schedule.md) and [common reserve](proposals/compiler/common.md). A failed withdrawal is repaid in actual pieces. No fractional liability returns to a caller. The division routine retains one matching and can use [ordinary scalar splits](proposals/sixty/scalar.md) without a future-color basis.
 
 The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining use keeps an item fully charged. The [recovered v1](archive/v1/README.md) reproduces the earlier historical estimate but has a different inventory.
 
@@ -38,7 +39,9 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
-**Latest high-rank investigation.** The [two-copy proposal](proposals/unify/README.md) lets each of two copies inspect the same temporary labels with different offers. It gets a physical split for arbitrary valuation profiles in two top-level calls to the approximate allocator. It eliminates repeated ballots and bypasses the older integer alternative and retry. The tie adjustment and copy comparison cost new work. The [conditional ledger](proposals/unify/compare.py) gives 51 saved, or 45 with the parent's six extra charges. Keep 53 as the leading candidate. The remaining obstacle is to settle choices cheaply both at a small ordinary overrun and at the high-rank exit.
+**Latest payment investigation.** The [four-payment rule](proposals/credits/sizes.md) selects bonus sizes the same way at ordinary overruns and at high rank. Price credits and real awards still require different settlement. The [precision trade-off](proposals/credits/limits.md) and [numerical credit obstruction](proposals/credits/caps.md) explain the limits of two natural shortcuts. The combined experiment saves 50. The most promising standalone change is [one market feasibility test](proposals/credits/market.md). It lowers the fixed-precision query bound to $O(k^{2.69}\log(2k))$. Replacing the spending branch in the 53-point candidate gives [a conditional 54](proposals/credits/README.md#r1-comparisons), or 53 if the branch or an extra search charge is retained. No proof of the extreme-ratio case has been removed.
+
+**Previous high-rank investigation.** The [two-copy proposal](proposals/unify/README.md) lets each of two copies inspect the same temporary labels with different offers. It gets a physical split for arbitrary valuation profiles in two top-level calls to the approximate allocator. It eliminates repeated ballots and bypasses the older integer alternative and retry. The tie adjustment and copy comparison cost new work. The [conditional ledger](proposals/unify/compare.py) gives 51 saved, or 45 with the parent's six extra charges. The remaining obstacle is to settle choices cheaply both at a small ordinary overrun and at the high-rank exit.
 
 **Earlier high-rank candidate.** The [copy construction](proposals/copies/README.md) produces a physical split by asking whether two integer combinations of approximate awards separate enough people. Otherwise it pays offer prices with the same awards. It avoids repeated votes at mixed labels and preserves the proposed cubic query budget. It reintroduces the first-market floor proof, retains recursive approximation and allows an offer retry. No gain in the global simplicity score has been established.
 
@@ -85,6 +88,8 @@ for check in proposals/elementary/check_*.py; do python3 -B "$check" || exit 1; 
 node proposals/copies/check.mjs
 python3 -B proposals/unify/check.py
 python3 -B proposals/unify/compare.py
+python3 -B proposals/credits/check.py
+python3 -B proposals/credits/compare.py
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
