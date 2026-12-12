@@ -144,13 +144,15 @@ def neutral_test():
                 return {ij: val - posts[ij] + (z[ij[0]] if ij[1] == target else 0)
                         for ij, val in v.items()}
 
-            old = physical(0 if m[0] == 0 else 2)
+            # The weakly positive tail row may hold the front, too.
+            old_target = 0 if z[m.index(0)] > 0 else 2
+            old = physical(old_target)
             assert all(old[i,j] >= v[i,j] for i, j in enumerate(m))
             assert all(old[ij] <= v[ij] + 1 for ij in v)
             shifted = max(matchings, key=lambda a: sum(v[i,j] for i,j in enumerate(a))
-                          - 500 * (a[0] == 0))
+                          - min(500, max(z[a.index(0)], 0)))
             target = 0 if shifted[0] == 0 else 2
-            changed += (m[0] == 0) != (shifted[0] == 0)
+            changed += old_target != target
             affordable, losses = success(edges, matchings, physical(target), 10**6, kappa)
             assert affordable
             wrong = [i for i in range(3) if (i == 0) != (target == 0)]
