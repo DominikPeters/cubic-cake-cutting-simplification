@@ -8,20 +8,15 @@ This is a local replacement for [compiling a fractional division](../../manuscri
 
 ## One contract
 
-Keep $k$ and $N=1000k$ fixed throughout the compiler call. On the current residue $U$, normalize each positive valuation by $v_i(U)$ and denote it by $\mu_i$. Write $p$ for the number of positive agents. A null agent values all of $U$ at zero. Return immediately if every agent is null. Use the original direct rounding below the constant population cutoff. Make all numerical choices deterministically in a fixed order.
+Keep $k$ and $N=1000k$ fixed throughout the compiler call. On the current residue $U$, normalize each positive valuation by $v_i(U)$ and denote it by $\mu_i$. Write $p$ for the number of positive agents. A null agent values all of $U$ at zero. Return immediately if every agent is null. Below the constant population cutoff apply direct rounding to the ordinary colors below with error at most $\eta$. No list or overrun is then needed. Make all numerical choices deterministically in a fixed order.
 
-At every new $U$ maintain these [two inputs](../../manuscript/sections/app5.tex#L63-L84) on the same old holdings and open graph.
+Maintain the [one-matching invariant](entrances.md). For a current piece $U$ the genuine promises $g_j$ leave $w=1-\sum_jg_j\ge r_*>0$. Keep a matching, a proper partition with frozen nulls separate, and nonnegative virtual corrections $z_j$ of span at most two with $\sum_j z_j\le N^{-10}$ pointwise. The holdings after rates $g_j+wz_j$ exactly support this matching and give each positive agent at least $4\Lambda^{15}$ lead over every open outside rival in $U$ units. A null agent holds an actual favorite.
 
-- A fractional target has a proper partition, matching, margin $\beta$, and constant spare rate $S\ge\beta$. Its rates have span $O(H+1)$ and are recorded on a finite physical partition. In positive rows the internal shortfall is at most $N^{-12}\beta$, and the advantage over an open outside rival is at least $4\beta$. A null row holds an actual favorite.
-- A separate unspent allocation is available if the target is abandoned. It has a matching and at most $O(H+1)$ named refund rates leaving density $w\ge r_*>0$. After the refunds its shortfall is at most $N^{-8}\int_U w\,d\mu_i$ on **every** open edge in each positive row. Each null row still holds an actual favorite. These are the conditions for the high-rank exit.
-
-The initial inputs are supplied by the [physical plan constructions](../../manuscript/sections/app5.tex#L53-L121) and the genuine unspent account. Fix absolute inverse-power lower bounds $\beta_0$ on the initial margin and $s_0\le 3/4$ on the initial spare, for example $s_0=\min(\beta_0,3/4)$. After every successful restart the new spare will be at least $3/4$ and its unspent allocation will be refund-free. No promise is made about the size of a normalized gap inherited by simply restricting a statistic to a new piece.
-
-An attempt uses the positive and frozen labels of the **prepared target matching**. The unspent matching, including its choice of null labels, is used on restoration for the high-rank exit. Never mix the two choices. Neither a proposed partition nor a speculative assignment closes an open comparison.
+Dropping $z$ restores the same matching with shortfall at most $N^{-10}\int_U w\,d\mu_i$ in every positive row. The $O(H+1)$ actual named refunds are retained. This meets the high-rank hypothesis automatically. [All three entrances](entrances.md#obtaining-the-invariant-at-a-genuine-entrance) supply this invariant under the trial contract. Neither a proposed partition nor a speculative assignment closes an open comparison.
 
 ## Precision and control
 
-Let $P_0=L_0(k+2)$ with $L_0\ge1000$. Fix $\Lambda=P_0^{-D_0}$ once per compiler invocation. Use throughout
+Take $r_*$ to be the fixed density floor and $m_0$ a lower bound on one quarter of the initial outside lead, as derived in the [entrance proof](entrances.md). Let $P_0=L_0(k+2)$ with $L_0\ge1000$. Fix $\Lambda=P_0^{-D_0}$ once per compiler invocation. Use throughout
 
 $$
  \gamma=\frac{\Lambda^{15}}{P_0^3},\qquad
@@ -34,14 +29,14 @@ $$
 Take $D_0>10$ large enough that
 
 $$
- \Lambda^{15}\le\beta_0,\qquad
- 20k\Lambda\le s_0,\qquad
+ \Lambda^{15}\le m_0,\qquad
+ 20k\Lambda\le r_*,\qquad
  16k^2\Lambda^{10}\le\min\{1/4,N^{-12},\tau_{\rm next}/10\},
 $$
 
-where $\tau_{\rm next}$ is a lower bound on the desired relative child tolerance, tightened if a summed allowance is required. These choices have absolute exponents. Use the same margin lower bound $\Lambda^{15}$, spare lower bound $s_0$ and normalized accuracies on every later $U$. This keeps the exponent independent of the number of restarts.
+where $\tau_{\rm next}$ is a lower bound on the desired relative child tolerance, tightened if a summed allowance is required. These choices have absolute exponents. Use the same margin parameter $\Lambda^{15}$, density floor $r_*$ and normalized accuracies on every later $U$. This keeps the exponent independent of the number of restarts.
 
-1. Prepare the target as below. For a largest positive part $C$ let $s=k-|C|$. Begin with a budget $8(s+1)$, one positive row on the list, and a running statistic $Q=1/2$. Try the ordinary group reserves and base grants. Success returns the actual division.
+1. Use the current supported target. For a largest positive part $C$ let $s=k-|C|$. Begin with a budget $8(s+1)$, one positive row on the list, and a running statistic $Q=1/2$. Try the ordinary group reserves and base grants. Success returns the actual division.
 2. A failed batch appends one reader and updates $Q$. Retry that batch unless the stopping rule or budget intervenes. At overrun with $t$ listed readers, discard the attempted allocation on $U$, take a snapshot of the list and $Q$, set budget $2t$ and run an offer attempt on the same prepared base. At another overrun on the same $U$, repeat this step. The list and running statistic persist through all attempts on that $U$.
 3. Before another cut, if the list has reached $k^{0.95}$ readers, give the high-rank exit priority. Restore the unspent allocation on the current $U$. Take a central gap of the latest listed means and a largest subgap left by all positive means. Its width is at least $d/(k+1)$, with at least $\lfloor |\mathrm{list}|/2\rfloor$ agents on either side. Apply the [ballot rounds](ballots.md) to these physical means and return their division.
 4. A successful offer attempt commits the actual awards and keeps just one common piece $W$. It creates a new ordinary target and unspent allocation there. Clear the old list and $Q$, set $U=W$ and return to step 1. The population and all open edges stay unchanged.
@@ -58,25 +53,19 @@ When a menu is already under construction, its rates use the fixed **snapshot**.
 
 ## One prepared base
 
-Use the [usual preparation](../../manuscript/sections/app5.tex#L643-L649) for both types of attempt. Freeze the null labels. Rematch in each positive part, add supporting prices within each part and the additional constant rate $\beta/(8k)$ to each positive label. Call the resulting rates $a_j$. The prices cost less than $\beta/8$ in total, and the positive-label addition at most $\beta/8$. Thus the prepared constant spare
+For an attempt reserving a constant total rate $x$ put
 
 $$
- S'=1-\sum_j a_j \ \ge\ S-\beta/4\ \ge\ 3s_0/4
+ b_j=g_j+wz_j+\frac{w(1-\sum_l z_l)-x}{k}.
 $$
 
-covers $4p\Lambda+k\gamma$. The matching is exactly supported inside each positive part. Every open comparison to another part or a frozen label has advantage at least $\beta/(20k)$. This weaker bound matters when the frozen label formerly belonged to the same part. Consequently the prepared matching is supported on the **entire** open positive subgraph. Each such comparison includes its fixed old entry as well as the prepared grant.
+Use $x=q\gamma$ for $q$ group reserves in an ordinary attempt, or $x=\gamma+2p\Lambda$ in an offer attempt. In both cases $x\le r_*/2$. The [common addition](entrances.md#the-invariant) is nonnegative and preserves every comparison. There is no additional preparation inside the groups.
 
-For an attempt reserving a total constant rate $x$, put
-
-$$
- b_j=a_j+(S'-x)/k .
-$$
-
-The common addition preserves every comparison. With $q$ group reserves in an ordinary attempt, take $x=q\gamma$ and round a color of constant rate $\gamma$ for each group together with the $k$ base grants. Any frozen reserve may go to a frozen label. With ordinary errors at most $\eta$, the internal shortfall is at most $2\eta$, the actual reserves have values in $[\gamma-\eta,\gamma+\eta]$ in every positive row, and the pre-reserve outside advantage is at least $\beta/(20k)-2\eta>20\gamma-2\eta$. This covers the whole rival reserve and gives $2\eta/(\gamma-\eta)\le\tau_{\rm next}$. Null rows see no change. The division is now complete.
+In the ordinary attempt round a color of rate $\gamma$ for each group together with the $k$ base grants. Any frozen reserve may go to a frozen label. With ordinary errors at most $\eta$, the internal shortfall is at most $2\eta$, the actual reserves have values in $[\gamma-\eta,\gamma+\eta]$ in every positive row, and the pre-reserve outside advantage is at least $4\Lambda^{15}-2\eta>20\gamma-2\eta$. This covers the whole rival reserve and gives $2\eta/(\gamma-\eta)\le\tau_{\rm next}$. Null rows see no change. The division is now complete.
 
 ## Offer attempt
 
-Use the same $a_j$, with $x=\gamma+2p\Lambda$ instead. Take the midpoint $c$ of a central gap of the $t$ snapshot means. At least $\lfloor t/2\rfloor$ lie on each side at distance at least $d/2$. The snapshot statistic is $Q_0$. Add a common reserve color of rate $\gamma$ and $p$ offers of each family with rates
+Use the same base formula with $x=\gamma+2p\Lambda$. Take the midpoint $c$ of a central gap of the $t$ snapshot means. At least $\lfloor t/2\rfloor$ lie on each side at distance at least $d/2$. The snapshot statistic is $Q_0$. Add a common reserve color of rate $\gamma$ and $p$ offers of each family with rates
 
 $$
  f^\pm=\Lambda(1\pm(Q_0-c)/4).
@@ -142,16 +131,16 @@ $$
 
 These comparisons use the actual rounded values. The rounding error need not be smaller than $g$.
 
-For a frozen rival the old advantage in $U$ units was at least $\beta/(20k)$. The two rounding errors lose at most $2\eta$, and the rematch loses at most $8k\eta$ more on returning to the original units. The selected offer and nonnegative price of the positive label can only help. The remaining advantage satisfies
+For a frozen rival the old supported advantage in $U$ units was at least $4\Lambda^{15}$. The two rounding errors lose at most $2\eta$, and the rematch loses at most $8k\eta$ more on returning to the original units. The selected offer and nonnegative price of the positive label can only help. The remaining advantage satisfies
 
 $$
- \frac{\beta}{20k}-(2+8k)\eta\ge\frac{\beta}{40k}
+ 4\Lambda^{15}-(2+8k)\eta\ge2\Lambda^{15}
  >4\Lambda^{15}\mu_i(W),
 $$
 
-using $\gamma\le\beta/P_0^3$ and $\mu_i(W)\le\gamma+\eta$. A null reader keeps her actual favorite.
+using $\gamma=\Lambda^{15}/P_0^3$ and $\mu_i(W)\le\gamma+\eta$. A null reader keeps her actual favorite.
 
-The two signs and any frozen group thus give a new ordinary fractional target with $\beta'=\Lambda^{15}$. Its spare is at least $1-k(4k+6)\Lambda^{10}\ge3/4$. Before paying these virtual prices the actual matching has shortfall at most $(4k+6)\Lambda^{10}$ in $W$ units and provides a refund-free unspent allocation. Every positive row values $W$ positively. Each null row stays null. Old closed comparisons remain protected because all additions come from the former residue. The new target has constant rates. Neither old offer prices nor former group assignments have to be communicated to a child.
+The two signs and any frozen group thus give the same supported target on $W$, with zero real promises, $w=1$ and $z_j=\pi_j/\gamma$. Their sum is at most $k(4k+6)\Lambda^{10}\le N^{-12}$. This [restores the invariant](entrances.md#reestablishing-the-same-invariant-after-every-overrun) on every renewal. Every positive row values $W$ positively. Each null row stays null. Old closed comparisons remain protected because all additions come from the former residue. Neither old offer prices nor former group assignments have to be communicated to a child.
 
 ## Cost and termination
 

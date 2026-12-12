@@ -196,7 +196,8 @@
       "large price at entrance"
     ],
     "P.price": [
-      "entrance payment with unshifted support"
+      "entrance payment with unshifted support",
+      "positive support before physical division"
     ],
     "A.settle": [
       "continuation",
@@ -339,6 +340,12 @@
     ],
     "I.floor": [
       "complete-graph pool supplies gain over frozen labels"
+    ],
+    "I.plan": [
+      "one supported matching even on restoration"
+    ],
+    "P.measured": [
+      "centered signal with a pointwise cap on all corrections"
     ]
   },
   "edits": [
@@ -818,7 +825,7 @@
         "B.null",
         "B.split"
       ],
-      "why": "Use the bounded terminal level at all four dispatch sites. Nulls, components and prescribed divisions retain precedence. The market handles one positive buyer at unchanged size parameter.",
+      "why": "Use the bounded terminal level at all four dispatch sites. Nulls and components retain precedence. The market handles one positive buyer at unchanged size parameter. No prescribed split is dispatched.",
       "ref": "../next/leaves.md"
     },
     {

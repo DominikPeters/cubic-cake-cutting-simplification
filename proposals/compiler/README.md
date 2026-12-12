@@ -1,6 +1,6 @@
 # Replacing the prescribed child with one division loop
 
-**Research status.** The central result of this pass is a proposed compiler on the **same population throughout**. It takes a fractional plan from the main trial, returns one true division, and leaves no pending task in a daughter population. It can abandon the proposed partition. Its cost, conditional on the inherited moment and approximation lemmas, is $O(k^2a+ke)$ for $k$ agents, $a$ outside the largest actual child and $e$ newly closed comparisons. This is exactly the bill needed by the [phase argument](../../manuscript/sections/app4.tex#L229-L248). It still requires the market allocator at high rank. All claims about the complete protocol remain conditional.
+**Research status.** The central result of this pass is a proposed compiler on the **same population throughout**. It takes a verified return from the main trial, returns one true division, and leaves no pending task in a daughter population. It can abandon the proposed partition. Its cost, conditional on the inherited moment and approximation lemmas, is $O(k^2a+ke)$ for $k$ agents, $a$ outside the largest actual child and $e$ newly closed comparisons. This is exactly the bill needed by the [phase argument](../../manuscript/sections/app4.tex#L229-L248). It still requires the market allocator at high rank. All claims about the complete protocol remain conditional.
 
 ## The execution change
 
@@ -21,10 +21,11 @@ This is the reason to count a recursive role as gone. There is no daughter with 
 
 ## What to read
 
-1. [One growing list](rounding.md) proves the update and the public-endpoint requirement. No inheritance of an old gap on the new reserve is assumed.
-2. [One prepared base](common.md) gives the complete replacement loop. It proves the separation of both offer groups, the return of unused offers to the pending base, the true rematch, the new backup and the cost of every failed batch.
-3. [One ballot per mixed label](ballots.md) covers the high-rank exit including refunds. A losing side either pays for the test with deletions or makes that label permanently pure. The unused options join a large pool. Summing the ordinary complete-graph comparisons there gives the gain needed against frozen rivals. The two approximate allocations still run.
-4. Read the [earlier trial](../next/README.md) with the [simultaneous precision estimates](precision.md), [pivot and progress audit](progress.md) and [physical query audit](queries.md). The earlier dispatch for a prescribed division is superseded everywhere, including at bounded sizes. The manuscript's ordinary approximation procedure stays in place. The optional market chain is excluded from this count.
+1. [One matching](entrances.md) turns the null, component and measured exits into a single input. A pointwise cap on the virtual corrections makes the same matching valid on restoration. This removes the separate backup matching and the preparatory rematch within each group.
+2. [One growing list](rounding.md) proves the update and the public-endpoint requirement. No inheritance of an old gap on the new reserve is assumed.
+3. [One prepared base](common.md) gives the complete replacement loop. It proves the separation of both offer groups, the return of unused offers to the pending base, the true rematch, renewal of the same invariant and the cost of every failed batch.
+4. [One ballot per mixed label](ballots.md) covers the high-rank exit including refunds. A losing side either pays for the test with deletions or makes that label permanently pure. The unused options join a large pool. Summing the ordinary complete-graph comparisons there gives the gain needed against frozen rivals. The two approximate allocations still run. [Two counterexamples and a covering argument](one-round.md) show where simple one-round replacements break.
+5. Read the [earlier trial](../next/README.md) with the [simultaneous precision estimates](precision.md), [pivot and progress audit](progress.md) and [physical query audit](queries.md). The earlier dispatch for a prescribed division is superseded everywhere, including at bounded sizes. The manuscript's ordinary approximation procedure stays in place. The optional market chain is excluded from this count.
 
 ## A separate rounding theorem
 
@@ -67,13 +68,14 @@ python3 rubric/score.py proposals/compiler/change.json --require-coverage \
   --overlay proposals/compiler/sensitivity.json
 node proposals/compiler/check_score.mjs
 node proposals/compiler/check_compiler.mjs
+node proposals/compiler/check_entrances.mjs
 python3 proposals/compiler/check_precision.py
 ```
 
-[The independent counter](check_score.mjs) replays R1 and restores each of the 93 uses of the 61 retired items individually. Each restored use costs exactly one point. [The integer fixtures](check_compiler.mjs) exercise the interface after rounding. In V8 the 240 cases change the base matching 183 times and check 1,616 cross-family and 960 frozen comparisons. They also check 1,770 list insertions and 262,144 losing-side counts. These are synthetic tables and signed moment columns. They do not run the full protocol. The [Python precision checks](check_precision.py) reproduce selected inequalities and probe examples. This copy was reconstructed after a workspace interruption and still needs a fresh Python run.
+[The independent counter](check_score.mjs) replays R1 and restores each of the 93 uses of the 61 retired items individually. Each restored use costs exactly one point. [The integer fixtures](check_compiler.mjs) exercise the interface after rounding. In V8 the 240 cases change the base matching 183 times and check 1,616 cross-family and 960 frozen comparisons. They also check 1,770 list insertions and 262,144 losing-side counts. The [entrance tests](check_entrances.mjs) check 5,355 comparisons, including 2,907 with positive shortfall when the corrections are removed, plus two families of high-rank counterexamples. These are synthetic tables and signed moment columns. They do not run the full protocol. The [Python precision checks](check_precision.py) reproduce selected inequalities and probe examples. This copy was reconstructed after a workspace interruption and still needs a fresh Python run.
 
 ## Review boundary
 
-The score is conditional on the inherited lemmas and the combined substitutions. In particular, the new argument needs the physical entrance conditions for *every* genuine division, the unspent backup on the same piece, and public readings at every reused seam. A full end-to-end review of the modified protocol and its individual query accounting remains open. None of the manuscript's frozen source files has been changed.
+The score is conditional on the inherited lemmas and the combined substitutions. In particular, the new argument needs the physical entrance conditions for *every* genuine division, the genuine promises and density floor on the same piece, and public readings at every reused seam. A full end-to-end review of the modified protocol and its individual query accounting remains open. None of the manuscript's frozen source files has been changed.
 
 The [rubric comparison](rubrics.md) records what was recovered of the historical scoring system and why the 40-point figure is reported only under R1.

@@ -12,7 +12,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 ## Current research state
 
-The **experimental manuscript** remains the mathematical baseline. The current research candidate combines the earlier two-child trial with a division procedure that keeps the same population through all retries. It returns a single actual division. A child no longer has to carry out a specially prescribed second split. The new [cost proof](proposals/compiler/common.md#cost-and-termination) charges the entire attempt to the minority of the actual split and the comparisons closed. The [trial audits](proposals/compiler/README.md#corrections-to-the-trial-and-scope) include corrections to the order of choosing threshold bits and to tied reserve marks.
+The **experimental manuscript** remains the mathematical baseline. The current research candidate combines the earlier two-child trial with a division procedure that keeps the same population through all retries. It returns a single actual division. A child no longer has to carry out a specially prescribed second split. A [single matching](proposals/compiler/entrances.md) now suffices for both the target and restoration. The new [cost proof](proposals/compiler/common.md#cost-and-termination) charges the entire attempt to the minority of the actual split and the comparisons closed. The [trial audits](proposals/compiler/README.md#corrections-to-the-trial-and-scope) include corrections to the order of choosing threshold bits and to tied reserve marks.
 
 The reconstructed **R1 rubric** tracks 228 items and 366 named uses. One remaining use keeps an item fully charged. Shortening the write-up earns zero.
 
@@ -28,7 +28,7 @@ The reconstructed **R1 rubric** tracks 228 items and 366 named uses. One remaini
 
 The working saving is **40 points (17.5%)**, pending integration and review. Counting up to fifteen disputed costs in [successive groups of five](proposals/compiler/README.md#score-and-sensitivity) gives 35, 30, then 25. The target is at least 30. The independent market chain is excluded. No score certifies correctness.
 
-**Next mathematical work.** Integrate the modified trial and compiler in a separate manuscript. Verify every true entrance and backup against the common contract, the precision of all nested returns and the full individual query bound, including discarded attempts. Preserve all six review areas in [the rubric](rubric/README.md). The [stronger rounding problem](proposals/compiler/rounding.md#a-sharp-bound-for-rounding-at-low-linear-rank) has its own matching bounds in the stated low-rank regime. Its lower bound does not apply to an arbitrary envy-free protocol.
+**Next mathematical work.** Integrate the modified trial and compiler in a separate manuscript. Check that every true path supplies the account and readings used in the common contract, the precision of all nested returns and the full individual query bound, including discarded attempts. Preserve all six review areas in [the rubric](rubric/README.md). The [stronger rounding problem](proposals/compiler/rounding.md#a-sharp-bound-for-rounding-at-low-linear-rank) has its own matching bounds in the stated low-rank regime. Its lower bound does not apply to an arbitrary envy-free protocol.
 
 ## Reproduce the comparison
 
@@ -43,6 +43,7 @@ for check in proposals/next/check_*.py; do python3 "$check" || exit 1; done
 python3 rubric/score.py proposals/compiler/change.json --require-coverage
 node proposals/compiler/check_score.mjs
 node proposals/compiler/check_compiler.mjs
+node proposals/compiler/check_entrances.mjs
 python3 proposals/compiler/check_precision.py
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
