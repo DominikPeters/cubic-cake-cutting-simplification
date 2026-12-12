@@ -7,6 +7,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
 - [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
+- [Can we avoid a second trial?](proposals/one/README.md) with [adaptive transfers](proposals/one/adaptive.md), [a precision barrier](proposals/one/visibility.md) and [a linear-query way past it](proposals/one/surplus.md)
 - [Direct exact completion](proposals/finish/README.md) with [many groups](proposals/finish/groups.md), [a physical test before trimming](proposals/finish/certificate.md) and [a limit on fixed shares](proposals/finish/caps.md)
 - [Parallel investigations](proposals/parallel/README.md) with the [single round of high-rank choices](proposals/parallel/split.md), [two-slot assignment](proposals/parallel/cycle.md) and [exact completion after failed rounding](proposals/parallel/failed.md)
 - [Directed cuts and the cost of settling prices](proposals/directed/README.md) with [whole offers](proposals/directed/assignment.md), [trimming](proposals/directed/trim.md), [its sharp limitation](proposals/directed/dense.md) and [one final pool](proposals/directed/pool.md)
@@ -34,6 +35,8 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 **Current candidate.** Starting at 44, the [combined rule](proposals/other/settlement.md) keeps compensation or physical repayments in place. After the share tests it either spends the complement of the held piece or compares all available alternatives on the same remaining cake. Ordinary supporting prices suffice because an uncovered survivor leads to an existing component division. The gain is three rules, five branches and one proof. [The count](proposals/other/change.json) keeps every high-rank and recursive duty from the parent. Charging all six disputed items gives 47. Two possible retrospective branch credits are excluded from the gain.
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
+
+**Second trial.** The [one-trial investigation](proposals/one/README.md) handles failed withdrawals and gives a single solved quota vector when all modeled readers agree. On a mixed family, a fixed exterior can force a near-bisection in two measures at unbounded cost as the account shrinks. [Giving some pool cake to every other label](proposals/one/surplus.md) solves that same family exactly in $O(k)$ queries. A cycle of conflicting exterior readers remains open. The paired trial stays fully charged and the score stays at 53.
 
 **Directed cuts.** [The focused investigation](proposals/directed/README.md) gives a quadratic physical split on a class where simultaneous signs need cubic times logarithmic cost, and two conditional payment methods. With supplied menus and fixed reference owners, even [flexible trimming](proposals/directed/dense.md) can require $\Theta(k^3\log k)$ individual queries. [Small-side doubling](proposals/directed/projection.md) and [a single final pool](proposals/directed/pool.md) reduce repetition while retaining market duties. The next question is whether changing the reference allocation together with the payments can produce a real directed cut on unrestricted inputs. None of these lower bounds is a supercubic bound for general envy-free division.
 
@@ -69,6 +72,7 @@ python3 proposals/other/ledger.py
 python3 rubric/score.py proposals/other/change.json --require-coverage
 python3 rubric/score.py proposals/other/change.json --overlay proposals/other/strict.json
 for check in proposals/other/check_*.py; do python3 "$check" || exit 1; done
+for check in proposals/one/check_*.py; do python3 -B "$check" || exit 1; done
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
