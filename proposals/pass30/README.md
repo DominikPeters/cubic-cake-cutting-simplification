@@ -46,4 +46,4 @@ A way to discharge it would be to choose any preceding-private label that retain
 
 **Examples of zero credit.** The fee cap, shortfall budget, statistic and cycle proof survive. They are `I.fees`, `I.budget`, `I.stat` and `P.cycle`. Removing their former consumers changes the list of uses, with no reduction in the underlying point count. The selector still has to justify flat, movable and terminal exchanges.
 
-The earlier 35-point report describes finite experiments. The separate pass-specific test scripts were unavailable at reconstruction. The Python files under `checks/` test the earlier mathematical draft. The tests under `tests/` verify rubric behavior and source integrity.
+The earlier 35-point report describes finite experiments. The pass-specific [test script and scoring program](../../archive/v1/README.md) were recovered after reconstruction and rerun successfully. The Python files under `checks/` test the earlier mathematical draft. The tests under `tests/` verify rubric behavior and source integrity.

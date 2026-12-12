@@ -1,0 +1,937 @@
+{
+  "baseline": "582df3624e4eb8a6ba472590d5fd76df210418df569fadd021555e451dd800cb",
+  "name": "Fixed pairs, direct settlement and a common exchange rule",
+  "note": "Paper-level proposal relative to the frozen semantic revision. Read cubic-pass30.md for all interface hypotheses and proofs. The revised manuscript was unavailable for an end-to-end comparison. The score is conditional, with no baseline update.",
+  "status": "conditional",
+  "evidence": {},
+  "add": {
+    "A.fixedratio": {
+      "section": "schedule",
+      "uses": [
+        "scale choice"
+      ],
+      "text": "Choose constant degree ratio D with a logarithmic terminal threshold",
+      "ref": "cubic-pass30 §1"
+    },
+    "A.twocalls": {
+      "section": "schedule",
+      "uses": [
+        "slot execution"
+      ],
+      "text": "Attempt two children per slot unless a first outcome stops the slot",
+      "ref": "cubic-pass30 §1"
+    },
+    "I.two": {
+      "section": "schedule",
+      "uses": [
+        "ordinary return",
+        "query accounting"
+      ],
+      "text": "An ordinary result must decrease the common graph potential by the depth-dependent minimum",
+      "ref": "cubic-pass30 §1"
+    },
+    "P.all": {
+      "section": "schedule",
+      "uses": [
+        "discarded-work bound"
+      ],
+      "text": "Pay for the complete attempt tree with a geometric budget on up to four children",
+      "ref": "cubic-pass30 §1"
+    },
+    "P.split": {
+      "section": "schedule",
+      "uses": [
+        "query accounting"
+      ],
+      "text": "Induct on the potential decrease of two successive child results or a large single result",
+      "ref": "cubic-pass30 §1"
+    },
+    "B.big": {
+      "section": "schedule",
+      "uses": [
+        "slot execution"
+      ],
+      "text": "A first continuation deleting at least K edges ends its slot",
+      "ref": "cubic-pass30 §1"
+    },
+    "P.scale": {
+      "section": "cost",
+      "uses": [
+        "all levels"
+      ],
+      "text": "Control the full logarithmic graph potential and prove one batch inequality down to the terminal scale",
+      "ref": "cubic-pass30 §1"
+    },
+    "A.expression": {
+      "section": "model",
+      "uses": [
+        "price construction"
+      ],
+      "text": "Minimize the maximum one-sided error using bounded prefix differences and whole copies",
+      "ref": "cubic-pass30 §2"
+    },
+    "P.realize": {
+      "section": "model",
+      "uses": [
+        "model entrance",
+        "launch budget"
+      ],
+      "text": "Ordered prefix differences realize the chosen values within the reading budget",
+      "ref": "cubic-pass30 §2"
+    },
+    "P.anchor": {
+      "section": "model",
+      "uses": [
+        "old-price payment"
+      ],
+      "text": "A better dual slack profile would generate a feasible set of prefixes with smaller error",
+      "ref": "cubic-pass30 §2"
+    },
+    "P.direct": {
+      "section": "audit",
+      "uses": [
+        "ordinary verification",
+        "graph return"
+      ],
+      "text": "Bound the loss of a simultaneous guard in a lift that makes no new payment",
+      "ref": "cubic-pass30 §3"
+    },
+    "I.accuracy": {
+      "section": "audit",
+      "uses": [
+        "ordinary verification"
+      ],
+      "text": "Continuing outputs must satisfy a depth-dependent total error bound below the common entrance tolerance",
+      "ref": "cubic-pass30 §3"
+    },
+    "P.fragment": {
+      "section": "audit",
+      "uses": [
+        "failed nomination"
+      ],
+      "text": "Extract a favorable surplus interval at the required scale by comparing disjoint list fragments",
+      "ref": "cubic-pass30 §4"
+    },
+    "A.best": {
+      "section": "progress",
+      "uses": [
+        "dense signed exchange",
+        "pendant placement",
+        "terminal exchange"
+      ],
+      "text": "Among feasible physical candidates select a division or a maximum potential decrease",
+      "ref": "cubic-pass30 §5"
+    },
+    "P.sharedcount": {
+      "section": "progress",
+      "uses": [
+        "dense signed exchange",
+        "pendant placement"
+      ],
+      "text": "Surviving alternatives flatten a label at a reader with three neighbors, so a counting argument bounds certificate survival",
+      "ref": "cubic-pass30 §5"
+    },
+    "P.bad": {
+      "section": "progress",
+      "uses": [
+        "dense signed exchange"
+      ],
+      "text": "Few partners track the same pivot over every cheap matching",
+      "ref": "cubic-pass30 §5"
+    },
+    "P.insert": {
+      "section": "progress",
+      "uses": [
+        "dense signed exchange"
+      ],
+      "text": "Insert one pivot edge into a common matching to contradict the gain of a chosen partner",
+      "ref": "cubic-pass30 §5"
+    },
+    "A.batch": {
+      "section": "compile",
+      "uses": [
+        "ordinary rounding"
+      ],
+      "text": "Process a fixed-size batch with one continuation color encoding all remaining moment targets",
+      "ref": "cubic-pass30 §7"
+    }
+  },
+  "extend": {
+    "A.settle": [
+      "ordinary verification",
+      "graph return"
+    ],
+    "P.settle": [
+      "ordinary verification",
+      "graph return"
+    ],
+    "A.refund": [
+      "recorded interval"
+    ],
+    "P.refund": [
+      "recorded interval"
+    ],
+    "A.screen": [
+      "failed compensation",
+      "recorded interval"
+    ],
+    "A.moment": [
+      "valuation transfer",
+      "final reserve by side"
+    ],
+    "P.moment": [
+      "valuation transfer",
+      "final reserve by side"
+    ],
+    "A.fees": [
+      "comparable stock"
+    ],
+    "P.front": [
+      "comparable stock"
+    ],
+    "P.cycle": [
+      "fixed pivot",
+      "common survivors"
+    ],
+    "P.head": [
+      "protected extreme"
+    ],
+    "P.privateBlock": [
+      "arbitrary label batches"
+    ],
+    "A.finish": [
+      "bounded singleton",
+      "bounded two-agent entry"
+    ],
+    "P.pack": [
+      "two-agent terminal angle"
+    ],
+    "I.guard": [
+      "simultaneous verification"
+    ],
+    "I.dominate": [
+      "one common witness per row"
+    ],
+    "P.drift": [
+      "first-child stop"
+    ],
+    "A.blocks": [
+      "path transfers"
+    ]
+  },
+  "drop": {
+    "A.scales": {
+      "uses": [
+        "scale choice"
+      ],
+      "why": "§1. Replace the level-dependent thresholds and terminal-depth rule.",
+      "by": [
+        "A.fixedratio"
+      ]
+    },
+    "A.quota": {
+      "uses": [
+        "slot execution"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "A.twocalls",
+        "I.two"
+      ]
+    },
+    "I.weight": {
+      "uses": [
+        "quota check",
+        "return to caller"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "A.twocalls",
+        "I.two"
+      ]
+    },
+    "A.early": {
+      "uses": [
+        "first slot"
+      ],
+      "why": "§1. Only the final paired test runs. No preliminary payment or cut transcript needs reproducing.",
+      "by": [
+        "A.pair",
+        "A.settle"
+      ]
+    },
+    "B.early": {
+      "uses": [
+        "first slot"
+      ],
+      "why": "§1. Only the final paired test runs. No preliminary payment or cut transcript needs reproducing.",
+      "by": [
+        "A.pair",
+        "A.settle"
+      ]
+    },
+    "I.memo": {
+      "uses": [
+        "paired recheck"
+      ],
+      "why": "§1. Only the final paired test runs. No preliminary payment or cut transcript needs reproducing.",
+      "by": [
+        "A.pair",
+        "A.settle"
+      ]
+    },
+    "I.winner": {
+      "uses": [
+        "discarded-work bound"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "I.two",
+        "P.all",
+        "P.split"
+      ]
+    },
+    "P.early": {
+      "uses": [
+        "paired recheck",
+        "discarded-work bound"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "I.two",
+        "P.all",
+        "P.split"
+      ]
+    },
+    "P.overshoot": {
+      "uses": [
+        "quota check"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "A.twocalls",
+        "I.two"
+      ]
+    },
+    "P.reject": {
+      "uses": [
+        "discarded-work bound"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "P.all",
+        "P.split"
+      ]
+    },
+    "P.product": {
+      "uses": [
+        "discarded-work bound"
+      ],
+      "why": "§1. No quotas or weight predictions. Bound all attempted work locally and the accepted graph drop by induction.",
+      "by": [
+        "P.all",
+        "P.split"
+      ]
+    },
+    "A.cap": {
+      "uses": [
+        "new local payment",
+        "new terminal payment"
+      ],
+      "why": "§1. Keep all paid deletions and permit no new launch in a slot after a large first result. Live ancestor drift is at most HK.",
+      "by": [
+        "B.big",
+        "P.drift",
+        "P.bulk"
+      ]
+    },
+    "B.cap": {
+      "uses": [
+        "new continuing payment"
+      ],
+      "why": "§1. Keep all paid deletions and permit no new launch in a slot after a large first result. Live ancestor drift is at most HK.",
+      "by": [
+        "B.big",
+        "P.drift",
+        "P.bulk"
+      ]
+    },
+    "P.cap": {
+      "uses": [
+        "new local payment",
+        "new terminal payment"
+      ],
+      "why": "§1. Keep all paid deletions and permit no new launch in a slot after a large first result. Live ancestor drift is at most HK.",
+      "by": [
+        "B.big",
+        "P.drift",
+        "P.bulk"
+      ]
+    },
+    "A.replay": {
+      "uses": [
+        "accepted list"
+      ],
+      "why": "§1. Verify the entire missing set with simultaneous guards. The potential only uses the resulting graph.",
+      "by": [
+        "I.guard",
+        "A.settle",
+        "I.two",
+        "P.split"
+      ]
+    },
+    "I.list": {
+      "uses": [
+        "ordinary return",
+        "ancestor payment"
+      ],
+      "why": "§1. The final matching is a common witness. The parent gets only the surviving graph, with no named history, order or child boundaries.",
+      "by": [
+        "I.guard",
+        "A.settle",
+        "I.two",
+        "P.split"
+      ]
+    },
+    "A.deputy": {
+      "uses": [
+        "compensating transfers"
+      ],
+      "why": "§1. A path in existing block order, ending at the reserve host, uses at most two transfers per label.",
+      "by": [
+        "A.blocks",
+        "A.compensate",
+        "P.compensate",
+        "P.blocks"
+      ]
+    },
+    "P.lastPublic": {
+      "uses": [
+        "last-level charges"
+      ],
+      "why": "§1. The same eligible-edge potential pays enclosed batches at every level. Keep the proof of the terminal event size.",
+      "by": [
+        "P.public",
+        "P.scale",
+        "P.bulk",
+        "P.last"
+      ]
+    },
+    "A.cycles": {
+      "uses": [
+        "price construction",
+        "private payment"
+      ],
+      "why": "§2. Use one expression family on all private edges. No edge is processed by an imbalance, reconstruction or radix rule.",
+      "by": [
+        "A.expression",
+        "A.convert"
+      ]
+    },
+    "A.skeleton": {
+      "uses": [
+        "price construction"
+      ],
+      "why": "§2. Use one expression family on all private edges. No edge is processed by an imbalance, reconstruction or radix rule.",
+      "by": [
+        "A.expression",
+        "A.convert"
+      ]
+    },
+    "A.grid": {
+      "uses": [
+        "price construction"
+      ],
+      "why": "§2. Use one expression family on all private edges. No edge is processed by an imbalance, reconstruction or radix rule.",
+      "by": [
+        "A.expression",
+        "A.convert"
+      ]
+    },
+    "B.store": {
+      "uses": [
+        "price construction"
+      ],
+      "why": "§2. Use one expression family on all private edges. No edge is processed by an imbalance, reconstruction or radix rule.",
+      "by": [
+        "A.expression",
+        "A.convert"
+      ]
+    },
+    "P.size": {
+      "uses": [
+        "launch budget"
+      ],
+      "why": "§2. Physical prefix feasibility and the dual contradiction give the size, conversion and payment guarantees.",
+      "by": [
+        "P.realize",
+        "P.anchor"
+      ]
+    },
+    "P.grid": {
+      "uses": [
+        "model entrance",
+        "discrepancy reserve"
+      ],
+      "why": "§2. Physical prefix feasibility and the dual contradiction give the size, conversion and payment guarantees.",
+      "by": [
+        "P.realize",
+        "P.anchor"
+      ]
+    },
+    "P.cycles": {
+      "uses": [
+        "old-price payment"
+      ],
+      "why": "§2. Physical prefix feasibility and the dual contradiction give the size, conversion and payment guarantees.",
+      "by": [
+        "P.realize",
+        "P.anchor"
+      ]
+    },
+    "A.install": {
+      "uses": [
+        "ordinary verification",
+        "graph return"
+      ],
+      "why": "§3. Use the same physical grant test for every significant child. No loss-based second payment is performed.",
+      "by": [
+        "A.settle",
+        "P.settle",
+        "I.guard",
+        "P.direct",
+        "I.accuracy"
+      ]
+    },
+    "B.measured": {
+      "uses": [
+        "significant lift"
+      ],
+      "why": "§3. Use the same physical grant test for every significant child. No loss-based second payment is performed.",
+      "by": [
+        "A.settle",
+        "P.settle",
+        "I.guard",
+        "P.direct",
+        "I.accuracy"
+      ]
+    },
+    "P.install": {
+      "uses": [
+        "ordinary verification",
+        "graph return"
+      ],
+      "why": "§3. Use the same physical grant test for every significant child. No loss-based second payment is performed.",
+      "by": [
+        "A.settle",
+        "P.settle",
+        "I.guard",
+        "P.direct",
+        "I.accuracy"
+      ]
+    },
+    "A.release": {
+      "uses": [
+        "division with fees"
+      ],
+      "why": "§3. Unspent accounts carry no promised front credit. Biases remain numerical until a successful payout.",
+      "by": [
+        "A.fees",
+        "I.fees",
+        "P.front",
+        "A.settle"
+      ]
+    },
+    "B.fee": {
+      "uses": [
+        "division with fees"
+      ],
+      "why": "§3. Unspent accounts carry no promised front credit. Biases remain numerical until a successful payout.",
+      "by": [
+        "A.fees",
+        "I.fees",
+        "P.front",
+        "A.settle"
+      ]
+    },
+    "P.release": {
+      "uses": [
+        "division with fees"
+      ],
+      "why": "§3. Unspent accounts carry no promised front credit. Biases remain numerical until a successful payout.",
+      "by": [
+        "A.fees",
+        "I.fees",
+        "P.front",
+        "A.settle"
+      ]
+    },
+    "A.opposite": {
+      "uses": [
+        "recorded interval"
+      ],
+      "why": "§4. The one-interval case uses the identical two-coordinate minimum refund with an empty second input.",
+      "by": [
+        "A.refund",
+        "P.refund",
+        "A.record",
+        "P.fragment"
+      ]
+    },
+    "P.opposite": {
+      "uses": [
+        "recorded interval"
+      ],
+      "why": "§4. The one-interval case uses the identical two-coordinate minimum refund with an empty second input.",
+      "by": [
+        "A.refund",
+        "P.refund",
+        "A.record",
+        "P.fragment"
+      ]
+    },
+    "B.bite": {
+      "uses": [
+        "failed compensation"
+      ],
+      "why": "§4. A single share-range screen across both cases forces the restore condition on every pass. There is no threshold test on the size of the bite.",
+      "by": [
+        "A.screen",
+        "B.share",
+        "P.refund"
+      ]
+    },
+    "A.dyadic": {
+      "uses": [
+        "valuation transfer"
+      ],
+      "why": "§4. Affine scaling with a positive buffer uses existing two-row moment rounding in both measures. There is no special lighter-half sequence.",
+      "by": [
+        "A.moment",
+        "P.moment",
+        "P.list"
+      ]
+    },
+    "P.dyadic": {
+      "uses": [
+        "valuation transfer"
+      ],
+      "why": "§4. Affine scaling with a positive buffer uses existing two-row moment rounding in both measures. There is no special lighter-half sequence.",
+      "by": [
+        "A.moment",
+        "P.moment",
+        "P.list"
+      ]
+    },
+    "A.median": {
+      "uses": [
+        "wide exchange"
+      ],
+      "why": "§5. No score-based routing, path, medians, color or head-range test chooses a physical site. Evaluate the same potential for all permitted tables. Keep all distinct existence arguments.",
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ]
+    },
+    "A.simple": {
+      "uses": [
+        "flat exchange"
+      ],
+      "why": "§5. No score-based routing, path, medians, color or head-range test chooses a physical site. Evaluate the same potential for all permitted tables. Keep all distinct existence arguments.",
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ]
+    },
+    "A.signs": {
+      "uses": [
+        "terminal exchange"
+      ],
+      "why": "§5. No score-based routing, path, medians, color or head-range test chooses a physical site. Evaluate the same potential for all permitted tables. Keep all distinct existence arguments.",
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ]
+    },
+    "B.range": {
+      "uses": [
+        "dense signed exchange"
+      ],
+      "why": "§5. No score-based routing, path, medians, color or head-range test chooses a physical site. Evaluate the same potential for all permitted tables. Keep all distinct existence arguments.",
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ]
+    },
+    "B.pendant": {
+      "uses": [
+        "single movable piece"
+      ],
+      "why": "§5. No score-based routing, path, medians, color or head-range test chooses a physical site. Evaluate the same potential for all permitted tables. Keep all distinct existence arguments.",
+      "by": [
+        "A.best",
+        "P.flat",
+        "P.signs",
+        "P.head",
+        "P.bad",
+        "P.insert"
+      ]
+    },
+    "P.median": {
+      "uses": [
+        "median triples"
+      ],
+      "why": "§5. A pivot and one strict Hall insertion replace triangles, intersection paths, survival of two medians and extremal path counting.",
+      "by": [
+        "P.bad",
+        "P.insert",
+        "P.sharedcount",
+        "P.cycle"
+      ]
+    },
+    "P.path": {
+      "uses": [
+        "intersection path"
+      ],
+      "why": "§5. A pivot and one strict Hall insertion replace triangles, intersection paths, survival of two medians and extremal path counting.",
+      "by": [
+        "P.bad",
+        "P.insert",
+        "P.sharedcount",
+        "P.cycle"
+      ]
+    },
+    "P.half": {
+      "uses": [
+        "intersection path"
+      ],
+      "why": "§5. A pivot and one strict Hall insertion replace triangles, intersection paths, survival of two medians and extremal path counting.",
+      "by": [
+        "P.bad",
+        "P.insert",
+        "P.sharedcount",
+        "P.cycle"
+      ]
+    },
+    "P.count": {
+      "uses": [
+        "wide exchange"
+      ],
+      "why": "§5. A pivot and one strict Hall insertion replace triangles, intersection paths, survival of two medians and extremal path counting.",
+      "by": [
+        "P.bad",
+        "P.insert",
+        "P.sharedcount",
+        "P.cycle"
+      ]
+    },
+    "A.joint": {
+      "uses": [
+        "comparable stock"
+      ],
+      "why": "§6. Use the existing posted maximum, minimum and wrong-bit estimate on the calibrated actual table. The optimizing variable is only the matching.",
+      "by": [
+        "A.fees",
+        "P.front",
+        "A.support",
+        "A.bits"
+      ]
+    },
+    "P.joint": {
+      "uses": [
+        "comparable stock"
+      ],
+      "why": "§6. Use the existing posted maximum, minimum and wrong-bit estimate on the calibrated actual table. The optimizing variable is only the matching.",
+      "by": [
+        "A.fees",
+        "P.front",
+        "A.support",
+        "A.bits"
+      ]
+    },
+    "A.exceptional": {
+      "uses": [
+        "exceptional refunds"
+      ],
+      "why": "§7. Every ordered batch uses the same moment and budget estimate. Refund labels have no distinct position or cost calculation.",
+      "by": [
+        "A.privateBlock",
+        "A.batch",
+        "P.privateBlock",
+        "I.rates"
+      ]
+    },
+    "P.exceptional": {
+      "uses": [
+        "exceptional refunds"
+      ],
+      "why": "§7. Every ordered batch uses the same moment and budget estimate. Refund labels have no distinct position or cost calculation.",
+      "by": [
+        "A.privateBlock",
+        "A.batch",
+        "P.privateBlock",
+        "I.rates"
+      ]
+    },
+    "A.proportional": {
+      "uses": [
+        "high rank"
+      ],
+      "why": "§7. Cut the final high-rank reserve once by the existing two-color moment rule.",
+      "by": [
+        "A.moment",
+        "P.moment"
+      ]
+    },
+    "A.short": {
+      "uses": [
+        "two agents"
+      ],
+      "why": "§8. Route all bounded populations through the existing terminal rule, including singletons, and retain priority for prescribed divisions.",
+      "by": [
+        "A.finish",
+        "P.finish",
+        "B.small",
+        "P.pack",
+        "P.orient",
+        "B.allnull"
+      ]
+    },
+    "B.two": {
+      "uses": [
+        "population entry"
+      ],
+      "why": "§8. Route all bounded populations through the existing terminal rule, including singletons, and retain priority for prescribed divisions.",
+      "by": [
+        "A.finish",
+        "P.finish",
+        "B.small",
+        "P.pack",
+        "P.orient",
+        "B.allnull"
+      ]
+    },
+    "B.single": {
+      "uses": [
+        "population entry"
+      ],
+      "why": "§8. Route all bounded populations through the existing terminal rule, including singletons, and retain priority for prescribed divisions.",
+      "by": [
+        "A.finish",
+        "P.finish",
+        "B.small",
+        "P.pack",
+        "P.orient",
+        "B.allnull"
+      ]
+    },
+    "I.budget": {
+      "uses": [
+        "fee release"
+      ],
+      "why": "§§3,5. This use is gone. The item has other consumers.",
+      "by": [
+        "A.settle"
+      ]
+    },
+    "I.stat": {
+      "uses": [
+        "fee release"
+      ],
+      "why": "§§3,5. This use is gone. The item has other consumers.",
+      "by": [
+        "A.settle"
+      ]
+    },
+    "I.fees": {
+      "uses": [
+        "fee release"
+      ],
+      "why": "§§3,5. This use is gone. The item has other consumers.",
+      "by": [
+        "A.settle"
+      ]
+    },
+    "P.cycle": {
+      "uses": [
+        "median triples",
+        "intersection path"
+      ],
+      "why": "§§3,5. This use is gone. The item has other consumers.",
+      "by": [
+        "P.insert"
+      ]
+    }
+  },
+  "claim": [
+    "A.scales",
+    "A.quota",
+    "I.weight",
+    "A.early",
+    "B.early",
+    "I.memo",
+    "I.winner",
+    "P.early",
+    "P.overshoot",
+    "P.reject",
+    "P.product",
+    "A.cap",
+    "B.cap",
+    "P.cap",
+    "A.replay",
+    "I.list",
+    "A.deputy",
+    "P.lastPublic",
+    "A.cycles",
+    "A.skeleton",
+    "A.grid",
+    "B.store",
+    "P.size",
+    "P.grid",
+    "P.cycles",
+    "A.install",
+    "B.measured",
+    "P.install",
+    "A.release",
+    "B.fee",
+    "P.release",
+    "A.opposite",
+    "P.opposite",
+    "B.bite",
+    "A.dyadic",
+    "P.dyadic",
+    "A.median",
+    "A.simple",
+    "A.signs",
+    "B.range",
+    "B.pendant",
+    "P.median",
+    "P.path",
+    "P.half",
+    "P.count",
+    "A.joint",
+    "P.joint",
+    "A.exceptional",
+    "P.exceptional",
+    "A.proportional",
+    "A.short",
+    "B.two",
+    "B.single"
+  ]
+}

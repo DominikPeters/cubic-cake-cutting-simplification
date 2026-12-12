@@ -1,6 +1,6 @@
 # Historical scoring and the R1 reconstruction
 
-The original v1 program was available for inspection in the earlier local workspace during this pass. It reproduced the 35-point historical estimate from [the old proposal](../pass30/report.md). The program and the full original test bundle were unavailable when this commit was prepared. This note preserves the comparison. The v1 inventory fingerprint recorded during the inspection was `582df3624e4eb8a6ba472590d5fd76df210418df569fadd021555e451dd800cb`.
+The original v1 program was available for inspection in the earlier local workspace during this pass. It reproduced the 35-point historical estimate from [the old proposal](../pass30/report.md). The [archived originals](../../archive/v1/README.md) are now available. The v1 self-tests and pass-specific checks have also run successfully. The v1 inventory fingerprint recorded during the inspection was `582df3624e4eb8a6ba472590d5fd76df210418df569fadd021555e451dd800cb`.
 
 | Inventory | Items | Named uses | IDs common to both |
 |---|---:|---:|---:|
