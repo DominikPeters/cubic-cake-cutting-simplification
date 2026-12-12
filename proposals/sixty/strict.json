@@ -1,0 +1,28 @@
+{
+  "name": "Additional physical and numerical obligations",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [],
+  "add": {
+    "P.sample": {
+      "meaning": "Count the sample and third prefix separately from repayment.",
+      "cases": [
+        "failed withdrawal"
+      ],
+      "ref": "refunds.md"
+    },
+    "A.scale": {
+      "meaning": "Count precision search independently from placement.",
+      "cases": [
+        "placement search"
+      ],
+      "ref": "stock.md"
+    },
+    "A.alternatives": {
+      "meaning": "Count both historical alternative-generation rules within the permutation search.",
+      "cases": [
+        "permutations"
+      ],
+      "ref": "stock.md"
+    }
+  }
+}

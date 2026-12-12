@@ -66,7 +66,7 @@ $$
    $$
      D_i\ge v_i(L_R\sqcup L_Q\sqcup L_Z)=R_i+Q_i+Z_i>D_i,
    $$
-   since all pools lie in $D$ and $Z_i\ge pD_i$. Thus at most two positions are needed at any label. Move the three intact hosts to $M(b_R),M(b_Q),M(b_Z)$ using distinct backup positions, with no swap needed for a target already at the common destination. Remove the indicated intervals and give $L_X$ to $M(b_X)$ for each $X$. Carry this out simultaneously. The same piece may supply part of its own replacement. All grants are disjoint since the pools were disjoint. The **physical** account left unallocated is
+   since all pools lie in $D$ and $Z_i\ge pD_i$. Thus at most two positions are needed at any label. Move the three intact hosts to $M(b_R),M(b_Q),M(b_Z)$ using distinct backup positions, with no swap needed for a target already at the common destination. Remove the indicated intervals and give $L_X$ to $M(b_X)$ for each $X$. Publish both ends of each selected backup, including a previously unpromoted one. Carry this out simultaneously. The same piece may supply part of its own replacement. All grants are disjoint since the pools were disjoint. The **physical** account left unallocated is
    $$
     U=E\sqcup C\sqcup Z\sqcup\bigl(D\setminus(L_R\sqcup L_Q\sqcup L_Z)\bigr).
    $$
@@ -83,7 +83,7 @@ $$
 $$
 Here $E_i=v_i(E)$ with no old rates. For every branch $P/K_t\le\sigma^{23}$, $k e_{\rm back}\le k\sigma^{46}$ and $30q=30\sigma^{34}$. Their sum is at most $\epsilon p$. Also $\nu=\sigma^{12}\le\epsilon$. Since $U_i\ge E_i+c_i+pD_i$ the bound is at most $(2t+\epsilon)U_i\le t_{h'}U_i$. On $U_i=0$ every error vanishes. Use the ordinary all-null completion and mixed-null priority. In fact a positive attainer here precludes all-null.
 
-In positive rows test the four actual indicators
+If any row is null on $U$, take the mixed-null return immediately. Otherwise test the four actual indicators
 $$
  \mathbf1_B,\qquad \mathbf1_Z,\qquad
  \mathbf1_{H_R},\qquad \mathbf1_C
