@@ -6,6 +6,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
+- [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
 - [Direct exact completion](proposals/finish/README.md) with [many groups](proposals/finish/groups.md), [a physical test before trimming](proposals/finish/certificate.md) and [a limit on fixed shares](proposals/finish/caps.md)
 - [Parallel investigations](proposals/parallel/README.md) with the [single round of high-rank choices](proposals/parallel/split.md), [two-slot assignment](proposals/parallel/cycle.md) and [exact completion after failed rounding](proposals/parallel/failed.md)
 - [Directed cuts and the cost of settling prices](proposals/directed/README.md) with [whole offers](proposals/directed/assignment.md), [trimming](proposals/directed/trim.md), [its sharp limitation](proposals/directed/dense.md) and [one final pool](proposals/directed/pool.md)
@@ -16,7 +17,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 ## Current research state
 
-The **experimental manuscript** remains the mathematical baseline. The recommended working proposal is [physical settlement](proposals/sixty/README.md#what-changed-physically), inheriting the [two-child trial](proposals/next/schedule.md) and [common reserve](proposals/compiler/common.md). A failed withdrawal is repaid in actual pieces. No fractional liability returns to a caller. The division routine retains one matching and can use [ordinary scalar splits](proposals/sixty/scalar.md) without a future-color basis.
+The **experimental manuscript** remains the mathematical baseline. The parent of the latest proposal is [physical settlement](proposals/sixty/README.md#what-changed-physically), inheriting the [two-child trial](proposals/next/schedule.md) and [common reserve](proposals/compiler/common.md). A failed withdrawal is repaid in actual pieces. No fractional liability returns to a caller. The division routine retains one matching and can use [ordinary scalar splits](proposals/sixty/scalar.md) without a future-color basis.
 
 The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining use keeps an item fully charged. The [recovered v1](archive/v1/README.md) reproduces the earlier historical estimate but has a different inventory.
 
@@ -27,15 +28,18 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 | Two-child trial | 56 | 32 | 5 | 26 | 72 | 191 | 37 |
 | Compiler | 54 | 32 | 4 | 26 | 72 | 188 | 40 |
 | Physical settlement | 53 | 32 | 4 | 24 | 71 | 184 | **44** |
-| With search and review charges | 50 | 27 | 4 | 25 | 74 | 180 | **48** |
+| Physical with optional search and review charges | 50 | 27 | 4 | 25 | 74 | 180 | **48** |
+| [Direct support and one physical account](proposals/other/README.md) | 50 | 27 | 4 | 24 | 70 | 175 | **53** |
+
+**Current candidate.** Starting at 44, the [combined rule](proposals/other/settlement.md) keeps compensation or physical repayments in place. After the share tests it either spends the complement of the held piece or compares all available alternatives on the same remaining cake. Ordinary supporting prices suffice because an uncovered survivor leads to an existing component division. The gain is three rules, five branches and one proof. [The count](proposals/other/change.json) keeps every high-rank and recursive duty from the parent. Charging all six disputed items gives 47. Two possible retrospective branch credits are excluded from the gain.
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
 **Directed cuts.** [The focused investigation](proposals/directed/README.md) gives a quadratic physical split on a class where simultaneous signs need cubic times logarithmic cost, and two conditional payment methods. With supplied menus and fixed reference owners, even [flexible trimming](proposals/directed/dense.md) can require $\Theta(k^3\log k)$ individual queries. [Small-side doubling](proposals/directed/projection.md) and [a single final pool](proposals/directed/pool.md) reduce repetition while retaining market duties. The next question is whether changing the reference allocation together with the payments can produce a real directed cut on unrestricted inputs. None of these lower bounds is a supercubic bound for general envy-free division.
 
-**Parallel investigations.** The [new high-rank candidate](proposals/parallel/split.md) makes at most one round of separating choices and at most two top-level calls to the full approximate allocator. Its proposed local bound is $O(k^{2.95})$ without charging deleted comparisons. The argument covers both concentrated and dispersed changes in measured market utilities, at the cost of extensive new analysis. The working score stays at **44 saved**. [Other results](proposals/parallel/README.md) include a class where finishing exactly after real rounding failures costs $\Theta(k^2)$ while keeping any positive remainder in a directed split of the required size costs $\Theta(k^2 b)$.
+**Parallel investigations.** The [new high-rank candidate](proposals/parallel/split.md) makes at most one round of separating choices and at most two top-level calls to the full approximate allocator. Its proposed local bound is $O(k^{2.95})$ without charging deleted comparisons. The argument covers both concentrated and dispersed changes in measured market utilities, at the cost of extensive new analysis. That pass contributed no additional R1 points to physical 44. [Other results](proposals/parallel/README.md) include a class where finishing exactly after real rounding failures costs $\Theta(k^2)$ while keeping any positive remainder in a directed split of the required size costs $\Theta(k^2 b)$.
 
-**Direct completion.** [The latest investigation](proposals/finish/README.md) can exhaust the cake on instances with arbitrarily many well-separated groups of repeated directions. The procedure sorts cells within each group, trims only inside groups and gives the cutter's group the trimmings. An alternative [early test](proposals/finish/certificate.md) works on recorded pieces without assuming similar preferences inside the cells. Requiring a fixed cutter share for the isolated buyer can force unbounded cost even at fixed population. The new results still leave general inputs unresolved and earn no additional R1 credit.
+**Direct completion.** [The group construction](proposals/finish/README.md) can exhaust the cake on instances with arbitrarily many well-separated groups of repeated directions. The procedure sorts cells within each group, trims only inside groups and gives the cutter's group the trimmings. An alternative [early test](proposals/finish/certificate.md) works on recorded pieces without assuming similar preferences inside the cells. Requiring a fixed cutter share for the isolated buyer can force unbounded cost even at fixed population. The new results still leave general inputs unresolved and earn no additional R1 credit.
 
 ## Reproduce the comparison
 
@@ -61,11 +65,15 @@ for check in proposals/parallel/check_*.py; do python3 "$check" || exit 1; done
 python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/parallel/change.json --require-coverage
 for check in proposals/finish/check_*.py; do python3 "$check" || exit 1; done
 python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/finish/change.json --require-coverage
+python3 proposals/other/ledger.py
+python3 rubric/score.py proposals/other/change.json --require-coverage
+python3 rubric/score.py proposals/other/change.json --overlay proposals/other/strict.json
+for check in proposals/other/check_*.py; do python3 "$check" || exit 1; done
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
 
-See the [current test scope](proposals/sixty/README.md#reproduction-and-outstanding-review) and [v1 comparison](proposals/compiler/rubrics.md) before interpreting the numbers. The final two commands cover the original experimental revision.
+See the [current test scope](proposals/other/README.md#review-and-reproduction), [physical parent](proposals/sixty/README.md#reproduction-and-outstanding-review) and [v1 comparison](proposals/compiler/rubrics.md) before interpreting the numbers. The final two commands cover the original experimental revision.
 
 ## Source and provenance
 

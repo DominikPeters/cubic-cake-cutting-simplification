@@ -1,0 +1,48 @@
+{
+  "name": "Six stricter readings of the new changes",
+  "baseline": "d36aa86fe0699197362aa9ac8d2d6ffd1e5621b14e69832f79273d7a9390b70a",
+  "restore": [
+    {
+      "id": "A.privatePay",
+      "case": "small price-funded tail",
+      "why": "Count the implicit guarantee of k private closures as a dedicated payment."
+    }
+  ],
+  "add": {
+    "P.cover": {
+      "meaning": "Charge the use of matching coverage to bound surviving edge loss separately.",
+      "cases": [
+        "raw successor"
+      ],
+      "ref": "support.md"
+    },
+    "A.coefficient": {
+      "meaning": "Charge net signed coefficient arithmetic independently.",
+      "cases": [
+        "list generation"
+      ],
+      "ref": "prices.md"
+    },
+    "A.virtual": {
+      "meaning": "Charge a numerical input to the spare comparison independently.",
+      "cases": [
+        "calibration terms"
+      ],
+      "ref": "alignment.md"
+    },
+    "P.weak": {
+      "meaning": "Charge extension of the separation inequalities through zero independently.",
+      "cases": [
+        "zero rows"
+      ],
+      "ref": "stock.md"
+    },
+    "P.keep": {
+      "meaning": "Charge preservation of guards across kept payouts independently.",
+      "cases": [
+        "physical repayment"
+      ],
+      "ref": "settlement.md"
+    }
+  }
+}
