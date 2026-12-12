@@ -7,7 +7,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
 - [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
-- [Teaching exact division](proposals/elementary/README.md) with [class handouts](proposals/elementary/lesson.pdf), [two rounds for two exceptional people](proposals/elementary/favorites.md) and [three groups of any sizes](proposals/elementary/groups.md)
+- [High rank without repeated ballots](proposals/copies/README.md) uses the approximate allocator on copies of each buyer. The split applies to arbitrary valuation profiles at the physical high-rank entrance.
 - [Can we avoid a second trial?](proposals/one/README.md) with [adaptive transfers](proposals/one/adaptive.md), [a precision barrier](proposals/one/visibility.md) and [a linear-query way past it](proposals/one/surplus.md)
 - [Direct exact completion](proposals/finish/README.md) with [many groups](proposals/finish/groups.md), [a physical test before trimming](proposals/finish/certificate.md) and [a limit on fixed shares](proposals/finish/caps.md)
 - [Parallel investigations](proposals/parallel/README.md) with the [single round of high-rank choices](proposals/parallel/split.md), [two-slot assignment](proposals/parallel/cycle.md) and [exact completion after failed rounding](proposals/parallel/failed.md)
@@ -37,7 +37,9 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
-**Elementary protocols.** The [three-group construction](proposals/elementary/groups.md) gives complete exact envy-free division from a fresh cake for any three supplied valuation types. One protected comparison fixes the order of the later choices. Trying successive piece counts takes $O(k^3)$ individual queries. Bisection improves this to $O(k^2\log(2k))$. The [four-group finish](proposals/elementary/ordered.md) has the same bound if three groups can already choose in order. With [only two exceptional people](proposals/elementary/favorites.md), two rounds plus a cut and choose suffice in $O(k)$ queries. The [matching extension](proposals/elementary/offers.md) handles fixed holdings and sparse graphs with sufficiently small total starting shortfall in this last setting. None of these hypotheses is guaranteed on every call of the general protocol.
+**Unrestricted high-rank candidate.** The [copy construction](proposals/copies/README.md) produces a physical split by asking whether two integer combinations of approximate awards separate enough people. Otherwise it pays offer prices with the same awards. It avoids repeated votes at mixed labels and preserves the proposed cubic query budget. It reintroduces the first-market floor proof, retains recursive approximation and allows an offer retry. No gain in the global simplicity score has been established.
+
+**Scope of further research.** Prioritize improvements that apply to the unrestricted protocol. Use [restricted examples](proposals/elementary/README.md) to find transferable arguments or falsify proposed replacements. The copy construction uses the comparison of counts from those examples without assuming identical valuations between different people.
 
 **Second trial.** The [one-trial investigation](proposals/one/README.md) handles failed withdrawals and gives a single solved quota vector when all modeled readers agree. On a mixed family, a fixed exterior can force a near-bisection in two measures at unbounded cost as the account shrinks. [Giving some pool cake to every other label](proposals/one/surplus.md) solves that same family exactly in $O(k)$ queries. The [contested-pool construction](proposals/elementary/pool.md) now handles two mutually comparing exterior readers with arbitrary disagreements on the pool, under its stated visibility and agreement conditions. Unrestricted exterior disagreements remain open. The paired trial stays fully charged and the score stays at 53.
 
@@ -77,6 +79,7 @@ python3 rubric/score.py proposals/other/change.json --overlay proposals/other/st
 for check in proposals/other/check_*.py; do python3 "$check" || exit 1; done
 for check in proposals/one/check_*.py; do python3 -B "$check" || exit 1; done
 for check in proposals/elementary/check_*.py; do python3 -B "$check" || exit 1; done
+node proposals/copies/check.mjs
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
