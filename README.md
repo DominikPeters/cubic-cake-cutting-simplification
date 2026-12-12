@@ -6,6 +6,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 - [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
+- [Directed cuts and the cost of settling prices](proposals/directed/README.md) with [whole offers](proposals/directed/assignment.md), [trimming](proposals/directed/trim.md), [its sharp limitation](proposals/directed/dense.md) and [one final pool](proposals/directed/pool.md)
 - [Research toward 60](proposals/sixty/README.md) with [physical settlement](proposals/sixty/refunds.md), [scalar splits](proposals/sixty/scalar.md) and the [one-direction completion lemma](proposals/sixty/directed.md)
 - [Compiler parent](proposals/compiler/README.md) with the [common reserve](proposals/compiler/common.md), [rounding theorem](proposals/compiler/rounding.md) and [high-rank exit](proposals/compiler/ballots.md)
 - [Two-child trial](proposals/next/README.md), [handoff audit](proposals/next/handoff.md) and [optional market chain](proposals/next/division.md)
@@ -28,7 +29,7 @@ The [R1 rubric](rubric/README.md) tracks 228 items and 366 uses. One remaining u
 
 The 60-point target remains open. The optional [placement search](proposals/sixty/stock.md) removes several decisions at the cost of enormous numerical computation and three more proof arguments than the physical version. See the [accounting choices](proposals/sixty/README.md#what-the-score-buys) for the 50-point reading and stricter alternatives. All scores are conditional. The complete modified protocol has yet to be integrated and reviewed.
 
-**Next mathematical question.** Can we produce the input to the [one-direction completion lemma](proposals/sixty/directed.md) at a high-rank stop? It suffices to break the large component of vulnerable comparisons with small true shortfalls. The [common quota](proposals/sixty/round.md), [simultaneous options](proposals/sixty/signs.md) and [graph rescan](proposals/sixty/global.md) results constrain particular shortcuts. They give no supercubic lower bound for general envy-free division.
+**Directed cuts.** [The focused investigation](proposals/directed/README.md) gives a quadratic physical split on a class where simultaneous signs need cubic times logarithmic cost, and two conditional payment methods. With supplied menus and fixed reference owners, even [flexible trimming](proposals/directed/dense.md) can require $\Theta(k^3\log k)$ individual queries. [Small-side doubling](proposals/directed/projection.md) and [a single final pool](proposals/directed/pool.md) reduce repetition while retaining market duties. The next question is whether changing the reference allocation together with the payments can produce a real directed cut on unrestricted inputs. None of these lower bounds is a supercubic bound for general envy-free division.
 
 ## Reproduce the comparison
 
@@ -49,6 +50,7 @@ python3 proposals/sixty/ledger.py
 python3 rubric/score.py proposals/sixty/physical.json --require-coverage
 python3 rubric/score.py proposals/sixty/change.json --overlay proposals/sixty/placement.json --require-coverage
 for check in proposals/sixty/check_*.py; do python3 "$check" || exit 1; done
+for check in proposals/directed/check_*.mjs; do node "$check" || exit 1; done
 python3 -m unittest discover -s tests -v
 python3 checks/check_simplifications.py
 ```
