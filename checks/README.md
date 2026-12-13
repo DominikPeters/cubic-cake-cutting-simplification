@@ -11,6 +11,7 @@ The [runner](run.sh) stops on the first failure. It runs the following groups.
 | Group | What it checks |
 |---|---|
 | [Rubric tests](../tests/test_rubric.py) | Pinned inventory, source consistency, scoring rules and historical comparisons |
+| [E1 tests](../tests/test_entanglement.py) | Worksheet completeness, published profiles, coarser groupings and disputed answers |
 | [Manuscript checks](check_simplifications.py) | Finite examples for B.2, C.2, C.4 and C.6 of the experimental protocol |
 | [R1 comparisons](../rubric/README.md) | Recorded retirements, introduced obligations, review charges and generated ledgers |
 | [Proposal checks](../proposals/README.md) | Local examples, inequalities and counterexamples in each proposal's `check*.py` and `check*.mjs` files |

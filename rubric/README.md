@@ -1,6 +1,6 @@
 # Simplicity rubric R1
 
-[Browse the inventory](INDEX.md) · [Machine-readable rows](inventory.csv) · [Scorer](score.py) · [First comparison](../proposals/pass30/README.md)
+[Browse the inventory](INDEX.md) · [Machine-readable rows](inventory.csv) · [Scorer](score.py) · [First comparison](../proposals/pass30/README.md) · [Entanglement rubric E1](entanglement/README.md)
 
 **Question.** What would a reader have to reconstruct to execute the algorithm, prove the guarantee and explain the worst-case cost? Count independent obligations. Manuscript length, lemma count, code size and how often a case occurs have no direct weight.
 
@@ -46,6 +46,8 @@ The five recursive roles are solving true daughter populations, running a specul
 For each axis, report the number before, retired, introduced, after and saved. Savings equal retirements minus additions. Adding across axes with unit weights is a convenient search objective. The original target was 30 saved. The [next milestone](../README.md#where-the-research-stands) is 60 saved and the [longer-term goal](../proposals/flat/README.md) is at least 100. Treat a gain on one axis and a loss on another as a trade-off. A change is a Pareto improvement if at least one axis improves and none worsens.
 
 Also report the hardest new inference and any computation or constants made worse. The five counts do not measure proof ingenuity or running time. As a sensitivity check, ask whether the result survives plausible extra charges. If an axis deletes d items and adds a positive number b, its gain vanishes when new items cost d/b times as much as the old ones.
+
+For changes to the structure of the protocol or proof, report the experimental [E1 profile](entanglement/README.md) alongside R1. R1 already counts each independently breakable promise. E1 asks which attempts or populations have to share information and which resources the global query proof must track. At the same guarantee, breaking a dependency can count as progress even if all five R1 counts stay fixed. Keep the two assessments separate so the historical R1 scores and targets remain comparable.
 
 ## Enter a new proposal
 

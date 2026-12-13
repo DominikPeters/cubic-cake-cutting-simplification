@@ -12,6 +12,8 @@ The [consolidated draft](protocol/README.md) follows the working candidate, [dir
 
 The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A rule still needed in even one case stays fully charged. The working candidate retires 73 obligations and introduces 20, for **53 saved**. Six disputed charges reduce that to 47.
 
+The experimental [entanglement rubric E1](rubric/entanglement/README.md) asks which parts of the proof have to be understood together. The working draft removes two dependencies between trials and one in division. Both cubic proofs still use six kinds of progress to bound the total cost. A comparison protocol with an extra logarithmic factor uses just two.
+
 [One market feasibility test](proposals/credits/market.md) could raise the saving to **54**. The extra point depends on whether one execution branch has disappeared. The proof still has to cover extreme ratios. The [composition argument](protocol/README.md#why-the-composition-would-be-cubic) is conditional on the local lemmas and still needs independent review.
 
 **60 saved is an intermediate milestone.** The longer-term aim is [100 or more](proposals/flat/README.md), leaving at most 128 obligations. One approach is to replace the nested trials with a single quadratic step.
@@ -27,11 +29,12 @@ The [median step](proposals/flat/median.md) gives this guarantee when all compar
 
 ## Reproduce the results
 
-From the repository root, use Python 3.10 or later with assertions enabled. These commands check the baseline, score the working candidate and compare the market and payment alternatives.
+From the repository root, use Python 3.10 or later with assertions enabled. These commands check the baseline, score the working candidate, reproduce the E1 comparison and compare the market and payment alternatives.
 
 ```sh
 python3 -m unittest discover -s tests
 python3 rubric/score.py proposals/direct-support/change.json --require-coverage
+python3 rubric/entanglement/count.py
 python3 proposals/credits/compare.py
 ```
 
