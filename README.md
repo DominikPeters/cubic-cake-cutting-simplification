@@ -22,7 +22,7 @@ The [median step](proposals/flat/median.md) gives this guarantee when all compar
 
 [Trying the terminal procedure first](proposals/flat/direct-first.md) avoids speculative recursion on all sufficiently sparse graphs and on many dense ones, including the [example with two exceptional labels](proposals/flat/corner.md). The existing score tells us when to keep the result. The same conditional cubic bound covers even discarded attempts. A [dense core with many small groups](proposals/flat/satellite.md) still needs a new argument, so the whole-protocol scores stay unchanged.
 
-A [permutation argument](proposals/flat/packets.md) gives a new target. With the right pieces, one placement leaves at most a $2/k$ fraction of the certificates or supplies a split. It works on the [example that forces repeated scans](proposals/physical/global.md). [Cutting suitable pieces](proposals/flat/packet-cuts.md) for general valuations within the query budget remains open.
+A [permutation argument](proposals/flat/packets.md) gives a new target. With the right pieces, one placement leaves at most a $2/k$ fraction of the certificates or supplies a split. It works on the [example that forces repeated scans](proposals/physical/global.md). However, [one known discrepancy can stay on two labels](proposals/flat/concentration.md) after any bounded number of queries. Redistributing just the hosts with the payment reserve fixed cannot guarantee this progress on all local inputs.
 
 ## Reading paths
 

@@ -26,6 +26,8 @@ The [cubic sum](direct-first.md#why-even-a-discarded-attempt-is-affordable) pays
 
 **Changing the signed move.** The [repeated scan lower bound](../physical/global.md) already covers every strategy choosing one or two positions in its local game. [Permuting pieces of varying composition](packets.md) gets past that example and gives a sufficient local condition for the cubic bound on arbitrary graphs. [Returning the hosts](packet-cuts.md#first-try-returning-the-hosts) can avoid the need to cut these pieces in the first place. A [second counting argument](swaps.md) reuses intact pieces if many swaps change the matching comparisons.
 
+**A limitation on both moves.** With only one discrepancy, [two hidden changes](concentration.md) can keep the signal on at most two labels through any bounded number of cuts. This holds even with two reader types and exactly equal host totals. A general guarantee has to use more information, change the bank or allow a different kind of progress.
+
 ## Where 47 more points could come from
 
 The [live inventory](../../protocol/obligations.md) has 175 entries. Even replacing all of physical division and the approximate allocator for free would remove only $25+17=42$ entries in those sections. Further savings would have to cross section boundaries. Conversely, five sections devoted largely to the trial contain 99 entries.
@@ -107,7 +109,7 @@ Whenever $k-1$ rows of the observed value table are constant with empty holdings
 3. **Price the cost of low degree.** A sparse label might force a choice between very few holders. Look for a cheaper step there or a way to charge the choices to previous progress. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
 4. **Use the physical signal.** The [test after a direct attempt](bypass.md#trying-the-direct-step-before-falling-back) can accept or reject on the same graph depending on the readings. Can the actual two placements always force a better outcome than the adverse local signed tables?
 
-A new point count should wait for the unrestricted argument. The [graph checks](check_bypass.py) enumerate small partitions and signed comparisons. The [block checks](check_satellite.py) force each surviving incidence and test the certificate replacement. The [permutation checks](check_packets.py) and [swap checks](check_swaps.py) test both counting arguments. Run the local exact checks from the repository root with assertions enabled.
+A new point count should wait for the unrestricted argument. The [graph checks](check_bypass.py) enumerate small partitions and signed comparisons. The [block checks](check_satellite.py) force each surviving incidence and test the certificate replacement. The [permutation checks](check_packets.py) and [swap checks](check_swaps.py) test both counting arguments. The [query replays](check_concentration.py) test the hidden changes. Run the local exact checks from the repository root with assertions enabled.
 
 ```sh
 for check in proposals/flat/check*.py; do python3 "$check" || exit 1; done

@@ -71,6 +71,8 @@ For a list of size $h\le r$, prescribe $D=hk$ moments. Each color has $h$ active
 
 This result isolates a sufficient cutting condition. It can overlap the easier measured exit. In particular, for $g\ge\sigma^{180}/4$ and $B\le\sigma^{-100}$ the first construction already gives a measured return under the host and shortfall hypotheses. A general inverse-polynomial relation between the two scales does not follow from non-atomicity. At a fixed population $\nu_i(W)$ can be arbitrarily large. Then the displayed rounding bound can depend on the value ratio, which the query model forbids in a worst-case bound depending on $k$ alone. With unrestricted dimension the moment count is also too high.
 
+The dependence on relative accuracy is essential for the stated input contract. With two types of reader and perfectly balanced hosts, [a concentrated discrepancy](concentration.md) can defeat the target table and even a much weaker progress test for every query budget depending only on $k$.
+
 ## Next question
 
 Can one work with true, uneven packet increments? In the [insertion argument](packets.md#the-permutation-lemma) it suffices that for each certificate some two matchings give an ordered list of swaps with consistently signed weight changes larger than the survivor window. The matchings and the ordering may depend on the certificate. Such a condition would avoid reconstructing every reader's prescribed rates to payment-scale accuracy. It still needs a physical construction and an affordability bound.
