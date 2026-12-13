@@ -73,6 +73,6 @@ This result isolates a sufficient cutting condition. It can overlap the easier m
 
 The dependence on relative accuracy is essential for the stated input contract. With two types of reader and perfectly balanced hosts, [a concentrated discrepancy](concentration.md) can defeat the target table and even a much weaker progress test for every query budget depending only on $k$.
 
-## Next question
+## Uneven increments
 
-Can one work with true, uneven packet increments? In the [insertion argument](packets.md#the-permutation-lemma) it suffices that for each certificate some two matchings give an ordered list of swaps with consistently signed weight changes larger than the survivor window. The matchings and the ordering may depend on the certificate. Such a condition would avoid reconstructing every reader's prescribed rates to payment-scale accuracy. It still needs a physical construction and an affordability bound.
+The [variance test](variance.md) gives one sufficient condition using true, uneven increments. It works even for pieces with two values per reader. In the [insertion argument](packets.md#the-permutation-lemma) it suffices that for each certificate some two matchings give an ordered list of swaps with consistently signed weight changes larger than the survivor window. The matchings and the ordering may depend on the certificate. Such a condition would avoid reconstructing every reader's prescribed rates to payment-scale accuracy. It still needs a physical construction and an affordability bound.

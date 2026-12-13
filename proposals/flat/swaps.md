@@ -8,6 +8,8 @@ $$
 $$
 of the old certificates, or giving a split. With $r\ge k^\alpha$ for any fixed $\alpha>0$ this pays for a quadratic stage by the [same sum](packets.md#why-this-much-progress-would-suffice). The condition can also fail on every certificate, for instance if the whole pieces have identical values.
 
+With a freely movable stock of one piece per label, the [variance test](variance.md) finds enough swaps separately for each certificate in a random pairing. The resulting choice of permutation is common to all of them.
+
 ## A possible source of swaps
 
 At a genuine payment let $h$ be the destination of unused stock. At each of several other labels $j$ take an intact backup $B_j$ at home and a distinct unused public piece $A_j$ at $h$. Choose whether to exchange them. Use disjoint pieces, including at $h$. Leave the current payment reserve $U$ fixed. Write $y_i^j=(v_i(A_j)-v_i(B_j))/U_i$. For an entrance matching $M$ the weight change is

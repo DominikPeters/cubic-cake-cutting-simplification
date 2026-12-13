@@ -2,9 +2,9 @@
 
 **Local result.** Suppose we have $k$ disjoint pieces whose values vary in evenly spaced steps along one nonconstant vector of reader scores. Put one piece at each label. On **any** connected matching-covered entrance, with arbitrary old scores, some permutation leaves at most $2/k$ of the sparse certificates or gives a split. All permutations use the same readings. Only one payment is attempted.
 
-This would pay for a quadratic step. The usual two orders of one exchange only guarantee a factor of two. The [physical construction below](#one-split-on-the-repeated-scan-example) works on a family defeating every choice of one or two positions. Producing suitable pieces from an arbitrary signed discrepancy at the required cost remains open. There is no change to the protocol scores.
+This would pay for a quadratic step. The usual two orders of one exchange only guarantee a factor of two. The [physical construction below](#one-split-on-the-repeated-scan-example) works on a family defeating every choice of one or two positions. Producing suitable pieces from an arbitrary signed discrepancy can [fail at every bounded query budget](concentration.md) when restricted to the supplied hosts and a fixed reserve. There is no change to the protocol scores.
 
-A [second argument](swaps.md) uses many independent whole-piece swaps. It allows unrelated score vectors and needs no further cuts if enough swaps are already available.
+A [second argument](swaps.md) uses many independent whole-piece swaps. It allows unrelated score vectors and needs no further cuts if enough swaps are already available. The [variance test](variance.md) applies this argument to a single permutation of ungraded pieces.
 
 ## What the pieces must do
 

@@ -24,7 +24,7 @@
 
 The [cubic sum](direct-first.md#why-even-a-discarded-attempt-is-affordable) pays for both successful and discarded attempts. A [dense core with many small groups](satellite.md) still defeats the local estimate. The [next experiments](#experiments-worth-doing-next) focus on that gap. The [first attempt](#attempt-1--trim-provisional-grants) below records the two failures that motivated the median rule.
 
-**Changing the signed move.** The [repeated scan lower bound](../physical/global.md) already covers every strategy choosing one or two positions in its local game. [Permuting pieces of varying composition](packets.md) gets past that example and gives a sufficient local condition for the cubic bound on arbitrary graphs. [Returning the hosts](packet-cuts.md#first-try-returning-the-hosts) can avoid the need to cut these pieces in the first place. A [second counting argument](swaps.md) reuses intact pieces if many swaps change the matching comparisons.
+**Changing the signed move.** The [repeated scan lower bound](../physical/global.md) already covers every strategy choosing one or two positions in its local game. [Permuting pieces of varying composition](packets.md) gets past that example and gives a sufficient local condition for the cubic bound on arbitrary graphs. [Returning the hosts](packet-cuts.md#first-try-returning-the-hosts) can avoid the need to cut these pieces in the first place. A [second counting argument](swaps.md) reuses intact pieces if many swaps change the matching comparisons. A [variance test](variance.md) on the measured pieces suffices to find a good permutation without choosing the swaps in advance.
 
 **A limitation on both moves.** With only one discrepancy, [two hidden changes](concentration.md) can keep the signal on at most two labels through any bounded number of cuts. This holds even with two reader types and exactly equal host totals. A general guarantee has to use more information, change the bank or allow a different kind of progress.
 
@@ -104,12 +104,12 @@ Whenever $k-1$ rows of the observed value table are constant with empty holdings
 
 ## Experiments worth doing next
 
-1. **Use the actual piece values.** Can we obtain the [permutation bound](packets.md#the-permutation-lemma) without reproducing a prescribed vector to high precision on every piece?
+1. **Use the actual piece values.** When the [variance test](variance.md) fails, can the similar readers be treated together at a lower query cost? Failure gives at least one similar pair per uncounted label, possibly the same pair many times.
 2. **Isolate the cost of a local discrepancy.** On the [small groups example](satellite.md) only one block of $s$ readers has a signal. Can we resolve it without repeating all the core readings? Saving a factor of $\log K$ on this branch would let the usual constant fractional certificate loss suffice.
 3. **Price the cost of low degree.** A sparse label might force a choice between very few holders. Look for a cheaper step there or a way to charge the choices to previous progress. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
 4. **Use the physical signal.** The [test after a direct attempt](bypass.md#trying-the-direct-step-before-falling-back) can accept or reject on the same graph depending on the readings. Can the actual two placements always force a better outcome than the adverse local signed tables?
 
-A new point count should wait for the unrestricted argument. The [graph checks](check_bypass.py) enumerate small partitions and signed comparisons. The [block checks](check_satellite.py) force each surviving incidence and test the certificate replacement. The [permutation checks](check_packets.py) and [swap checks](check_swaps.py) test both counting arguments. The [query replays](check_concentration.py) test the hidden changes. Run the local exact checks from the repository root with assertions enabled.
+A new point count should wait for the unrestricted argument. The [graph checks](check_bypass.py) enumerate small partitions and signed comparisons. The [block checks](check_satellite.py) force each surviving incidence and test the certificate replacement. The [permutation checks](check_packets.py) and [swap checks](check_swaps.py) test both counting arguments. The [pair counts](check_variance.py) test the variance argument and the [query replays](check_concentration.py) test the hidden changes. Run the local exact checks from the repository root with assertions enabled.
 
 ```sh
 for check in proposals/flat/check*.py; do python3 "$check" || exit 1; done
