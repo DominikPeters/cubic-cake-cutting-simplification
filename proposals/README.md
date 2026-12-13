@@ -1,6 +1,6 @@
 # Protocol proposals
 
-For the working candidate, start with [how to compose direct support](direct-support/README.md#how-to-read-the-construction). Its [combined settlement rule](direct-support/settlement.md) takes precedence over earlier instructions on payments and returns. Follow the links below for the arguments it inherits.
+For the working candidate, start with the [consolidated draft](../protocol/README.md). Its [combined settlement rule](direct-support/settlement.md) takes precedence over earlier instructions on payments and returns. Follow the links below for the arguments it inherits.
 
 ## From the manuscript to direct support
 
@@ -24,6 +24,10 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 6. The [market test](credits/market.md) searches for grants that leave the remaining problem nearly supported. It lowers the proposed fixed-precision bound to $O(k^{2.69}\log(2k))$ for a market of size $k$. Retaining the spending branch or charging a new search leaves the score at 53.
 
 ## Open questions
+
+### What could save 100?
+
+[Replacing the trial](flat/README.md) sets out a budget for getting down to 128 obligations and a sufficient progress lemma. A first trimming experiment shows why a visible disagreement can leave no usable matching, and how a rotating cutter can spend quartic queries even with perfectly uniform trims.
 
 ### Can ordinary overruns and high rank use the same payment?
 

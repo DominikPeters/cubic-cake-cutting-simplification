@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="332" viewBox="0 0 1024 332" role="img" aria-labelledby="title desc">
   <title id="title">R1 obligations remaining by research milestone</title>
-  <desc id="desc">The count falls from 228 to 175. The proposed market test would bring it to 174. The target is 168.</desc>
+  <desc id="desc">The count falls from 228 to 175. The proposed market test would bring it to 174. The next milestone is 168.</desc>
   <rect width="1024" height="332" rx="14" fill="#f6f9fb"/>
   <g font-family="DejaVu Sans, sans-serif" fill="#183348">
     <text x="26" y="35" font-size="21" font-weight="bold">R1 obligations remaining</text>
@@ -13,7 +13,7 @@
       <text x="56" y="215">180</text>
     </g>
     <path d="M68 246H990" stroke="#8597a5" stroke-width="1.5" stroke-dasharray="4 5"/>
-    <text x="76" y="238" font-size="16" fill="#526779">Target 168</text>
+    <text x="76" y="238" font-size="16" fill="#526779">Milestone 168</text>
     <g fill="none" stroke-width="4" stroke-linejoin="round">
       <polyline points="106,66 245,168 384,177 523,186 662,198 801,225" stroke="#00786f"/>
       <path d="M801 225L940 228" stroke="#ae5a17" stroke-dasharray="8 6"/>
