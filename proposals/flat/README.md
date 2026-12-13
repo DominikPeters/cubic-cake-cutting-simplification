@@ -20,7 +20,9 @@
 | [Different old prices](prices.md) | The $m/3$ guarantee holds if each price occurs at least $4q$ times, where each reader and label has at most $q$ missing or nontight comparisons. |
 | [A hard family for whole grants](transfer.md) | Any permutation of the paid grants permits at most four closures. Keeping a piece at each old label and moving the rest gives all $k$ closures on this family. |
 
-There is no proof for arbitrary successor graphs. The [next experiments](#experiments-worth-doing-next) focus on that gap. The [first attempt](#attempt-1--trim-provisional-grants) below records the two failures that motivated the median rule.
+**An amortized alternative.** The [direct trial](bypass.md) proves a different guarantee. It skips speculative recursion on every graph with $e\le K^2/\lceil\log_2(2K)\rceil$ for $K$ the population rounded up to a power of two. On denser graphs it suffices for the high-degree labels and the edges of small cuts together to connect all readers. This covers the [three-reader corner](corner.md) with arbitrary admissible holdings. A separate [degree test](exceptional.md) covers some larger exceptional groups. These results assume the working local lemmas.
+
+The [cubic sum](bypass.md#a-single-cubic-sum-including-the-fallback) pays even for single closures and allows interleaved recursive trials. A [dense core with many small groups](satellite.md) still defeats the local estimate. The [next experiments](#experiments-worth-doing-next) focus on that gap. The [first attempt](#attempt-1--trim-provisional-grants) below records the two failures that motivated the median rule.
 
 ## Where 47 more points could come from
 
@@ -98,11 +100,11 @@ Whenever $k-1$ rows of the observed value table are constant with empty holdings
 
 ## Experiments worth doing next
 
-1. **Handle a small set of exceptional labels.** Start with [the three-reader example](corner.md). Only $3k-7$ comparisons are missing, yet every permutation gives the same table and only one edge has positive slack. A recut finishes the example. Can we retain both possible assignments to the exceptional labels while making ordinary grants, even if readers disagree inside the pieces?
+1. **Isolate the cost of a local discrepancy.** On the [small groups example](satellite.md) only one block of $s$ readers has a signal. Can we resolve it without repeating all the core readings? Saving a factor of $\log K$ on this branch would let the usual constant fractional certificate loss suffice.
 2. **Price the cost of low degree.** A sparse label might force a choice between very few holders. Look for a cheaper step there or a way to charge the choices to previous progress. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
-3. **Use the existing terminal trial as a control.** At every genuine call take $m=k$, one modeled reader and no dense recursion. Conditional on the terminal estimates, $O(k^2)$ work buys $\Omega(e/k)$ edge losses or a constant factor decrease in the certificate count, or a stopping result. The two logarithmic potentials give $O(K\log K)$ continuations per phase, hence $O(n^3\log n)$ overall. Can the actual valuation discrepancies force more than the abstract graph proof guarantees?
+3. **Use the physical signal.** The [test after a direct attempt](bypass.md#trying-the-direct-step-before-falling-back) can accept or reject on the same graph depending on the readings. Can the actual two placements always force a better outcome than the adverse local signed tables?
 
-A new point count should wait for the unrestricted argument. Run the local exact checks from the repository root with assertions enabled.
+A new point count should wait for the unrestricted argument. The [graph checks](check_bypass.py) enumerate small partitions and signed comparisons. The [block checks](check_satellite.py) force each surviving incidence and test the certificate replacement. Run the local exact checks from the repository root with assertions enabled.
 
 ```sh
 for check in proposals/flat/check*.py; do python3 "$check" || exit 1; done

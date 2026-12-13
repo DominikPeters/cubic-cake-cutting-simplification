@@ -4,6 +4,8 @@ The [dense step](dense.md) bounds the number of missing comparisons **at every v
 
 This is a local example for the proposed step. We do not assert that its entrance is reached from the empty allocation or that a different choice of partition cannot finish.
 
+The [direct trial](bypass.md#the-graph-test) covers this graph before and after losing the anchor edge. Its amortized bound allows individual steps to close very few comparisons. The question of a linear number of closures per call remains.
+
 ## A sparse part of an otherwise complete graph
 
 Take $k\ge4$. Use readers $u,v,w$ and $k-3$ others. There are labels $x,y$ and $k-2$ ordinary labels, one of which is the anchor $b$. The following are the open edges and the provisional scores, after dropping row constants.

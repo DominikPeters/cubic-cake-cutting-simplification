@@ -103,6 +103,10 @@ The [physical division bill](../../protocol/division.md#cost) is $O(k^2 a+k u)$ 
 
 There are at most $O(K)$ finishing or dividing roots along a path, each costing $O(K^2)$ before physical division. Each nonfinal split loses $a$ members from the path and a final split has $a\le K$. Hence $\sum a\le2K$, enough for the remaining bills. Charge $O(K^2)$ to each of the more than $K/2$ members starting the path. For each member successive path scales at least halve. Summing the geometric series proves $O(n^3)$ overall. Bounded populations use the unchanged finite solver. Termination also follows directly from strict graph loss on continuations and strict size loss on division. Only the numerical selection and stock multiplicity change within trials, so the [witness argument](../../protocol/README.md#state-and-contract) still supplies exact complete envy-freeness under the stated hypotheses.
 
+## Where can we omit the recursive children?
+
+The [direct trial](../flat/bypass.md) extends the terminal cost estimate to arbitrary density and adds a partition term to this potential. The same cubic sum then allows direct trials on sparse graphs and on graphs where monitored edges connect the readers, with this proposal as the fallback. See the [small groups example](../flat/satellite.md) for a limit of that extension.
+
 ## Review
 
 **An independent check on the sparse change.** Keep the old [first-exposure and retained-path argument](../two-child/schedule.md#counting-retained-payments) for a moment. On that decreasing graph path,

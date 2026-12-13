@@ -18,7 +18,9 @@ The experimental [entanglement rubric E1](rubric/entanglement/README.md) asks wh
 
 **60 saved is an intermediate milestone.** The longer-term aim is [100 or more](proposals/flat/README.md), leaving at most 128 obligations. One approach is to replace the nested trials with a single quadratic step.
 
-The [median step](proposals/flat/median.md) gives this guarantee when all comparisons are open. The [dense step](proposals/flat/dense.md) extends it to arbitrary inherited holdings within the entrance bound when each reader and label is missing at most $k/128$ comparisons. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/128\rceil$ comparisons. The proof leaves open what to do when the missing comparisons [concentrate at a few readers or labels](proposals/flat/corner.md).
+The [median step](proposals/flat/median.md) gives this guarantee when all comparisons are open. The [dense step](proposals/flat/dense.md) extends it to arbitrary inherited holdings within the entrance bound when each reader and label is missing at most $k/128$ comparisons. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/128\rceil$ comparisons.
+
+A [direct trial](proposals/flat/bypass.md) can skip all speculative recursion on many more graphs, including sparse entrances and [two labels with only two eligible readers each](proposals/flat/corner.md). Some steps close very few comparisons. Their total cost still fits the conditional cubic bound, even interleaved with recursive trials. A [dense core with many small groups](proposals/flat/satellite.md) still needs a new argument, so the whole-protocol scores stay unchanged.
 
 ## Reading paths
 
