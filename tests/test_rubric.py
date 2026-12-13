@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'rubric'))
 import score
 import build_index
+import build_live
 
 PASS = ROOT / 'proposals' / 'pass30'
 
@@ -24,6 +25,9 @@ class TestRubric(unittest.TestCase):
         cls.historical = score.read(PASS / 'change.json')
         cls.strict = score.read(PASS / 'strict.json')
         cls.hold = score.read(PASS / 'review.json')
+
+    def test_working_inventory(self):
+        self.assertEqual(build_live.OUTPUT.read_text(encoding="utf-8"), build_live.render())
 
     def test_baseline(self):
         self.assertEqual(list(score.tally(self.inv).values()), [71, 42, 5, 29, 81])

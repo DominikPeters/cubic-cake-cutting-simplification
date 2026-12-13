@@ -8,7 +8,7 @@ Every proposed simplification must handle all finite nonnegative nonatomic valua
 
 [![R1 obligations fall from 228 to 194, 191, 188, 184 and 175 across successive proposals. The dashed step to 174 is disputed. The target is 168.](rubric/progress.svg)](proposals/README.md#from-the-manuscript-to-direct-support)
 
-[Direct support and one physical account](proposals/direct-support/README.md) is the working candidate. When a trial returns, keep compensation or repayment in place. Compare the available actions on the same remaining cake. This removes several decisions about when to undo a payment and start again.
+The [consolidated draft](protocol/README.md) follows the working candidate, [direct support and one physical account](proposals/direct-support/README.md). When a trial returns, keep compensation or repayment in place. Compare the available actions on the same remaining cake. This removes several decisions about when to undo a payment and start again.
 
 The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A rule still needed in even one case stays fully charged. The working candidate retires 73 obligations and introduces 20, for **53 saved**. Six disputed charges reduce that to 47.
 
@@ -18,7 +18,7 @@ The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A ru
 
 - **Learn the protocol.** Start with the [three-page guide](manuscript/protocol-guide.pdf), then use the [manuscript map](manuscript/README.md) to find the recursion, physical routines and query bound.
 - **Review the candidate.** Follow the [proposal history and alternatives](proposals/README.md), then read the [combined return rule](proposals/direct-support/settlement.md) and [supporting prices](proposals/direct-support/support.md).
-- **Audit a score.** Look up an obligation in the [source index](rubric/INDEX.md) and compare its uses with the [candidate ledger](proposals/direct-support/change.json). The [archive](archive/README.md) explains the earlier inventory.
+- **Audit a score.** Start with the [175 remaining obligations](protocol/obligations.md) or look up a baseline obligation in the [source index](rubric/INDEX.md) and compare its uses with the [candidate ledger](proposals/direct-support/change.json). The [archive](archive/README.md) explains the earlier inventory.
 - **Look for a simpler argument.** The [open questions](proposals/README.md#open-questions) summarize what a replacement must handle. The [three-type example](proposals/elementary/groups.md) is a self-contained starting point for restricted inputs.
 
 ## Reproduce the results
