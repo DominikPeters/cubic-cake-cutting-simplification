@@ -57,7 +57,7 @@ A mixed recipient can land in either group. Nothing requires a particular unlist
 
 ## Ordinary restart without clipping the signal
 
-Use the [physical compiler](../sixty/README.md#how-to-compose-the-physical-version). In the [original scales](../compiler/common.md#precision-and-control) change only $\delta$ to $\Lambda^{25}\eta$. This is a finer listed accuracy with a fixed exponent. The ordinary accuracy, separation $d$, and offer scale $g$ stay
+Use the [physical compiler](../physical/README.md#how-to-compose-the-physical-version). In the [original scales](../compiler/common.md#precision-and-control) change only $\delta$ to $\Lambda^{25}\eta$. This is a finer listed accuracy with a fixed exponent. The ordinary accuracy, separation $d$, and offer scale $g$ stay
 $$
  \gamma=\Lambda^{15}/P_0^3,\quad
  \eta=\gamma\Lambda^{10},\quad d=\eta/P_0^9,\quad
@@ -69,7 +69,7 @@ Let $q_i$ be the normalized means of the snapshot statistic $Q$. Take $c$ to be 
 $$
  \Lambda(1\pm(Q-c)/4)
 $$
-together, by [scalar extraction](../sixty/scalar.md#realize-two-binary-choices-before-making-grants) in the ordinary constant-rate loop on each piece. There is no pause or reuse of any color. The number of colors and the scalar error proof only decrease. Retain the same list, budgets, high-rank priority and restoration rule. Use $v_i=a_i\mu_i$ with $a_i=\gamma/\mu_i(W)$ after success. As usual $1/2\le a_i\le2$. At listed readers $|a_i-1|\le2\delta/\gamma$.
+together, by [scalar extraction](../physical/scalar.md#realize-two-binary-choices-before-making-grants) in the ordinary constant-rate loop on each piece. There is no pause or reuse of any color. The number of colors and the scalar error proof only decrease. Retain the same list, budgets, high-rank priority and restoration rule. Use $v_i=a_i\mu_i$ with $a_i=\gamma/\mu_i(W)$ after success. As usual $1/2\le a_i\le2$. At listed readers $|a_i-1|\le2\delta/\gamma$.
 
 The top and bottom $r=\lfloor t/2\rfloor$ of the $t$ original snapshot readers have opposite-list differences $q_i-q_j\ge d$. For each plus-minus pair the difference in (1) is at least
 $$
@@ -118,7 +118,7 @@ $$
 $$
 from the sum of the first and third terms. The coefficient $1/2$ is sharp for fixed $r$ and unrestricted prices of given spread, by setting high prices at the negative coefficients. Large total awards common to a row cancel outright. A common price attached by column in **new** units also cancels, even if very large.
 
-Use as final units the values of the actual tail. If the resulting bound on every crossing cycle is at least its length, no strongly connected component of the vulnerable graph can contain both types. A crossing arc on a path inside such a component lies on a simple crossing cycle, every edge of which has loss less than one. If $r$ buyers are forced on each side, this gives components of size at most $p-r$. For $r\ge2$ the [directed test](../sixty/directed.md) gives a cut with minority at least $\lfloor r/2\rfloor$ on positive labels. Frozen nulls can join the source side once positive-to-frozen comparisons are protected. In every application the actual shortfall and earlier witnesses still have to be checked. In a complete near-EF table this sufficient test needs only ordinary graph calculations.
+Use as final units the values of the actual tail. If the resulting bound on every crossing cycle is at least its length, no strongly connected component of the vulnerable graph can contain both types. A crossing arc on a path inside such a component lies on a simple crossing cycle, every edge of which has loss less than one. If $r$ buyers are forced on each side, this gives components of size at most $p-r$. For $r\ge2$ the [directed test](../physical/directed.md) gives a cut with minority at least $\lfloor r/2\rfloor$ on positive labels. Frozen nulls can join the source side once positive-to-frozen comparisons are protected. In every application the actual shortfall and earlier witnesses still have to be checked. In a complete near-EF table this sufficient test needs only ordinary graph calculations.
 
 No stability statement that discards the drift term can hold. On two buyers use $h=(H,0)$ and old raw advantages $(m+H,m-H)$. Both supported losses equal $m$ and the initial cycle loss is $2m$. After rescaling by $(1,1+\delta)$ the loss is $(2+\delta)m-\delta H$, which is zero for $H=(2+\delta)m/\delta$. An additive correction by column in the new units can now tie every entry of each row. This example is physical at the table interface by adding constants within rows to make entries nonnegative and using separate disjoint intervals for old labels, corrective grants and the tail. For any fixed inverse-polynomial distortion it can have inverse-polynomial prices and margins simultaneously.
 

@@ -12,7 +12,7 @@ The distinct newly listed readers $i_j$ satisfy
 $$
  |x_{i_j,j}|>e_o,\qquad |x_{i_h,j}|\le e_f/4\quad (h<j).
 $$
-We assume $e_o/e_f\ge100 k^2$ and $1/e_f$ bounded by a fixed polynomial, as in [scalar extraction](../sixty/scalar.md). A failed trial is retained as data even when its cake is restored. Earlier pieces before a committed renewal do not enter these vectors.
+We assume $e_o/e_f\ge100 k^2$ and $1/e_f$ bounded by a fixed polynomial, as in [scalar extraction](../physical/scalar.md). A failed trial is retained as data even when its cake is restored. Earlier pieces before a committed renewal do not enter these vectors.
 
 Suppose $J^2/k\longrightarrow\infty$ and $J\le k-1$. For sufficiently large $k$ set $b=\lfloor J/8\rfloor$. With **no further queries** we can make a recorded $Q$ between $1/4$ and $3/4$ and a threshold separating positive readers into a high set $B$ and a low set $A$ such that
 $$

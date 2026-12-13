@@ -5,7 +5,7 @@ from pathlib import Path
 from random import Random
 from runpy import run_path
 
-pieces = run_path(str(Path(__file__).resolve().parents[1]/"one"/"check_adaptive.py"))
+pieces = run_path(str(Path(__file__).resolve().parents[1]/"single-trial"/"check_adaptive.py"))
 mass, cut, split, take = (pieces[key] for key in ("mass", "cut", "split", "take"))
 counts = Counter()
 rng = Random(45812)

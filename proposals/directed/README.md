@@ -1,12 +1,12 @@
 # Can we make a directed cut without the full high-rank procedure?
 
-**Decision.** Keep [physical settlement](../sixty/README.md) at **44 saved out of 228**. The desired general substitution remains open. There is a genuine difference between a directed split and forcing a prescribed menu of signs. On one class of strictly positive densities their worst-case individual query costs are respectively $\Theta(k^2)$ and $\Theta(k^3\log k)$. A way to exploit the difference on arbitrary cake is still missing.
+**Decision.** Keep [physical settlement](../physical/README.md) at **44 saved out of 228**. The desired general substitution remains open. There is a genuine difference between a directed split and forcing a prescribed menu of signs. On one class of strictly positive densities their worst-case individual query costs are respectively $\Theta(k^2)$ and $\Theta(k^3\log k)$. A way to exploit the difference on arbitrary cake is still missing.
 
 Here $k$ counts the current population, $b$ is a lower bound on both sides of a proposed division and $e$ counts new permanent closures. The target cost is $O(k^2 b+ke)$ including work that gets discarded. The global requirement is deterministic, complete and exactly envy-free in worst-case $O(n^3)$ individual Robertson–Webb queries for arbitrary finite nonnegative nonatomic measures. The proofs below are local statements using the linked parent lemmas. Every near-envy estimate used for a physical division has to leave a real reserve and actual entrance for the exact children. The fractional result alone cannot do this.
 
 ## The question in physical terms
 
-Each reader has a currently held label. Some other labels can still be compared with it, while earlier losses have permanent witnesses. Let $W$ be the remaining cake. Draw an arc from a positive reader to another holder if the label is still open and the lead is less than the reader's value of $W$. If a large enough set of pairs receives no arcs from the other side and internal shortfalls are sufficiently small, [one direction of protection suffices](../sixty/directed.md). A small immediate gift and an asymmetric reserve finish the split. No signs have to be announced in advance.
+Each reader has a currently held label. Some other labels can still be compared with it, while earlier losses have permanent witnesses. Let $W$ be the remaining cake. Draw an arc from a positive reader to another holder if the label is still open and the lead is less than the reader's value of $W$. If a large enough set of pairs receives no arcs from the other side and internal shortfalls are sufficiently small, [one direction of protection suffices](../physical/directed.md). A small immediate gift and an asymmetric reserve finish the split. No signs have to be announced in advance.
 
 The existing full ballots already imply this interface. The open problem is to reach it **without inheriting their machinery**. We examined three places to do that.
 
@@ -49,7 +49,7 @@ A [converse](limits.md#a-converse-for-a-stand-alone-solver) explains the reach o
 
 The most promising remaining freedom is to **change the reference awards while learning how to pay for the offers**. In the dense lower bound any supported assignment forces the valuable offers into the same group of buyers, even if they are assigned after the queries. Holding these bundles and reducing other pieces independently can force tiny precise cuts even though both the underlying award allocation and a fractional optimum look simple. A better approach might allow exchanging pieces across reference awards, or pricing against a main allocation whose own surplus is allowed to change. The precise target is a real directed cut with small true shortfalls after this combined allocation. The uniform-payment example shows that this distinction can matter.
 
-Keep the [physical ledger](../sixty/physical.json) unchanged. The accompanying empty [overlay](change.json) records the decision to adopt none of the alternatives as a new baseline. A conditional shortcut adds a test while its fallback retains every duty. The common-pile proof still needs the independent allocation, attachment, comparison and precision arguments. A one-way exit using proportional gifts would restore at least that rule. A per-label counter needs a rule of its own, and the projection method has its own new proof. Faster repetition and a lower trigger earn no points. No claim is made that layering all these experiments onto the protocol would leave its complexity unchanged.
+Keep the [physical ledger](../physical/physical.json) unchanged. The accompanying empty [overlay](change.json) records the decision to adopt none of the alternatives as a new baseline. A conditional shortcut adds a test while its fallback retains every duty. The common-pile proof still needs the independent allocation, attachment, comparison and precision arguments. A one-way exit using proportional gifts would restore at least that rule. A per-label counter needs a rule of its own, and the projection method has its own new proof. Faster repetition and a lower trigger earn no points. No claim is made that layering all these experiments onto the protocol would leave its complexity unchanged.
 
 ## Reproduction
 
@@ -57,7 +57,7 @@ From the repository root, run the following with Node.js 18 or later and Python 
 
 ```sh
 for check in proposals/directed/check_*.mjs; do node "$check" || exit 1; done
-python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/directed/change.json --require-coverage
+python3 rubric/score.py proposals/physical/physical.json --overlay proposals/directed/change.json --require-coverage
 ```
 
 The six JavaScript checks cover graph and volume estimates, price supports, actual margins, assignment permutations, interval and dual arithmetic, the divisible identity and the final hidden-band perturbation. See [check_directed.mjs](check_directed.mjs) for the variable schedule, clustered examples, delayed pile, trim and density constants. These are finite checks of local arguments. They do not execute an end-to-end cake protocol or verify the asymptotic proofs formally.

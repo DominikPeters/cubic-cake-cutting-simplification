@@ -15,7 +15,7 @@ $$
  f_\ell^\pm=\frac{\Lambda}{2}\bigl(1\pm(Q_0-c)/4\bigr)
 $$
 
-before any base grant. Their total rate including $W$ is still $x=\gamma+2p\Lambda$. Use [scalar extraction](../sixty/scalar.md) with $M=8(k+1)$. In its error sum, replace $3k+1$ by $5k+1$. Even $2+4(5k+1)+k<4M^2$. Thus the ordinary error $\eta$ and the snapshot error $\delta$ still hold for every early color. In scaled units $c_i=\gamma/\mu_i(W)\in[1-2\Lambda^{10},1+2\Lambda^{10}]$, every positive reader values $W$ at $\gamma$.
+before any base grant. Their total rate including $W$ is still $x=\gamma+2p\Lambda$. Use [scalar extraction](../physical/scalar.md) with $M=8(k+1)$. In its error sum, replace $3k+1$ by $5k+1$. Even $2+4(5k+1)+k<4M^2$. Thus the ordinary error $\eta$ and the snapshot error $\delta$ still hold for every early color. In scaled units $c_i=\gamma/\mu_i(W)\in[1-2\Lambda^{10},1+2\Lambda^{10}]$, every positive reader values $W$ at $\gamma$.
 
 Run one maximum-weight assignment of the $2p$ copies $(i,\sigma)$ to the primary labels. **Each sign sees all $2p$ labels.** Its score at $\ell$ is $a_{i\sigma\ell}=c_i\mu_i(M_\ell^\sigma)$. Take subtractive supporting prices $q_\ell$ with minimum zero, by negating and translating additive support. Since each row varies by at most $4\eta$, comparison with a zero-price label gives $0\le q_\ell\le4\eta$ on every assigned label. Write $A_i^\sigma=\max_\ell(a_{i\sigma\ell}-q_\ell)$, attained at that copy's assignment.
 
@@ -31,7 +31,7 @@ Add a common credit $r=h g/(2p)$ to the plus option, $0\le h\le p$ integral. Eac
 
 ## Return to the common reserve
 
-Splice the $3p$ unused arms $L$ into the ordinary base pass. Continue scalar extraction on each remaining piece at its conditional rates for the pending base and use $1/k$ for every label on $L$. No step tests the ideal rates against the original measure on an arbitrarily selected remainder. The [scalar error calculation](../sixty/scalar.md#error-without-continuation-moments) gives each base grant $G_j$ value $\int_U b_j\,d\mu_i+\mu_i(L)/k$ within $\eta$. The common term cancels in comparisons.
+Splice the $3p$ unused arms $L$ into the ordinary base pass. Continue scalar extraction on each remaining piece at its conditional rates for the pending base and use $1/k$ for every label on $L$. No step tests the ideal rates against the original measure on an arbitrarily selected remainder. The [scalar error calculation](../physical/scalar.md#error-without-continuation-moments) gives each base grant $G_j$ value $\int_U b_j\,d\mu_i+\mu_i(L)/k$ within $\eta$. The common term cancels in comparisons.
 
 Rematch the true old holdings plus $G_j$ on the open positive graph in scaled units. The prepared matching has shortfall at most $4\eta$, so the optimum's shortfalls and nonnegative additive support $u_j$ are at most $4k\eta$. Attach each redeemed arm to its buyer's new label $j$, writing $h_j$ for the arm's subtractive price. Translate $u_j-h_j$ to minimum zero on positive labels, giving $0\le\pi_j\le(4k+6)\eta$. Use zero on frozen labels. With constant corrections $\pi_j/\gamma$ on $W$, every open comparison between positive agents adds the supported base and net arm advantages. The opposite-sign lead in $W$ units is at least
 

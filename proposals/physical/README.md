@@ -14,8 +14,8 @@ A return now consists of actual grants, an actual remaining piece and the compar
 
 ### How to compose the physical version
 
-1. Keep the [two-child scheduling rule](../next/schedule.md), [entry prices](../next/prices.md), [stock and placement](../next/placement.md), [movable case](../next/movable.md), [progress proof](../compiler/progress.md) and [audience accounting](../compiler/queries.md). Use the [precision corrections](../compiler/precision.md), including the reference-held probe and tied reserve attainer.
-2. Use the [trial contract](../next/settlement.md#the-contract) with every actual refund rate zero. The remaining row value is simply the value of the held piece. Apply the [constant-fraction comparison](transfer.md#counted-version) to the actual recut holdings. Keep all installation guards. Apply [physical repayment](refunds.md) instead of the failed-compensation paragraph of the older settlement note. Nullity is tested before division by any account value. Other exits keep their existing actions with no outstanding rates.
+1. Keep the [two-child scheduling rule](../two-child/schedule.md), [entry prices](../two-child/prices.md), [stock and placement](../two-child/placement.md), [movable case](../two-child/movable.md), [progress proof](../compiler/progress.md) and [audience accounting](../compiler/queries.md). Use the [precision corrections](../compiler/precision.md), including the reference-held probe and tied reserve attainer.
+2. Use the [trial contract](../two-child/settlement.md#the-contract) with every actual refund rate zero. The remaining row value is simply the value of the held piece. Apply the [constant-fraction comparison](transfer.md#counted-version) to the actual recut holdings. Keep all installation guards. Apply [physical repayment](refunds.md) instead of the failed-compensation paragraph of the older settlement note. Nullity is tested before division by any account value. Other exits keep their existing actions with no outstanding rates.
 3. At every genuine division keep [one supported matching](../compiler/entrances.md). Virtual corrections for preparing a split are still needed. Set the real rates to zero, both density parameters to one, and take the measured statistic on the actual piece.
 4. Use the [common reserve](../compiler/common.md) with [scalar extraction](scalar.md). This replaces every batch, continuation basis and future moment in ordinary and menu attempts. Use the list across **all** provisional pieces on one residue. Otherwise the original [growth argument](../compiler/common.md#cost-and-termination) need not hold. The constant-span one-color lemma in the physical note is an alternative justification. The score includes no extra saving for scalar extraction.
 5. At high rank keep [the sparse ballots](../compiler/ballots.md) with no initial payments. The main rate is $1/2$ at every round. Keep both approximate allocations and the manuscript's market solver. A true daughter receives the usual physical state and resets trial depth. No stronger recursion hypothesis is introduced.
@@ -72,10 +72,10 @@ The market area alone still has 16 charged items, including the two recursive ro
 Run from the repository root with Python 3.10 or later and assertions enabled.
 
 ```sh
-python3 proposals/sixty/ledger.py
-python3 rubric/score.py proposals/sixty/physical.json --require-coverage
-python3 rubric/score.py proposals/sixty/change.json --overlay proposals/sixty/placement.json --require-coverage
-for f in proposals/sixty/check_*.py; do python3 "$f" || exit 1; done
+python3 proposals/physical/ledger.py
+python3 rubric/score.py proposals/physical/physical.json --require-coverage
+python3 rubric/score.py proposals/physical/change.json --overlay proposals/physical/placement.json --require-coverage
+for f in proposals/physical/check_*.py; do python3 "$f" || exit 1; done
 python3 -m unittest discover -s tests
 ```
 

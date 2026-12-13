@@ -6,11 +6,11 @@ $$
 $$
 Here $k$ counts the whole population including frozen pairs. One may interchange the signs of the statistic. This note takes the small side as given. A gap with two large sides alone does not ensure the hypothesis.
 
-One can finish within $O(1+\log(k/b))$ rounds, charging $O(k^2 b+ke)$ individual queries for $e$ actual closures. This preserves the two approximate allocations per round. It reduces how many rounds use them. The graph lower bounds below show that the round count is sharp for a precise model of sparse binary tests, even when any [directed cut](../sixty/directed.md) will do. They give no general Robertson–Webb lower bound.
+One can finish within $O(1+\log(k/b))$ rounds, charging $O(k^2 b+ke)$ individual queries for $e$ actual closures. This preserves the two approximate allocations per round. It reduces how many rounds use them. The graph lower bounds below show that the round count is sharp for a precise model of sparse binary tests, even when any [directed cut](../physical/directed.md) will do. They give no general Robertson–Webb lower bound.
 
 ## Physical schedule
 
-Use the original positive gap $\Gamma$ and the [physical version](../sixty/refunds.md) of the ballot protocol. Give $A$ the high sign by replacing $Q$ by $1-Q$ if necessary. In round $t=0,1,\ldots$ set $q_t=2^t b$. At each mixed positive label:
+Use the original positive gap $\Gamma$ and the [physical version](../physical/refunds.md) of the ballot protocol. Give $A$ the high sign by replacing $Q$ by $1-Q$ if necessary. In round $t=0,1,\ldots$ set $q_t=2^t b$. At each mixed positive label:
 
 1. Take the first $\min(q_t,a)$ open readers in $A$, where $a$ is their current number. Divide this list into consecutive blocks of at most $b$ readers each.
 2. For each block make a separate pair of options. Test its block and **every** open reader in $B$ at this label. Make all pairs in the round on the same stock $T$. For $m$ pairs in total, their rates on $T$ are $(1\pm(Q-c)/2)/(2m)$ with the same midpoint $c$ as in the original rule. With no pairs put $T$ into the independent pool.
@@ -76,7 +76,7 @@ These are restrictions on guarantees based on the partial records and uncontroll
 
 ## A related query obstruction for actual pairs
 
-A different shortcut would test only $b$ labels but use a broad audience at each. Even a free common price at each pair need not make that affordable. Here is a consequence of the [option lower bound](../sixty/signs.md#audiences-chosen-after-the-queries) with its cardinalities changed.
+A different shortcut would test only $b$ labels but use a broad audience at each. Even a free common price at each pair need not make that affordable. Here is a consequence of the [option lower bound](../physical/signs.md#audiences-chosen-after-the-queries) with its cardinalities changed.
 
 Let $b\to\infty$ with $b=o(k)$, $a>1$ and $0<\beta<1/2$ fixed. Require $b$ pairs with the first options separately disjoint and the second options separately disjoint. On each pair with difference $\psi_j$ allow an arbitrary price $p_j$. Of the $k-b$ high readers, at least a fraction $1/2+\beta$ must value $\psi_j$ at least $p_j$. At least one of the $b$ low readers must value it at most $p_j-\Gamma k^{-a}$. The protocol may choose all these audiences after its queries. For $\Gamma=k^{-2}$ some profiles require $\Omega_{a,\beta}(k^2 b\log k)$ individual queries.
 

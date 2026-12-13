@@ -2,7 +2,7 @@
 
 **Main result.** In the [previous grid method](../parallel/exact.md#exact-allocation-from-separated-directions-on-a-measured-grid), even two identical nonzero directions could make the whole-cell assignment impossible. We can now finish directly with **arbitrarily many groups of repeated directions** under the bounds in [groups.md](groups.md). We also have a [test on the actual cake](certificate.md) that allows arbitrary preferences inside the cells and prices the cost of handling the resulting groups.
 
-There is a genuine change to what the protocol does on these inputs. It exhausts the cake in one allocation. No recursive split, refund, repeated ballot or approximate market is used there. The proof does not yet cover every entrance to the existing compiler. Keep [physical settlement](../sixty/README.md) at **44 saved of 228**.
+There is a genuine change to what the protocol does on these inputs. It exhausts the cake in one allocation. No recursive split, refund, repeated ballot or approximate market is used there. The proof does not yet cover every entrance to the existing compiler. Keep [physical settlement](../physical/README.md) at **44 saved of 228**.
 
 ## The procedure to remember
 
@@ -60,7 +60,7 @@ Run from the repository root with assertions enabled.
 
 ~~~sh
 for check in proposals/finish/check_*.py; do python3 "$check" || exit 1; done
-python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/finish/change.json --require-coverage
+python3 rubric/score.py proposals/physical/physical.json --overlay proposals/finish/change.json --require-coverage
 ~~~
 
 The eight programs cover the numerical bounds, finite assignments, actual trims on piecewise-constant profiles, exchanges, adaptive adversary inequalities and query accounting. [check_groups.py](check_groups.py) includes 240,640 cells across ten exact fixtures. [check_certificate.py](check_certificate.py) includes 26,683 three-reader cases and 100 complete seven-reader divisions with hidden variation inside the cells. They are finite checks. They do not implement the external certified trimming theorem or verify every oracle transcript of the complete protocol.

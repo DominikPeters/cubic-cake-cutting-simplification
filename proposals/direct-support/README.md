@@ -1,6 +1,6 @@
 # Direct support and one physical account
 
-**Candidate score of 53 saved** against [R1](../../rubric/README.md), up nine from [physical 44](../sixty/README.md#what-changed-physically). The goal is still exact complete envy-freeness in worst-case $O(n^3)$ individual Robertson–Webb queries, for all finite nonnegative nonatomic valuations and all legal replies. This is a proposed composition of local proofs. An integrated proof of the modified protocol is outstanding.
+**Candidate score of 53 saved** against [R1](../../rubric/README.md), up nine from [physical 44](../physical/README.md#what-changed-physically). The goal is still exact complete envy-freeness in worst-case $O(n^3)$ individual Robertson–Webb queries, for all finite nonnegative nonatomic valuations and all legal replies. This is a proposed composition of local proofs. An integrated proof of the modified protocol is outstanding.
 
 ## The main idea
 
@@ -18,13 +18,13 @@ There are two other useful ideas.
 
 ## How to read the construction
 
-Use the [physical parent instructions](../sixty/README.md#how-to-compose-the-physical-version) for all unchanged parts. In particular keep the binary trial, ordinary scalar rounding, sparse ballots and division solver. No quantified search over possible numerical backgrounds is used. The [combined settlement note](settlement.md) overrides earlier instructions on reserve selection, precision, settlement, offer generation and payment. The separate notes describe their individual substitutions and some retain the parent conventions when used alone.
+Use the [physical parent instructions](../physical/README.md#how-to-compose-the-physical-version) for all unchanged parts. In particular keep the binary trial, ordinary scalar rounding, sparse ballots and division solver. No quantified search over possible numerical backgrounds is used. The [combined settlement note](settlement.md) overrides earlier instructions on reserve selection, precision, settlement, offer generation and payment. The separate notes describe their individual substitutions and some retain the parent conventions when used alone.
 
 | Stage | Replacement and remaining concerns |
 |---|---|
 | Preparation | [Use the same raw placement rule through zero](stock.md). Still test eventual nullity and prove positivity when the placement argument needs it. |
 | Old entries | [Use a signed whole coefficient](prices.md) at every magnitude. Only a net coefficient in an opposed comparison ever expands. The early large-fit test stays. |
-| Comparisons | [Use the spare directly](alignment.md) with the two numerical terms of [the angle diagnostics](funding.md). Keep the [ordinary two-reader rounding](../sixty/transfer.md#counted-version) on the held piece. The two layouts can have different held pieces. |
+| Comparisons | [Use the spare directly](alignment.md) with the two numerical terms of [the angle diagnostics](funding.md). Keep the [ordinary two-reader rounding](../physical/transfer.md#counted-version) on the held piece. The two layouts can have different held pieces. |
 | Return | [Keep current compensation or actual repayment](settlement.md#one-account), including the third prefix when a shift fails. Never use the old verification payment. |
 | Selection | [Use one family on the saved physical state](settlement.md#otherwise-make-one-payment), with the [ordinary-slack rule](support.md). The two edge-count terms of the leaf bound matter for private and sparse terminal cases. |
 | Division | [Keep the compiler](../compiler/README.md), as modified by the physical parent. The work here earns no credit for eliminating high rank or a recursive role. |
@@ -73,11 +73,11 @@ Arithmetic can involve arbitrarily large integer coefficients. The new price rul
 Run from the repository root with Python 3.10 or later and assertions enabled.
 
 ```sh
-python3 proposals/other/ledger.py
-python3 rubric/score.py proposals/other/change.json --require-coverage
-python3 rubric/score.py proposals/other/change.json --overlay proposals/other/strict.json
-python3 rubric/score.py proposals/other/recount.json --require-coverage
-for check in proposals/other/check_*.py; do python3 "$check" || exit 1; done
+python3 proposals/direct-support/ledger.py
+python3 rubric/score.py proposals/direct-support/change.json --require-coverage
+python3 rubric/score.py proposals/direct-support/change.json --overlay proposals/direct-support/strict.json
+python3 rubric/score.py proposals/direct-support/recount.json --require-coverage
+for check in proposals/direct-support/check_*.py; do python3 "$check" || exit 1; done
 ```
 
 The [generator](ledger.py) restores each of 112 retired original uses individually. Each costs exactly one point. The strict overlay deliberately restores a disputed use. The arithmetic and graph checks cover 122,556 ternary assignment tables on matching-covered graphs through size three, 490,224 successor tests, 68 symbolic parameter inequalities, 70,052 reserve fixtures and 972 compensated neutral tables, plus the separate list, stock, pricing, movement and obstruction examples. None is a simulation of the whole cake protocol. The complete proof, the legal-query bound through all inherited calls and the final R1 decisions still need integrated review.

@@ -1,4 +1,4 @@
-"""Exact local checks for stock.md. Run with python3 proposals/other/check_stock.py."""
+"""Exact local checks for stock.md. Run with python3 proposals/direct-support/check_stock.py."""
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product

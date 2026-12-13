@@ -1,6 +1,6 @@
 # All unused arms can be allocated together at the end
 
-**Physical result for every high-rank entrance.** A run of $t$ rounds needs $t+1$ calls to the approximate allocator in place of $2t$. The extra call takes a higher precision exponent and uses the [one-reserve chain](../next/division.md). The Robertson–Webb order remains the same. This observation also works for the [fixed single ballot](../compiler/ballots.md) without a projection, a counter or a new selection rule.
+**Physical result for every high-rank entrance.** A run of $t$ rounds needs $t+1$ calls to the approximate allocator in place of $2t$. The extra call takes a higher precision exponent and uses the [one-reserve chain](../two-child/division.md). The Robertson–Webb order remains the same. This observation also works for the [fixed single ballot](../compiler/ballots.md) without a projection, a counter or a new selection rule.
 
 There is a subtlety. The union of the unused options is huge compared with the last tail. An early deletion cannot be justified by saying that all future cake lies in the tail. The argument below follows the value obtained by **the final holder** through changes of ownership.
 

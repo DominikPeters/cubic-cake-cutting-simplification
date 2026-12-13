@@ -11,6 +11,6 @@ IDs present only in v1 were `A.enter A.join A.pair A.select B.direct B.replace B
 
 IDs present only in R1 were `A.bases A.classes A.entry A.layouts B.done B.outer B.proposedSplit B.select I.class I.debit I.price I.zero P.classes R.trial`.
 
-Every one of the 61 proposed R1 retirements has an ID in both lists. This alone cannot transfer a retirement to v1. For example `A.deputy` covered compensating transfers in v1. R1 also names the neutral destination. Both applications need a replacement in the [audience proof](../next/audience.md) and [query audit](queries.md). An item with any surviving use is still counted in full.
+Every one of the 61 proposed R1 retirements has an ID in both lists. This alone cannot transfer a retirement to v1. For example `A.deputy` covered compensating transfers in v1. R1 also names the neutral destination. Both applications need a replacement in the [audience proof](../two-child/audience.md) and [query audit](queries.md). An item with any surviving use is still counted in full.
 
 Use R1 for all comparisons in the new folder. The old historical 35 and the new sensitivity score of 35 refer to different proposals and counting decisions. No v1 score for the combined proposal has been computed.

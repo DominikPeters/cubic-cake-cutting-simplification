@@ -2,18 +2,18 @@
 
 This note gives the standalone replacement. For the [combined version](settlement.md) compare directly with [the spare](alignment.md), use the new precision table and read the funded and calibrated cases as proofs about the same remaining account.
 
-**Result.** The [physical proposal](../sixty/README.md) can dispense with the extra host, prefix query, host movement, excision, share test and restoration in the [reference probe](../compiler/precision.md#a-probe-with-no-fractional-refund). This covers both genuine dense and terminal angles. The ordinary reserve, compensation, two layouts and signed selector stay. The only cake used for the exchange is in the two ordinary intact hosts.
+**Result.** The [physical proposal](../physical/README.md) can dispense with the extra host, prefix query, host movement, excision, share test and restoration in the [reference probe](../compiler/precision.md#a-probe-with-no-fractional-refund). This covers both genuine dense and terminal angles. The ordinary reserve, compensation, two layouts and signed selector stay. The only cake used for the exchange is in the two ordinary intact hosts.
 
-The useful observation is that the [existing share screen](../next/settlement.md#successful-compensation-or-no-reserve) already compares $v_i(C)/v_i(U)$ across rows. After that screen passes, a small multiple of the calibration value in a signed score contributes almost the same amount to every reader. A common constant cancels in a difference of scores. This lets us remove the multiple from the physical exchange, even if it exceeds the signed trigger.
+The useful observation is that the [existing share screen](../two-child/settlement.md#successful-compensation-or-no-reserve) already compares $v_i(C)/v_i(U)$ across rows. After that screen passes, a small multiple of the calibration value in a signed score contributes almost the same amount to every reader. A common constant cancels in a difference of scores. This lets us remove the multiple from the physical exchange, even if it exceeds the signed trigger.
 
 ## Put the margin directly in the comparison
 
-Write $c_i=v_i(C)$, $H_C=c_r$ at the reference $r$, and keep $u=e_{\rm in}/N^6$, $J=16k$, $a=u/J$ from the [angle tests](../next/settlement.md#one-fixed-probe-instead-of-opposite-layout-records). For each layout keep exactly the same debit marks, choices of angles and raw edge comparisons. Replace each value of the prefix $Z$ by the number $ac_i$. Use the following two tests.
+Write $c_i=v_i(C)$, $H_C=c_r$ at the reference $r$, and keep $u=e_{\rm in}/N^6$, $J=16k$, $a=u/J$ from the [angle tests](../two-child/settlement.md#one-fixed-probe-instead-of-opposite-layout-records). For each layout keep exactly the same debit marks, choices of angles and raw edge comparisons. Replace each value of the prefix $Z$ by the number $ac_i$. Use the following two tests.
 
 * On the designated conversion test $v_r(T)\le uH_C$, compare $T$ against one favorable term $uc_i$. Its reference mass is $uH_C$. This combines all $J$ copies in one term.
 * When a raw modeled gap is at least $2aH_C$, subtract one term $ac_i$ from the corresponding incoming advantage. Test the least incoming advantage in each row among these candidates. The modeled comparison stays nonnegative.
 
-Keep the original minimum in the first check, including its attaining reader, and the original maximum over both trials when forming reserve demands. For the [optional quantified search](../sixty/stock.md#calibration-implication) instead make the identical value substitution in that search's own two inequalities and two diagnostic lists, retaining its threshold $aH_C$ and its hypothetical grant of $E$. Remove the tautological interval around $ac_i$ in (2). These replacements use only recorded values.
+Keep the original minimum in the first check, including its attaining reader, and the original maximum over both trials when forming reserve demands. For the [optional quantified search](../physical/stock.md#calibration-implication) instead make the identical value substitution in that search's own two inequalities and two diagnostic lists, retaining its threshold $aH_C$ and its hypothetical grant of $E$. Remove the tautological interval around $ac_i$ in (2). These replacements use only recorded values.
 
 ### Ordinary alignment and the spare
 
@@ -38,9 +38,9 @@ As $\alpha\le1$, one of $Y,C$ separates the two readings by at least half the di
 
 ## Use the physical scores
 
-The [ordinary withdrawal](../next/audience.md#withdrawal-by-sliding-boundaries) and [failure repayment](../sixty/refunds.md) use only the diagnosed error bounds, the actual reserve and the attainer. They have no need to move either signed arm. Significant returns likewise do not require it. In particular the third prefix of the repayment remains necessary in this proposal.
+The [ordinary withdrawal](../two-child/audience.md#withdrawal-by-sliding-boundaries) and [failure repayment](../physical/refunds.md) use only the diagnosed error bounds, the actual reserve and the attainer. They have no need to move either signed arm. Significant returns likewise do not require it. In particular the third prefix of the repayment remains necessary in this proposal.
 
-Only consider a funded signed exit after null priorities and a passed share screen. In the retained layout $U=E\sqcup C\sqcup R$ is entirely physical. Put $U_i=v_i(U)>0$, $p_i=c_i/U_i$. The existing tests give $|p_i-p_r|\le\omega$. For the selected class the signed extension and [trigger estimate](../next/settlement.md#small-held-piece) give, at final positive attainer $f$,
+Only consider a funded signed exit after null priorities and a passed share screen. In the retained layout $U=E\sqcup C\sqcup R$ is entirely physical. Put $U_i=v_i(U)>0$, $p_i=c_i/U_i$. The existing tests give $|p_i-p_r|\le\omega$. For the selected class the signed extension and [trigger estimate](../two-child/settlement.md#small-held-piece) give, at final positive attainer $f$,
 $$
  |z_i|/U_i\le1/K_t,\qquad |z_f|/U_f\ge\chi/3 .
 $$
@@ -65,12 +65,12 @@ At a calibrated exit the bounds $c_i>0$, $P\widehat D_i\le4C_3P\chi c_i$ and $E_
 
 No new physical endpoint is needed. The conversion comparison uses two terms in place of $J+1$. Every winning coefficient is bounded by $u$. At most one term per other raw test is added as before. The spare, excessive tests, physical signed exchanges and any required actual indicator on $C$ all have the old query bounds. Discarded paths use the same bounds. The inherited cubic summation is unaffected.
 
-The same reasoning does **not** justify a numerical term $2tE$ in [ordinary comparison transfer](../sixty/transfer.md). The diagnosed trial's $E$ can differ from the retained trial's $E$. Only $C$ is common to the two accounts under this argument. Keep the existing two-row rounding for $E$.
+The same reasoning does **not** justify a numerical term $2tE$ in [ordinary comparison transfer](../physical/transfer.md). The diagnosed trial's $E$ can differ from the retained trial's $E$. Only $C$ is common to the two accounts under this argument. Keep the existing two-row rounding for $E$.
 
 ## R1 and limits
 
-Against [the 44-point ledger](../sixty/physical.json), remove the added rule `A.probe` and proof `P.probe` in their entirety. The angle comparisons still run. Their inputs are known numbers. There is no physical prefix construction, ratio inference from a probe, exposed host swap, fallback indicator or separate proof that the probe can supply a signed arm. Delete the dedicated probe-host use of `I.host`. Keep the ordinary comparison spare and the unrelated third host after failed compensation.
+Against [the 44-point ledger](../physical/physical.json), remove the added rule `A.probe` and proof `P.probe` in their entirety. The angle comparisons still run. Their inputs are known numbers. There is no physical prefix construction, ratio inference from a probe, exposed host swap, fallback indicator or separate proof that the probe can supply a signed arm. Delete the dedicated probe-host use of `I.host`. Keep the ordinary comparison spare and the unrelated third host after failed compensation.
 
 Keep `A.compare`, `P.compare`, `P.list`, `A.reserve`, `P.reserve`, `A.signed`, `I.signal`, `P.signal`, `A.screen`, `B.share`, `I.nominate`, `P.nominate` and their ordinary duties. The value substitution is a known constant-density input to the same alignment algorithm. The two funded bounds above extend the existing signal and support estimates. This suggests two points if both extensions are counted under those duties. A conservative count charges one proof for removing the calibration term from physical scores, giving **one point**. Charging a separate rule for the numerical term as well leaves zero. No branch, recursion or handoff is claimed. The physical improvement survives any of those accounting choices.
 
-Run `python3 proposals/other/check_funding.py` for exact arithmetic checks. The fixtures cover list alignment, reference-null terms, spare comparison, separation on the untouched entrance and the funded score bounds. They test these local implications only, including relaxed constants at the score margin. They do not simulate a trial or validate the inherited lemmas.
+Run `python3 proposals/direct-support/check_funding.py` for exact arithmetic checks. The fixtures cover list alignment, reference-null terms, spare comparison, separation on the untouched entrance and the funded score bounds. They test these local implications only, including relaxed constants at the score margin. They do not simulate a trial or validate the inherited lemmas.

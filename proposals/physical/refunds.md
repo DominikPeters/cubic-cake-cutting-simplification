@@ -1,8 +1,8 @@
 # Physical settlement after a failed withdrawal
 
-**Claim.** The [paired trial](../next/schedule.md) can return only physical holdings, a physical unallocated piece and its ordinary comparison certificate. No label needs a rate promised on that piece. This removes the density and exceptional-label handoffs. It also permits the [compiler](../compiler/common.md) to go back to the manuscript's one-color rounding.
+**Claim.** The [paired trial](../two-child/schedule.md) can return only physical holdings, a physical unallocated piece and its ordinary comparison certificate. No label needs a rate promised on that piece. This removes the density and exceptional-label handoffs. It also permits the [compiler](../compiler/common.md) to go back to the manuscript's one-color rounding.
 
-The new step is local to a failed [withdrawal by boundary shifts](../next/audience.md#withdrawal-by-sliding-boundaries). Keep the [reference-held probe](../compiler/precision.md#a-probe-with-no-fractional-refund) and the other exits, including the [significant grant pass](../next/settlement.md#significant-grant-pass). This note assumes their hypotheses and the original physical stock, placement, rounding and progress lemmas. It proves the substitution, including its costs on discarded paths.
+The new step is local to a failed [withdrawal by boundary shifts](../two-child/audience.md#withdrawal-by-sliding-boundaries). Keep the [reference-held probe](../compiler/precision.md#a-probe-with-no-fractional-refund) and the other exits, including the [significant grant pass](../two-child/settlement.md#significant-grant-pass). This note assumes their hypotheses and the original physical stock, placement, rounding and progress lemmas. It proves the substitution, including its costs on discarded paths.
 
 ## Why a third piece helps
 
@@ -19,7 +19,7 @@ $$
 $$
 Here $p$ is the new mark fraction. There are no front fees. It suffices throughout that $p\le\theta^2/10^4$ and $d\le p/4$ for the sampling estimates below. Keep $\lambda=\theta e/4$ as a conservative size threshold for ordinary successful compensation. There is no density field.
 
-On failure undo all shifts and switch to the **source** layout. Use its own matching $M$, its pooled physical grants and its own held piece $E$. No estimate about the size of the other layout's tail is needed. The [two-trial maximum](../next/settlement.md#one-transfer-test) bounds the comparison error on this layout also. The [layout construction](../../manuscript/sections/app6.tex#L446-L454) leaves all three required hosts intact at the common destination. Each is a different eligible public stock piece.
+On failure undo all shifts and switch to the **source** layout. Use its own matching $M$, its pooled physical grants and its own held piece $E$. No estimate about the size of the other layout's tail is needed. The [two-trial maximum](../two-child/settlement.md#one-transfer-test) bounds the comparison error on this layout also. The [layout construction](../../manuscript/sections/app6.tex#L446-L454) leaves all three required hosts intact at the common destination. Each is a different eligible public stock piece.
 
 - The discrepancy host contains the reserve $R$.
 - The abandoned layout's payment host contains the failed suffix $Q$.
@@ -76,7 +76,7 @@ In any row, a removal and its replacement do not change the value of that row's 
 
 ## Accuracy and the share test
 
-Write $t=t_{h'+1}$ for a child of a launch at depth $h'$, with $t=0$ for the modeled terminal completion. By [the comparison estimate](../next/settlement.md#one-transfer-test), dropping the nonnegative guard when reinstating the graph, the shortfall is at most
+Write $t=t_{h'+1}$ for a child of a launch at depth $h'$, with $t=0$ for the modeled terminal completion. By [the comparison estimate](../two-child/settlement.md#one-transfer-test), dropping the nonnegative guard when reinstating the graph, the shortfall is at most
 $$
  (2t+\nu)E_i+P\widehat D_i+(k e_{\rm back}+30q)c_i
  \le (2t+\nu)E_i+(P/K_t)D_i+(k e_{\rm back}+30q)c_i .
@@ -88,7 +88,7 @@ $$
  \mathbf1_B,\qquad \mathbf1_Z,\qquad
  \mathbf1_{H_R},\qquad \mathbf1_C
 $$
-on $U$. Any range at least $\gamma=d\theta/100$ is a fresh measured return with the present matching. If all ranges are smaller, undo the entire construction and use the [significant grant pass](../next/settlement.md#significant-grant-pass) on the original source layout.
+on $U$. Any range at least $\gamma=d\theta/100$ is a fresh measured return with the present matching. If all ranges are smaller, undo the entire construction and use the [significant grant pass](../two-child/settlement.md#significant-grant-pass) on the original source layout.
 
 To prove the latter step, first work in $B$ units on rows where $B_i>0$. In each rounded row, $v_i(H)\ge(h-p)D_i$. Thus
 $$
@@ -112,11 +112,11 @@ In particular every $E_i$ is positive and $c_i+R_i\le E_i/\lambda$.
 
 ### After restoration
 
-Undo the three grants and host movements exactly, including each part of $D$ which went to its original label. All shifts of the earlier failed withdrawal were already undone. Use the actual source $E$, matching, graph change and recuts. Write $b_{i\ell}$ for the installation bit from [the comparison contract](../next/settlement.md#the-contract). Before spending $C$, the matched lead against $\ell$ is at least
+Undo the three grants and host movements exactly, including each part of $D$ which went to its original label. All shifts of the earlier failed withdrawal were already undone. Use the actual source $E$, matching, graph change and recuts. Write $b_{i\ell}$ for the installation bit from [the comparison contract](../two-child/settlement.md#the-contract). Before spending $C$, the matched lead against $\ell$ is at least
 $$
  (2b_{i\ell}-2t)E_i-\nu E_i-(P/K_t)R_i-k e_{\rm back}c_i .
 $$
-There is no host error on restoration. A modeled completion or a modeled null row is impossible since its named incoming representative would have $E_i=0$. The [significant grant pass](../next/settlement.md#significant-grant-pass) now applies on $C$. On a failed grant the saved matching on $E\sqcup C$ has shortfall at most $(2t+2\epsilon)E_i$ with every comparison restored. The failed grant or $C$ separates by more than $\delta/2$ there. A successful grant costs at most $2\delta(E_i+c_i)\le4\delta E_i$ per comparison. Including the inherited term, the total loss from $2b_{i\ell}E_i$ is at most
+There is no host error on restoration. A modeled completion or a modeled null row is impossible since its named incoming representative would have $E_i=0$. The [significant grant pass](../two-child/settlement.md#significant-grant-pass) now applies on $C$. On a failed grant the saved matching on $E\sqcup C$ has shortfall at most $(2t+2\epsilon)E_i$ with every comparison restored. The failed grant or $C$ separates by more than $\delta/2$ there. A successful grant costs at most $2\delta(E_i+c_i)\le4\delta E_i$ per comparison. Including the inherited term, the total loss from $2b_{i\ell}E_i$ is at most
 $$
  (2t+\nu+P/K_t+k e_{\rm back}+4\delta)E_i
  \le(2t+3\epsilon)E_i\le t_{h'} E_i .
@@ -160,4 +160,4 @@ This gives four working points relative to the compiler. A separate charge for p
 
 ## Reproduction
 
-Run `python3 proposals/sixty/check_refunds.py` from the project root. The [exact arithmetic checks](check_refunds.py) use 896 synthetic piecewise-constant profiles at the failed-withdrawal interface. They exercise 29,568 comparisons, including 334 profiles using two backup positions, 300 with a zero $D$ value and positive $Z$ in the same row, and 448 where a different legal plateau choice changes a reading. Across three choices of tail per profile the tests give 1,228 measured exits, 564 mixed-null exits and 896 restorations. The fixtures supply colors satisfying the rounded moment inequalities, including arbitrary readings outside the named rows. They do not execute the underlying moment solver or the full protocol.
+Run `python3 proposals/physical/check_refunds.py` from the project root. The [exact arithmetic checks](check_refunds.py) use 896 synthetic piecewise-constant profiles at the failed-withdrawal interface. They exercise 29,568 comparisons, including 334 profiles using two backup positions, 300 with a zero $D$ value and positive $Z$ in the same row, and 448 where a different legal plateau choice changes a reading. Across three choices of tail per profile the tests give 1,228 measured exits, 564 mixed-null exits and 896 restorations. The fixtures supply colors satisfying the rounded moment inequalities, including arbitrary readings outside the named rows. They do not execute the underlying moment solver or the full protocol.

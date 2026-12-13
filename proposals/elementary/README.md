@@ -14,7 +14,7 @@ In the last proof the two groups choosing simultaneously need only agree on a nu
 
 ## How this affects the general protocol
 
-The [previous precision example](../one/visibility.md) becomes easier if some disputed cake can move to other labels. Two results apply in settings with existing holdings. Neither requires that the existing holdings have common values.
+The [previous precision example](../single-trial/visibility.md) becomes easier if some disputed cake can move to other labels. Two results apply in settings with existing holdings. Neither requires that the existing holdings have common values.
 
 | Setting | What works | Further hypothesis |
 |---|---|---|
@@ -23,7 +23,7 @@ The [previous precision example](../one/visibility.md) becomes easier if some di
 
 Both cost $O(k)$ individual queries on the promised inputs with supplied fixed values and recorded seams. The second result uses a [separate preparation](preparation.md) for missing edges and large losses on unused edges. Its preliminary numerical matching may use forbidden edges. The final one provably cannot. On an unrestricted input, a proposed allocation needs the actual comparisons checked. This does not certify agreement of entire measures. A modeled solution still needs its incoming audit and any independent progress condition.
 
-**No R1 change.** The [current candidate](../other/README.md) remains at 53 saved out of 228, or 47 with all six disputed charges. These are separate restricted algorithms. The general fallback remains necessary for the current proof. Adding a special case to the production protocol could itself incur charges. The standalone three-group cost also cannot simply be spent anew inside each recursive call.
+**No R1 change.** The [current candidate](../direct-support/README.md) remains at 53 saved out of 228, or 47 with all six disputed charges. These are separate restricted algorithms. The general fallback remains necessary for the current proof. Adding a special case to the production protocol could itself incur charges. The standalone three-group cost also cannot simply be spent anew inside each recursive call.
 
 ## A conditional finish for four groups
 

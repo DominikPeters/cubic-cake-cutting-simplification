@@ -14,10 +14,10 @@ import score
 
 def build(route):
     if route == "market":
-        plan = score.read(HERE.parent / "other/change.json")
+        plan = score.read(HERE.parent / "direct-support/change.json")
         for obj in [*plan["edits"], *plan["add"].values()]:
             if not obj["ref"].startswith("../"):
-                obj["ref"] = "../other/"+obj["ref"]
+                obj["ref"] = "../direct-support/"+obj["ref"]
         plan["name"] = "Direct support with one market feasibility test"
     else:
         spec = importlib.util.spec_from_file_location("two_copy", HERE.parent / "unify/compare.py")
@@ -71,8 +71,8 @@ def main():
         print(json.dumps(build(opt.json), indent=2, ensure_ascii=False))
         return
     meta, _ = score.load_inventory()
-    parent = score.read(HERE.parent / "other/change.json")
-    strict = score.read(HERE.parent / "other/strict.json")
+    parent = score.read(HERE.parent / "direct-support/change.json")
+    strict = score.read(HERE.parent / "direct-support/strict.json")
     assert score.assess(parent)["net"] == 53
     for route, expected in [("market",54), ("four",50), ("six",49)]:
         plan = build(route)

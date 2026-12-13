@@ -2,13 +2,13 @@
 
 The local [mixed example](exchange.md#why-a-common-reference-copy-fails-across-classes) rules out keeping reference quotas within the scale of the reserve. We can change quotas by much more. In particular we can solve **that example** using just one more ordinary grant pass and no second recursive trial. There is a useful sufficient condition for this to work on other instances. There is also a limitation that applies to any fixed finite menu of such passes based on whole-spare information.
 
-This is a conditional shortcut to [53](../other/README.md). All estimates below are on the frozen entrance, using the actual incoming valuations. We keep exactness, the guard on every paid deletion and the original query allowance as requirements. The test may decline. No retirement is claimed.
+This is a conditional shortcut to [53](../direct-support/README.md). All estimates below are on the frozen entrance, using the actual incoming valuations. We keep exactness, the guard on every paid deletion and the original query allowance as requirements. The test may decline. No retirement is claimed.
 
 ## Which state needs a second trial?
 
-Use a single working slot $W$, a separate spare $S$ for the [direct comparison](../other/alignment.md), and an additional intact eligible public piece $V$ at the common destination. Use distinct pieces for all other purposes. One can reserve $V$ as the unused second working slot. For a single trial take the maximum of the diagnostic demands on that trial alone. Its own comparison, placement and shortfall estimates require only its own demands. Extend the reserve once as in [equation (1)](../other/settlement.md#select-a-reader-without-a-demand-type). A nonempty signed arm from $W$ can cross assigned grants or the held piece.
+Use a single working slot $W$, a separate spare $S$ for the [direct comparison](../direct-support/alignment.md), and an additional intact eligible public piece $V$ at the common destination. Use distinct pieces for all other purposes. One can reserve $V$ as the unused second working slot. For a single trial take the maximum of the diagnostic demands on that trial alone. Its own comparison, placement and shortfall estimates require only its own demands. Extend the reserve once as in [equation (1)](../direct-support/settlement.md#select-a-reader-without-a-demand-type). A nonempty signed arm from $W$ can cross assigned grants or the held piece.
 
-The [withdrawal construction](withdrawal.md) handles a failed boundary shift separately. Alternatively leave failed shifts to the parent paired procedure. On successful compensation let $E\subseteq W$ be the held piece and $U=E\sqcup C\sqcup R$ the remaining account. Use the original null and share tests. If the inherited result can be retained by [test (3)](../other/settlement.md#the-one-decision-after-the-screens), use it. Otherwise all $U_i=v_i(U)>0$ and each of $E_i/U_i,c_i/U_i,R_i/U_i$ has range at most $\omega$.
+The [withdrawal construction](withdrawal.md) handles a failed boundary shift separately. Alternatively leave failed shifts to the parent paired procedure. On successful compensation let $E\subseteq W$ be the held piece and $U=E\sqcup C\sqcup R$ the remaining account. Use the original null and share tests. If the inherited result can be retained by [test (3)](../direct-support/settlement.md#the-one-decision-after-the-screens), use it. Otherwise all $U_i=v_i(U)>0$ and each of $E_i/U_i,c_i/U_i,R_i/U_i$ has range at most $\omega$.
 
 Keep all ordinary candidates with an available physical realization. The remaining issue is a signed family with its first host in use. There is a simple way to obtain two intact hosts again.
 
@@ -58,7 +58,7 @@ $$
  y_i=z_i/B_i-\alpha c_i/B_i,\qquad
  |y_i|\le 1/K_t+u .
 $$
-When the [large-signal proof](../other/settlement.md#proof-that-some-candidate-suffices) needs this witness, some $|z_a|/U_a\ge\chi/3$. Hence
+When the [large-signal proof](../direct-support/settlement.md#proof-that-some-candidate-suffices) needs this witness, some $|z_a|/U_a\ge\chi/3$. Hence
 $$
  |y_a-y_r|\ge\chi/3-6u\omega\ge\chi/4.
 $$
@@ -68,13 +68,13 @@ The common base for the signed proof is now $T$ in $B$ units. Every whole-host e
 $$
  k^3\big(\epsilon+2(1/K_t+u+20e_0)\big)<1/4
 $$
-by (2) and the price bound. Thus the [ordinary payment](../other/support.md) at $s_*=\sigma^{320}$ is available with its original guard. A failure undoes the signed move and attempted payment, returning the failed-reading statistic on the intact $B$ with the **new** unspent allocation and matching from (2). They already satisfy $\epsilon<t_h$. No change of normalization or restoration of a child result is needed on that exit.
+by (2) and the price bound. Thus the [ordinary payment](../direct-support/support.md) at $s_*=\sigma^{320}$ is available with its original guard. A failure undoes the signed move and attempted payment, returning the failed-reading statistic on the intact $B$ with the **new** unspent allocation and matching from (2). They already satisfy $\epsilon<t_h$. No change of normalization or restoration of a child result is needed on that exit.
 
 All other cases of the parent's existence proof still use their original base on $U$. This includes private, movable and small-signal placements. A local success starts on the frozen graph and needs no credit from the discarded child. Run the ordinary lift on $U$ if test (3) of the parent had passed instead.
 
 Only one new ordered pass needs queries. The two whole pieces have public readings. Removing the old grants uses recorded values. New cuts, their local evaluations, block boundaries and any selected host endpoints cost $O(k+\sum_\ell a_\ell)$ locally plus the usual publications and seam accounting. Here $a_\ell$ counts distinct incoming readers on that label. A returned allocation still has an ordinary block pass, two possible moves and a payment pass. Old $W$ grants are gone. Thus the [attempted-work proof](../compiler/queries.md#summing-the-attempts) covers this extra local calculation. All unselected choices are numerical.
 
-If a shortcut declines, one can restore the pre-audit entrance records and finish the [paired protocol](../next/schedule.md) reusing the first stopped layout, including its marks on $W$. The trial and its physical stock must have been prepared with compatible slots from the start. Rerun the joint maximum and all dependent compensation tests. A unilateral reserve is insufficient once the other result can also be returned. Using the original payment stocks and declining on a failed shift is the simplest such implementation. The separate two-size solution is optional. Do not restart the first child tree or count a failed attempt as graph progress.
+If a shortcut declines, one can restore the pre-audit entrance records and finish the [paired protocol](../two-child/schedule.md) reusing the first stopped layout, including its marks on $W$. The trial and its physical stock must have been prepared with compatible slots from the start. Rerun the joint maximum and all dependent compensation tests. A unilateral reserve is insufficient once the other result can also be returned. Using the original payment stocks and declining on a failed shift is the simplest such implementation. The separate two-size solution is optional. Do not restart the first child tree or count a failed attempt as graph progress.
 
 ## A sharp distinction in the mixed example
 

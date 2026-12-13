@@ -7,7 +7,7 @@
       "cases": [
         "scale choice"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "A.twocalls": {
       "meaning": "Run at most two sequential children per layout. Restart the other layout from the saved entrance.",
@@ -15,14 +15,14 @@
         "first layout",
         "paired layout"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "B.big": {
       "meaning": "Stop a layout immediately after a first continuation deleting at least K edges.",
       "cases": [
         "first continuation"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "I.two": {
       "meaning": "A retained continuing lift preserves one entire qualifying layout. A replacement pays on the frozen entrance.",
@@ -30,35 +30,35 @@
         "graph returned",
         "local substitution"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "P.all": {
       "meaning": "Bound every attempted subtree geometrically, including abandoned tests and ancestor costs.",
       "cases": [
         "attempted work"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "P.split": {
       "meaning": "Expand retained graph changes as a full binary tree in the proof, paying every leaf by the graph charges.",
       "cases": [
         "retained work"
       ],
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     "A.fit": {
       "meaning": "Fit one additive lower bound with fewer than k exceptional incidences before either slot.",
       "cases": [
         "price fit"
       ],
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     "B.largePrice": {
       "meaning": "Pay immediately on the entrance if any private fit exceeds the permitted reserve error.",
       "cases": [
         "before cutting stock"
       ],
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     "P.realize": {
       "meaning": "Represent the fitted values on either slot by potential residues and circular intervals within the common mark budget.",
@@ -66,7 +66,7 @@
         "modeled entrance",
         "launch budget"
       ],
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     "P.anchor": {
       "meaning": "Any true support gives a feasible additive lower table, forcing at least k large slacks when the optimum is positive.",
@@ -74,7 +74,7 @@
         "early payment",
         "small held tail"
       ],
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     "I.accuracy": {
       "meaning": "Use a common per-row accuracy at a given nesting depth for every input and output. Reset depth at genuine launches.",
@@ -83,7 +83,7 @@
         "inherited outcomes",
         "genuine resumption"
       ],
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     "P.direct": {
       "meaning": "A single calibration pass on a significant return keeps both the matching and the guards and preserves inherited measurements.",
@@ -92,7 +92,7 @@
         "graph",
         "measurement"
       ],
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     "A.probe": {
       "meaning": "Test one fixed prefix in an intact host for both the angle conversion and final nomination comparisons.",
@@ -127,21 +127,21 @@
         "dense signed",
         "movable"
       ],
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     "P.insert": {
       "meaning": "Insert one common pivot incidence into two narrow subgraphs and use intersecting majorities.",
       "cases": [
         "dense signed"
       ],
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     "P.repost": {
       "meaning": "Bound total shortfall at the new optimum despite possibly unbounded individual changes on a reoriented front.",
       "cases": [
         "calibrated neutral pairs"
       ],
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     "A.batch": {
       "meaning": "Process arbitrary color batches and preserve the future targets through a single continuation color.",
@@ -149,7 +149,7 @@
         "ordinary division",
         "cleanup"
       ],
-      "ref": "../next/division.md"
+      "ref": "../two-child/division.md"
     },
     "P.online": {
       "meaning": "Insert a failing reader into a separating statistic and bound all later drift of the old means.",
@@ -387,7 +387,7 @@
         "P.last"
       ],
       "why": "A layout has one or two successors. Its caller never requests a quota or a sum of child weights.",
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     {
       "remove": {
@@ -410,7 +410,7 @@
         "A.settle"
       ],
       "why": "Neither positive first-layout results nor their caches skip the paired test.",
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     {
       "remove": {
@@ -437,7 +437,7 @@
         "P.bulk"
       ],
       "why": "Take all local closures. Only a first sibling with fewer than K deletions can precede a further launch.",
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     {
       "remove": {
@@ -459,7 +459,7 @@
         "P.direct"
       ],
       "why": "The graph difference and one returned matching give all witnesses at once, with no ordered replay.",
-      "ref": "../next/schedule.md"
+      "ref": "../two-child/schedule.md"
     },
     {
       "remove": {
@@ -500,7 +500,7 @@
         "A.privatePay"
       ],
       "why": "Choose potentials and exceptions directly. Both slots use the same fitted scores. Too large an error pays before either trial.",
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     {
       "remove": {
@@ -521,7 +521,7 @@
         "P.clip"
       ],
       "why": "The residual order statistic supplies both the approximation and the payment. No interpolation path, digit correction or packing argument enters the procedure.",
-      "ref": "../next/prices.md"
+      "ref": "../two-child/prices.md"
     },
     {
       "remove": {
@@ -547,7 +547,7 @@
         "A.twocalls"
       ],
       "why": "One equal grant pass transfers the whole result. The original supported verification and its early use both disappear.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -569,7 +569,7 @@
         "P.front"
       ],
       "why": "The trial posts zero-threshold maxima and minima. It creates no fee rates to release at a measured or null exit.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -613,7 +613,7 @@
         "P.list"
       ],
       "why": "Ordinary two-reader rounding gives a one-sided comparison with four favorable copies and two adverse copies.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -627,7 +627,7 @@
         "P.refund"
       ],
       "why": "A passing range screen implies every new share is small, so the separate size decision falls away.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -644,7 +644,7 @@
         "I.stat"
       ],
       "why": "Every new witness is an indicator on the actual account retained. Successful settlement keeps old means. Rates still need physical conversion at the root.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -660,7 +660,7 @@
         "I.accuracy"
       ],
       "why": "Keep the aggregate support budget and the measurement promise for all surviving consumers.",
-      "ref": "../next/settlement.md"
+      "ref": "../two-child/settlement.md"
     },
     {
       "remove": {
@@ -712,7 +712,7 @@
         "P.cycle"
       ],
       "why": "Strict Hall insertion couples the two majority subgraphs and removes the median, path and graph extremal arguments.",
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     {
       "remove": {
@@ -744,7 +744,7 @@
         "A.settle"
       ],
       "why": "Use the same neutral decision on either stock type. The second table is used at the final payment only. The physical allocation has no front fees or cross-stage rate cap.",
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     {
       "remove": {
@@ -758,7 +758,7 @@
         "P.insert"
       ],
       "why": "Cycle avoidance is needed in the new proof as well.",
-      "ref": "../next/placement.md"
+      "ref": "../two-child/placement.md"
     },
     {
       "remove": {
@@ -775,7 +775,7 @@
         "P.reserve"
       ],
       "why": "The held-out head difference enters the existing discrepancy maximum. It uses no extra pre-trial prefix or host. Retain the proof of movement and signal size.",
-      "ref": "../next/movable.md"
+      "ref": "../two-child/movable.md"
     },
     {
       "remove": {
@@ -826,7 +826,7 @@
         "B.split"
       ],
       "why": "Use the bounded terminal level at all four dispatch sites. Nulls and components retain precedence. The market handles one positive buyer at unchanged size parameter. No prescribed split is dispatched.",
-      "ref": "../next/leaves.md"
+      "ref": "../two-child/leaves.md"
     },
     {
       "remove": {

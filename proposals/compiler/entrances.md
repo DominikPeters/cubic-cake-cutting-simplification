@@ -2,7 +2,7 @@
 
 The separate unspent allocation in the [general compiler interface](../../manuscript/sections/app5.tex#L67-L80) can be eliminated for the actual entrances of the two-child protocol. It is enough to support one matching using very small nonnegative corrections. Removing the corrections immediately gives the entrance inequality for the [high-rank procedure](ballots.md). There is no second matching and no need to optimize again separately inside each proposed group.
 
-This argument begins at a genuine return satisfying [the trial contract](../next/settlement.md#the-contract). It includes a genuine population already requiring a null or component division. It does not assume that a speculative child's partition becomes a real division. It also does not establish the trial contract by itself.
+This argument begins at a genuine return satisfying [the trial contract](../two-child/settlement.md#the-contract). It includes a genuine population already requiring a null or component division. It does not assume that a speculative child's partition becomes a real division. It also does not establish the trial contract by itself.
 
 ## The invariant
 
@@ -36,7 +36,7 @@ The last summand is nonnegative and identical at all labels. The rates sum to $1
 
 ## Obtaining the invariant at a genuine entrance
 
-The genuine entrance has a matching $M_0$ with shortfall at most $\tau_0 S_i$ against every open label, $\tau_0=N^{-T}$ with $T\ge40$. Each null row holds a favorite. At a graph return install only the verified deletions, keeping all other cross-component comparisons open. At a measured or null return use the restored graph. Use the physical holdings and promises of that return. [Equation (1)](../next/settlement.md#the-contract) gives the bound by dropping the nonnegative guard on the right side. A genuine population at ordinary entry already has this bound without refunds. An all-null account terminates, including a completion with no cake left.
+The genuine entrance has a matching $M_0$ with shortfall at most $\tau_0 S_i$ against every open label, $\tau_0=N^{-T}$ with $T\ge40$. Each null row holds a favorite. At a graph return install only the verified deletions, keeping all other cross-component comparisons open. At a measured or null return use the restored graph. Use the physical holdings and promises of that return. [Equation (1)](../two-child/settlement.md#the-contract) gives the bound by dropping the nonnegative guard on the right side. A genuine population at ordinary entry already has this bound without refunds. An all-null account terminates, including a completion with no cake left.
 
 For every other input, freeze the labels of the null readers in $M_0$. On the positive subgraph normalize $V$ row by row by $S_i$. Maximize the assignment and take [nonnegative additive supporting prices](../../manuscript/sections/app5.tex#L49-L52) $q_j$. The old positive matching is feasible. The sum of positive row shortfalls at the optimum is at most $k\tau_0$, so every price is at most $k\tau_0$ and the price sum is at most $k^2\tau_0$. The new holder in each positive row is within $k\tau_0$ of the old matched value. Freeze that optimum together with the null pairs as $M$. Set $q_j=0$ on the frozen labels.
 

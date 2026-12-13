@@ -1,6 +1,6 @@
 # Can both exits pay in the same way?
 
-**They can make the same choice of payment size. They still need different ways to deliver the payment.** The general high-rank fallback remains. There is a separate candidate for improving the [53-point protocol](../other/README.md) by one execution branch, without adopting the whole payment experiment.
+**They can make the same choice of payment size. They still need different ways to deliver the payment.** The general high-rank fallback remains. There is a separate candidate for improving the [53-point protocol](../direct-support/README.md) by one execution branch, without adopting the whole payment experiment.
 
 ## What worked
 
@@ -30,7 +30,7 @@ A separate [ordinary improvement](caps.md#one-change-to-the-ordinary-statistic) 
 
 The [standalone market change](market.md) asks a direct question. Can we give each agent a prefix of their stack so that the remaining problem is already nearly supported at small prices? Search over boundary positions, solving linear inequalities for fractions and prices. The same test applies to every buyer. A reciprocal penalty proves a solution exists with few fractional cuts. By bounding the **sum** of deficits in reserve units, the proof can spend less on the price grid. The optimization can be expensive in arithmetic.
 
-The 53-point candidate can use this solver while retaining its original sparse ballots. It still solves independent leftovers and corrected reserves. A similar branch saving had been [proposed before](../sixty/market.md) and was excluded from 53. We count this at most once. Here the numerical procedure uses no test of the utility ratio and no formula for capped grants. Even [an extreme ratio](market.md#does-an-extreme-ratio-still-force-the-old-action) can admit an all-whole solution. **The proof still has to handle extreme ratios.** It receives no retirement.
+The 53-point candidate can use this solver while retaining its original sparse ballots. It still solves independent leftovers and corrected reserves. A similar branch saving had been [proposed before](../physical/market.md) and was excluded from 53. We count this at most once. Here the numerical procedure uses no test of the utility ratio and no formula for capped grants. Even [an extreme ratio](market.md#does-an-extreme-ratio-still-force-the-old-action) can admit an all-whole solution. **The proof still has to handle extreme ratios.** It receives no retirement.
 
 ### R1 comparisons
 

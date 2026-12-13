@@ -32,7 +32,7 @@ With exact numeric credits this costs only a polynomial factor in the gap. With 
 
 ## Common menu
 
-Start with the physical compiler of the [53-point candidate](../other/README.md). Keep its list growth, priority of the high stop $B=\lceil k^{19/20}\rceil$, and restoration with all real refunds paid. Let $k$ be the population, $p$ the number of positive rows and $N=1000k$. At both entrances all choices, including those in supporting assignments, use fixed deterministic tie orders. Retain the [ordinary parameters](../compiler/common.md#precision-and-control), taking the fixed $D_0$ in $\Lambda=P_0^{-D_0}$ at least 40 and large enough for all earlier inequalities. Take the midpoint $c$ of the central gap between listed means of $Q$ on the current piece $U$ in unit-total positive rows. Write $d=\eta/P_0^9$ for the guaranteed gap and $g=\Lambda^3\eta$. At either overrun use $2p$ temporary labels with two arms each, at rates on $U$
+Start with the physical compiler of the [53-point candidate](../direct-support/README.md). Keep its list growth, priority of the high stop $B=\lceil k^{19/20}\rceil$, and restoration with all real refunds paid. Let $k$ be the population, $p$ the number of positive rows and $N=1000k$. At both entrances all choices, including those in supporting assignments, use fixed deterministic tie orders. Retain the [ordinary parameters](../compiler/common.md#precision-and-control), taking the fixed $D_0$ in $\Lambda=P_0^{-D_0}$ at least 40 and large enough for all earlier inequalities. Take the midpoint $c$ of the central gap between listed means of $Q$ on the current piece $U$ in unit-total positive rows. Write $d=\eta/P_0^9$ for the guaranteed gap and $g=\Lambda^3\eta$. At either overrun use $2p$ temporary labels with two arms each, at rates on $U$
 $$
  \frac{\Lambda}{2}(1\pm(Q-c)/4).
 $$
@@ -93,7 +93,7 @@ With the original $B=\lceil k^{19/20}\rceil$ and $m=4$, the sign, bonus and real
 $$
  O_m\big(k^{2.69+1/m}\log(2k)\big)=O(k^{2.94}\log(2k))=O(k^2B).
 $$
-Taking the constant number of credit stocks, the initial stocks and the tail uses $O_m(k^2(1+D)\log(2k))$ direct-rounding queries. The $O(k)$ arm splits use only the original polynomial accuracy on the $B$ designated readers. The [private-block estimate](../sixty/scalar.md#cost-and-scope) therefore remains $O(k^2B)$. No fine bonus accuracy is imposed on these cuts. The arm values are measured as they are, and the later markets compare those actual values.
+Taking the constant number of credit stocks, the initial stocks and the tail uses $O_m(k^2(1+D)\log(2k))$ direct-rounding queries. The $O(k)$ arm splits use only the original polynomial accuracy on the $B$ designated readers. The [private-block estimate](../physical/scalar.md#cost-and-scope) therefore remains $O(k^2B)$. No fine bonus accuracy is imposed on these cuts. The arm values are measured as they are, and the later markets compare those actual values.
 
 The [sum of peaks](../compiler/common.md#cost-and-termination) still pays $O(k^2 B)$ for earlier attempts at the high stop or $O(k^2 s)$ at ordinary success, where $s$ is the population outside the largest actual child. On a high exit both lists retain their signs so $s=\Omega(B)$, including with frozen buyers. All work therefore fits the [original phase sum](../../manuscript/sections/app4.tex#L229-L248) for worst-case $O(n^3)$ individual queries. Error terms at the split are solely for entrance to the exact children. No approximate answer is returned as a final allocation.
 

@@ -10,11 +10,11 @@ import score
 
 
 def experiment():
-    c = score.read(HERE.parent / "other/change.json")
+    c = score.read(HERE.parent / "direct-support/change.json")
     c["name"] = "Two-copy separation on top of direct support and one physical account"
     for row in [*c["edits"], *c["add"].values()]:
         if not row["ref"].startswith("../"):
-            row["ref"] = "../other/" + row["ref"]
+            row["ref"] = "../direct-support/" + row["ref"]
     del c["add"]["P.ballot"]
     additions = {
         "A.twins": ("Let both sign copies inspect each temporary label. In the physical call also simulate restricted auxiliary rows.",
@@ -66,7 +66,7 @@ def main():
         print(json.dumps(c, indent=2, ensure_ascii=False))
         return
     meta, _ = score.load_inventory()
-    parent = score.assess(score.read(HERE.parent / "other/change.json"))
+    parent = score.assess(score.read(HERE.parent / "direct-support/change.json"))
     result = score.assess(c)
     assert parent["net"] == 53 and result["net"] == 51
     assert not result["withheld"]
@@ -75,7 +75,7 @@ def main():
     assert set(result["introduced"])-set(parent["introduced"]) == {
         "A.twins", "A.counts", "P.envelope", "P.counts"}
     score.render(result, meta)
-    strict = score.read(HERE.parent / "other/strict.json")
+    strict = score.read(HERE.parent / "direct-support/strict.json")
     assert score.assess(c, [strict])["net"] == 45
     restore = {"id": "P.options", "case": "high rank", "why": "Stress-test the last use."}
     assert score.assess(c, [dict(name="Restore one case", baseline=c["baseline"],

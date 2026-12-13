@@ -1,6 +1,6 @@
 # How much of the second trial can we avoid?
 
-**The global score stays at 53 saved out of 228.** The most useful result is an [exact linear-query repair](surplus.md) on a family where leaving the other grants fixed has unbounded precision cost at fixed population. This is a research branch of the [current candidate](../other/README.md). We can dispense with the second recursive solve in some cases. We do not have a general one-trial protocol for arbitrary nonnegative nonatomic measures with worst-case $O(n^3)$ individual Robertson–Webb queries.
+**The global score stays at 53 saved out of 228.** The most useful result is an [exact linear-query repair](surplus.md) on a family where leaving the other grants fixed has unbounded precision cost at fixed population. This is a research branch of the [current candidate](../direct-support/README.md). We can dispense with the second recursive solve in some cases. We do not have a general one-trial protocol for arbitrary nonnegative nonatomic measures with worst-case $O(n^3)$ individual Robertson–Webb queries.
 
 It helps to distinguish between **solving** a second recursive problem and **using** another physical piece. A disjoint spare gives room to move grants. It need not carry the same values for the people who care about them.
 
@@ -46,9 +46,9 @@ The strongest next direction is to make the **extra grants to the exterior** wor
 Run from the repository root with Python 3.10 or later and assertions enabled.
 
 ~~~sh
-for check in proposals/one/check_*.py; do python3 "$check" || exit 1; done
-python3 rubric/score.py proposals/other/change.json --require-coverage
-python3 rubric/score.py proposals/other/change.json --overlay proposals/other/strict.json
+for check in proposals/single-trial/check_*.py; do python3 "$check" || exit 1; done
+python3 rubric/score.py proposals/direct-support/change.json --require-coverage
+python3 rubric/score.py proposals/direct-support/change.json --overlay proposals/direct-support/strict.json
 ~~~
 
 The [withdrawal checks](check_withdrawal.py) cover 40,299 carrier configurations and 12,304 local audience tests. The [exchange checks](check_exchange.py) include 213,444 fractional arrays at each of three tolerances. The [price checks](check_repricing.py) include 12 mixed instances, 3,495 share pairs and 430 partitions. The [adaptive tests](check_adaptive.py) check the actual allocations in 1,716 local instances and a separate infeasible-mark example. The [visibility tests](check_visibility.py) exercise the two-coordinate adversary, 12,288 signed cell choices, unrecorded boundaries and 72 bisections. The [redistribution checks](check_surplus.py) cover 640 physical allocations including 94 using cut and choose, plus 560 tests of ordered exterior choices. These are finite checks of the new lemmas. No end-to-end simulation, formal proof or independent audit of the combined proposal is claimed.

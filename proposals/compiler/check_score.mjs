@@ -79,4 +79,4 @@ import { readFileSync } from "node:fs"
 const read = file => readFileSync(new URL(file,import.meta.url),"utf8")
 const json = file => JSON.parse(read(file))
 console.log("Conditional inventory only",checkR1(read("../../rubric/inventory.csv"),
-  json("change.json"),[json("../next/strict.json"),json("../next/stress.json"),json("sensitivity.json")]))
+  json("change.json"),[json("../two-child/strict.json"),json("../two-child/stress.json"),json("sensitivity.json")]))

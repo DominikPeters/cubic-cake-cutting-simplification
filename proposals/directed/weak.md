@@ -41,7 +41,7 @@ Null readers see no changes. Hence the two ordinary recursive calls have valid e
 
 There are at most $4k$ moments. The total additional cost is $O(k^2\log(k/(\tau m)))$, within $O(k^2 b)$ for $b\ge\log k$ and the prescribed polynomial precisions. This includes the envisaged $k^{19/20}$ minority. The logarithm matters at smaller minorities.
 
-**Relation to the [one-direction test](../sixty/directed.md).** Take $x_C=m=\tau/(1024k)$ on every cell. Leads $u_i\ge1$ on $B$ and all shortfalls at most $s=\tau^2/(4096k)$ imply (1). In $A$ this uses $s+m\le\tau(1-m)/(20a)$, and in $B$ it uses $s=\tau m/4$. The LP can also work with no initial advantage either way. With a tied old table and two cells, suppose each positive reader values its own group's cell at least $1-\tau/(100k)$. Use the integral split by cells and $m=1/2$.
+**Relation to the [one-direction test](../physical/directed.md).** Take $x_C=m=\tau/(1024k)$ on every cell. Leads $u_i\ge1$ on $B$ and all shortfalls at most $s=\tau^2/(4096k)$ imply (1). In $A$ this uses $s+m\le\tau(1-m)/(20a)$, and in $B$ it uses $s=\tau m/4$. The LP can also work with no initial advantage either way. With a tied old table and two cells, suppose each positive reader values its own group's cell at least $1-\tau/(100k)$. Use the integral split by cells and $m=1/2$.
 
 ### Exact limit of this test
 

@@ -4,7 +4,7 @@
 
 ## A legal graph path for the counting argument
 
-Use the [binary schedule](../next/schedule.md), allowing a second child regardless of the first child's losses. Set $k=K=4r$ to a large power of two. Write $d=K/1024$, $H=\lceil\log_2\lceil\log_2(2K)\rceil\rceil$, $m=\lceil K/1024^H\rceil$ and $s=2^{H-1}$. Then $sm=o(K)$ and $K/1024^H>4$.
+Use the [binary schedule](../two-child/schedule.md), allowing a second child regardless of the first child's losses. Set $k=K=4r$ to a large power of two. Write $d=K/1024$, $H=\lceil\log_2\lceil\log_2(2K)\rceil\rceil$, $m=\lceil K/1024^H\rceil$ and $s=2^{H-1}$. Then $sm=o(K)$ and $K/1024^H>4$.
 
 Split the matched row-label pairs evenly into groups A and B. Split each group into $r$ heavy and $r$ light labels. A heavy label has all $2r$ readers of its group. A light label has its own row, the first heavy row in the opposite group and the first $d-3$ heavy rows of its own group. All light degrees are $d-1$. This genuine graph qualifies at level one by its $K^2/4$ heavy edges alone. Both components are selected because $r>100d$. The light labels are public between these two classes.
 
@@ -34,8 +34,8 @@ $$
  (2-t)T-(T-E)-tE=(1-t)(T+E)\ge(2-2t)E .
 $$
 
-The adjusted comparison thus has the [usual two-child proof](../next/settlement.md#two-successive-children). The extra adverse term is a known piece, and overlap cancels in signed-list alignment. This applies only while later grants to this rival stay in that tail. A private recut uses its actual new quota.
+The adjusted comparison thus has the [usual two-child proof](../two-child/settlement.md#two-successive-children). The extra adverse term is a known piece, and overlap cancels in signed-list alignment. This applies only while later grants to this rival stay in that tail. A private recut uses its actual new quota.
 
-The trouble comes when the [payment search](../sixty/stock.md) changes the matching on the original graph. For example take the three rows of an old table to be $(0,-2,-20)$, $(0,0,-20)$ and $(-20,-20,0)$. The second child's added values in the first row are $(0,y,2-y)$ with $0\le y\le2$. The old diagonal always has zero shortfall in that row. If a payment alternative then adds one to the second label there, the optimum is uniquely diagonal at $y=0$ and uniquely exchanges the first two rows at $y=2$. All units can be scaled down. Thus an optimistic bound for a rival can overstate a new winner. This is a local table example. A route around it would require, for example, a payment that preserves the old matching or a robust support theorem for interval data.
+The trouble comes when the [payment search](../physical/stock.md) changes the matching on the original graph. For example take the three rows of an old table to be $(0,-2,-20)$, $(0,0,-20)$ and $(-20,-20,0)$. The second child's added values in the first row are $(0,y,2-y)$ with $0\le y\le2$. The old diagonal always has zero shortfall in that row. If a payment alternative then adds one to the second label there, the optimum is uniquely diagonal at $y=0$ and uniquely exchanges the first two rows at $y=2$. All units can be scaled down. Thus an optimistic bound for a rival can overstate a new winner. This is a local table example. A route around it would require, for example, a payment that preserves the old matching or a robust support theorem for interval data.
 
 [check_account.py](check_account.py) checks a scaled graph with selection ratio 100, the actual large-scale size inequalities and the two optima.

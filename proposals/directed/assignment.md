@@ -1,12 +1,12 @@
 # Settling buyer-specific prices on a separate piece
 
-At a [high-rank stop](../compiler/rounding.md#two-consumers-of-the-statistic) there is a direct route to [the directed completion lemma](../sixty/directed.md) if some recorded piece of appreciable size has sufficiently low valuation rank. The regular version uses at most **one** fixed-label approximation call, before making any offer assignments. A second version uses no market calls when an initial allocation passes an explicit price test. There is also a reduction for unrestricted rank to an approximate division problem with **prescribed buyers and identical numerical credits in every row**. The unrestricted credit problem remains open at this cost.
+At a [high-rank stop](../compiler/rounding.md#two-consumers-of-the-statistic) there is a direct route to [the directed completion lemma](../physical/directed.md) if some recorded piece of appreciable size has sufficiently low valuation rank. The regular version uses at most **one** fixed-label approximation call, before making any offer assignments. A second version uses no market calls when an initial allocation passes an explicit price test. There is also a reduction for unrestricted rank to an approximate division problem with **prescribed buyers and identical numerical credits in every row**. The unrestricted credit problem remains open at this cost.
 
 The last section gives a full-rank example with the triangular witnesses of the high-rank stop where all core market utilities agree in every balanced stock. It rules out a particular strategy of seeking a gap from two equilibrium utility vectors. The direct allocation with no market calls works on the same family.
 
 ## Hypotheses
 
-Use [physical settlement](../sixty/refunds.md), so there are no outstanding real promises on $U$. Let $k$ be the population, $N=1000k$, $p$ the number of positive readers and $B=\lceil k^{19/20}\rceil$. Normalize positive rows on $U$ to mass one. Null holders have actual favorites and stay frozen. The old matching has shortfall at most $N^{-10}$ in every positive row on the open graph. This is the [restoration condition](../compiler/entrances.md#the-invariant). Keep all earlier closure guarantees. Let $\tau\in(0,1]$ be a common lower bound on child relative tolerances.
+Use [physical settlement](../physical/refunds.md), so there are no outstanding real promises on $U$. Let $k$ be the population, $N=1000k$, $p$ the number of positive readers and $B=\lceil k^{19/20}\rceil$. Normalize positive rows on $U$ to mass one. Null holders have actual favorites and stay frozen. The old matching has shortfall at most $N^{-10}$ in every positive row on the open graph. This is the [restoration condition](../compiler/entrances.md#the-invariant). Keep all earlier closure guarantees. Let $\tau\in(0,1]$ be a common lower bound on child relative tolerances.
 
 We need a list of $B$ positive readers and a recorded $Q\in[0,1]$ with a central gap $\Gamma>0$ among their means. At least $\lfloor B/2\rfloor$ listed readers lie on each side, at distance at least $\Gamma/2$ from the midpoint $z$. No other reader must be separated in advance. All active rows have readings on the common recorded partition, including the seams of a proposed patch $C$. Require $\min_i v_i(C)\ge c>0$ over positive rows. The positive lower bounds $c,\Gamma,\tau$ are fixed inverse powers or larger.
 
@@ -60,7 +60,7 @@ Give the remaining $p$ offers to all buyers by one more complete optimum with su
 $$
  \operatorname{osc}(h)\le 2L+g\le3L<1/(1000k).
 $$
-This is where using an appreciable settlement piece matters. Even a reader concentrating all of $T$ on one offer causes no problem. There is no need to clip the signal as in the [small common-reserve construction](../sixty/whole.md).
+This is where using an appreciable settlement piece matters. Even a reader concentrating all of $T$ on one offer causes no problem. There is no need to clip the signal as in the [small common-reserve construction](../physical/whole.md).
 
 If $O_j$ denotes the two offers assigned to buyer $j$, the true net comparison for buyer $i$ is
 $$
@@ -79,7 +79,7 @@ Attach both $Z_i$ and $O_i$ to the main label already won by $i$. Adding the com
 $$
  c_i g/(p+1)-2e>2w.
 $$
-The frozen lead only increases. Since $2e/(w/2)<\tau^2/(4096k)$, the [directed lemma](../sixty/directed.md) applies with $W$ and either sign as the protected side. Put the frozen readers on the other side. Both sides meet the required minority bound. In fact both signs already protect their cross comparisons. One can split $W$ at half rates to accuracy $1/8$ in every positive row and give one reserve to each side. Then the shortfall is at most $2e/(3w/16)<\tau$ in the new units. Null rows stay at favorites in both versions.
+The frozen lead only increases. Since $2e/(w/2)<\tau^2/(4096k)$, the [directed lemma](../physical/directed.md) applies with $W$ and either sign as the protected side. Put the frozen readers on the other side. Both sides meet the required minority bound. In fact both signs already protect their cross comparisons. One can split $W$ at half rates to accuracy $1/8$ in every positive row and give one reserve to each side. Then the shortfall is at most $2e/(3w/16)<\tau$ in the new units. Null rows stay at favorites in both versions.
 
 This also gives an **unrestricted reduction**. Take $C=U,c=1$ and assume an $O(k^2B)$ solver for (1) on an arbitrary piece with prescribed buyers, complete comparison graph, no prior holdings, small common credits and no rematching of the credits. A solver may choose its own units $u_i\in[1/\operatorname{poly}(k),1]$ in original raw units if they are available **before** the offer assignments and the uniform lower bound is fixed before the initial cuts. In that case divide the offer values and the values in (1) by $u_i$, and reduce $\alpha$ in advance using the lower bound on $u_i$ in place of $c/8$. The same cancellation works. The current [ordinary solver](../../manuscript/sections/app5.tex#L368-L377) can permute labels bearing credits. Its output contract alone does not give (1).
 

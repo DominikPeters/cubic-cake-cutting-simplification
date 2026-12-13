@@ -110,7 +110,7 @@ def audit():
     root = Path(__file__).resolve().parents[2]
     with (root / "rubric/inventory.csv").open() as file:
         rows = {row["id"]: row for row in DictReader(file)}
-    change = json.loads((root / "proposals/sixty/physical.json").read_text())
+    change = json.loads((root / "proposals/physical/physical.json").read_text())
     for name in ("B.rank", "B.terminal", "A.rank", "A.cert", "P.rank", "P.last"):
         assert name not in change["claim"] and name not in change["extend"]
         assert all(name not in edit["remove"] for edit in change["edits"])

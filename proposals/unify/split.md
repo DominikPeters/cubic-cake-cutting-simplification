@@ -25,7 +25,7 @@ Putting plus options in one block of labels and minus options in another would s
 
 ## Contract
 
-Use the [current candidate](../other/README.md) at the **unchanged** high stop $B=\lceil k^{19/20}\rceil$. On the restored cake $U$ normalize positive readers to one. There are $k$ real people, $p\ge B$ positive. The inherited matching has shortfall at most $N^{-10}$ on old open incidences, $N=1000k$. Null holders are at actual favorites. All real refunds have been paid.
+Use the [current candidate](../direct-support/README.md) at the **unchanged** high stop $B=\lceil k^{19/20}\rceil$. On the restored cake $U$ normalize positive readers to one. There are $k$ real people, $p\ge B$ positive. The inherited matching has shortfall at most $N^{-10}$ on old open incidences, $N=1000k$. Null holders are at actual favorites. All real refunds have been paid.
 
 The [existing statistic](../compiler/rounding.md#two-consumers-of-the-statistic) $Q\in[0,1]$ has recorded cell readings and two lists of $\lfloor B/2\rfloor$ positive readers each, with means at least $z+\Gamma/2$ and at most $z-\Gamma/2$ respectively. Here $z\in[0,1]$. A gap on these lists suffices. The resulting partition may differ from the one suggested by $Q$.
 
@@ -54,7 +54,7 @@ On $T$, the two rates at **each** of the $2p$ labels are
 $$
  f_j^\pm=\frac{1\pm(Q-z)/4}{4p}.
 $$
-They sum to one over all options. Use [private blocks](../../manuscript/sections/app5.tex#L315-L333) for accuracy $\Gamma/(1000p)$ in normalized $T$ units on the two lists only. Use the same [scalar extraction](../sixty/scalar.md) as at the ordinary overrun. Split at rate $Q$, then divide each of the two pieces in sequence at the constant conditional proportions using $Q=0,1$. Use error $e=\Gamma/(1000p(8p+2))$ per split in original $T$ units. The first error contributes at most $e$ to any color since its two constant rates differ by at most one. On each side the error in the remaining mass grows by at most $e$ per extraction, so the two sides together contribute at most $8pe$. No unlisted failure can restart this operation, since only the two lists need guaranteed values. Record the actual endpoints and values in every row. Each witness strictly prefers its own sign at every label, with advantage in $U$ units at least
+They sum to one over all options. Use [private blocks](../../manuscript/sections/app5.tex#L315-L333) for accuracy $\Gamma/(1000p)$ in normalized $T$ units on the two lists only. Use the same [scalar extraction](../physical/scalar.md) as at the ordinary overrun. Split at rate $Q$, then divide each of the two pieces in sequence at the constant conditional proportions using $Q=0,1$. Use error $e=\Gamma/(1000p(8p+2))$ per split in original $T$ units. The first error contributes at most $e$ to any color since its two constant rates differ by at most one. On each side the error in the remaining mass grows by at most $e$ per extraction, so the two sides together contribute at most $8pe$. No unlisted failure can restart this operation, since only the two lists need guaranteed values. Record the actual endpoints and values in every row. Each witness strictly prefers its own sign at every label, with advantage in $U$ units at least
 $$
  v_i(T)\left(\frac{\Gamma}{32p}-\frac{2\Gamma}{1000p}\right)
  >g:=\frac{\alpha\Gamma}{100p}. \tag{2}

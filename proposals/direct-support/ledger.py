@@ -9,12 +9,12 @@ sys.path.insert(0, str(HERE.parents[1]))
 from rubric.score import assess, load_inventory, read
 
 _, table = load_inventory()
-parent = read(HERE.parent / 'sixty/physical.json')
+parent = read(HERE.parent / 'physical/physical.json')
 plan = deepcopy(parent)
 plan['name'] = 'Direct support and one physical account'
 for item in [*plan['add'].values(), *plan['edits']]:
     if not item['ref'].startswith('../'):
-        item['ref'] = '../sixty/' + item['ref']
+        item['ref'] = '../physical/' + item['ref']
 
 
 def retire(keys, by, why, ref):

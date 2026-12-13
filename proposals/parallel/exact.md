@@ -131,7 +131,7 @@ Set $d=\lfloor c m\rfloor$, where $0<c\le\min(10^{-5},\omega/1024)$ is fixed. Ch
 1. If at most $m/16$ specified coordinates must be zero, each coordinate vector $e_h$ has a preimage $w$ with $Cw=e_h$ and $\|w\|_\infty\le64/m$.
 2. No sum of $q_0=\lfloor m/\log^2 m\rfloor$ signed columns, allowing repetition and either sign, is strictly positive on at least $4d/5$ coordinates.
 
-Independent symmetric signs give the first with probability tending to one by the [matrix lemma](../sixty/round.md#a-matrix-allowing-omissions), unchanged for smaller $d$. For any fixed sequence of signed columns, a row sum is symmetric and has probability at most one half to be positive. The rows are independent. The probability of at least $4d/5$ positives is at most $\exp(-0.18d)$ by Hoeffding. The number $(2m)^{q_0}=\exp(o(m))$ of sequences permits a union bound. Fix one matrix with both properties.
+Independent symmetric signs give the first with probability tending to one by the [matrix lemma](../physical/round.md#a-matrix-allowing-omissions), unchanged for smaller $d$. For any fixed sequence of signed columns, a row sum is symmetric and has probability at most one half to be positive. The rows are independent. The probability of at least $4d/5$ positives is at most $\exp(-0.18d)$ by Hoeffding. The number $(2m)^{q_0}=\exp(o(m))$ of sequences permits a union bound. Fix one matrix with both properties.
 
 A consequence of the second property is
 $$
@@ -143,7 +143,7 @@ Otherwise sample $q_0$ columns with replacement, choosing index $i$ with probabi
 
 ### The adaptive physical instance
 
-Run the [signed construction](../sixty/round.md#encoding-the-bands) independently in each heavy interval. There are $d$ equal subintervals in each heavy interval, with **one band per subinterval**. We can give every subinterval seam value for free. Set
+Run the [signed construction](../physical/round.md#encoding-the-bands) independently in each heavy interval. There are $d$ equal subintervals in each heavy interval, with **one band per subinterval**. We can give every subinterval seam value for free. Set
 $$
  L=\lfloor(\gamma/2)\log_2 k\rfloor,\qquad \sigma=2^{-L}.
 $$
@@ -155,9 +155,9 @@ Initially every band fills its subinterval with uniform density there. For each 
 $\nu_i=\mu+\sigma\sum_a w_i^{(a)}(B_a-\mu)$.
 To change $B_a$ by a zero-total measure $D$ inside its band, add $\sigma w_i D$ to $\nu_i$, using a preimage of $e_a$ vanishing at all pairs with a queried endpoint inside that band. Change the mate oppositely. No external total changes.
 
-Count endpoint incidences of both members of a pair, using both arguments and replies. Each individual query contributes at most two endpoints. Upon reaching $\lfloor m/32\rfloor$ incidences in an unfinished band, concentrate the band on its less queried half, keeping total mass one. Stop at depth $L$. At each update at most $m/16$ pair indices need erasure. As in the [private transcript proof](../sixty/round.md#a-transcript-with-private-probes), previous evaluations and returned cut values are preserved because the changing measure is zero on every queried row inside the band and has zero total there. Interior points surviving a shrink account for at most half the previous charge, so each finished band costs $\Omega(mL)$ incidences. The construction only needs strictly positive measures.
+Count endpoint incidences of both members of a pair, using both arguments and replies. Each individual query contributes at most two endpoints. Upon reaching $\lfloor m/32\rfloor$ incidences in an unfinished band, concentrate the band on its less queried half, keeping total mass one. Stop at depth $L$. At each update at most $m/16$ pair indices need erasure. As in the [private transcript proof](../physical/round.md#a-transcript-with-private-probes), previous evaluations and returned cut values are preserved because the changing measure is zero on every queried row inside the band and has zero total there. Interior points surviving a shrink account for at most half the previous charge, so each finished band costs $\Omega(mL)$ incidences. The construction only needs strictly positive measures.
 
-The [density estimate](../sixty/round.md#validity-of-the-densities) bounds conditional density deviations from one by $256d/m$. At a point in one heavy award there is one initial correction, at most one shrink per depth and one final tilt, so this estimate holds simultaneously on every band. The same bound holds for the opposite member of the pair. Multiplication by $\lambda=1-O(k\delta)$ still leaves densities in $[1-\omega,1+\omega]$ for large $k$. The other densities are already in this range. Each finite transcript admits step densities, and the total number of possible shrinks is finite. An infinite run would therefore already be a failure on a fixed admissible profile.
+The [density estimate](../physical/round.md#validity-of-the-densities) bounds conditional density deviations from one by $256d/m$. At a point in one heavy award there is one initial correction, at most one shrink per depth and one final tilt, so this estimate holds simultaneously on every band. The same bound holds for the opposite member of the pair. Multiplication by $\lambda=1-O(k\delta)$ still leaves densities in $[1-\omega,1+\omega]$ for large $k$. The other densities are already in this range. Each finite transcript admits step densities, and the total number of possible shrinks is finite. An infinite run would therefore already be a failure on a fixed admissible profile.
 
 ### Why many bands must finish
 

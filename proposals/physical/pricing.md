@@ -2,7 +2,7 @@
 
 **Local result.** Two proposals for merging the [ballot markets](../compiler/ballots.md) fail under the current subroutine guarantees. One fails even with an exact allocation of the main piece. The other can require a change of matching even when the remaining stack grants consist entirely of whole cells. The second example includes a necessary and sufficient order condition for preserving a specified matching in the tight case.
 
-These are examples at the interfaces. They do not establish that a given deterministic implementation of every upstream step visits the examples. They give no lower bound on a different allocation method. Keep `R.left`, `A.merge` and `P.merge` on this evidence, including when using the [single-reserve chain](../next/division.md). A new method would need to control which buyer wins a particular label or how the reserve absorbs an earlier loss.
+These are examples at the interfaces. They do not establish that a given deterministic implementation of every upstream step visits the examples. They give no lower bound on a different allocation method. Keep `R.left`, `A.merge` and `P.merge` on this evidence, including when using the [single-reserve chain](../two-child/division.md). A new method would need to control which buyer wins a particular label or how the reserve absorbs an earlier loss.
 
 ## One designated recipient
 
@@ -33,7 +33,7 @@ To realize the values, give a binary statistic means $3/4$ and $1/4$ on the high
 
 A different idea realizes the preferred arms, retains their winning labels, then puts every leftover into a reserve on which the current matching must be preserved. The following test isolates the difficulty even with exact whole grants.
 
-Use the notation of [the prefix construction](../next/division.md#nested-spending-prefixes). Let the signed deviation of stack $i$'s grant from $1-4a+q_{M(i)}$ be $d_i$, measured in current utility units. Put $r_i=u_i/u_i^*$ for the ratio of current to next utility. Write $-\phi_i$ for a correction at label $M(i)$ in next units. In the absence of physical errors the lower bound on $i$'s corrected advantage over $M(j)$ is
+Use the notation of [the prefix construction](../two-child/division.md#nested-spending-prefixes). Let the signed deviation of stack $i$'s grant from $1-4a+q_{M(i)}$ be $d_i$, measured in current utility units. Put $r_i=u_i/u_i^*$ for the ratio of current to next utility. Write $-\phi_i$ for a correction at label $M(i)$ in next units. In the absence of physical errors the lower bound on $i$'s corrected advantage over $M(j)$ is
 $$
 r_i(d_i-d_j)-\phi_i+\phi_j .
 $$
@@ -86,4 +86,4 @@ This explains the distinction between a small sum of shortfalls and preserving a
 
 ## Checks
 
-Run `python3 proposals/sixty/check_pricing.py` from the repository root. The script checks 49 numerical markets and both orientations, exhausts 6,561 four-buyer pairs of score vectors with ties, and evaluates the prefix updates exactly for seven large even populations using their two class sizes. The check is arithmetic and does not exercise a full Robertson–Webb protocol.
+Run `python3 proposals/physical/check_pricing.py` from the repository root. The script checks 49 numerical markets and both orientations, exhausts 6,561 four-buyer pairs of score vectors with ties, and evaluates the prefix updates exactly for seven large even populations using their two class sizes. The check is arithmetic and does not exercise a full Robertson–Webb protocol.

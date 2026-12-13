@@ -1,6 +1,6 @@
 # A directed split for divisible goods and a barrier to turning it into cake
 
-We can obtain a large [directed cut](../sixty/directed.md) on measured goods with one strictly concave optimization at a fixed point. Only two numbers per grant need regularization. A sparse solution has at most $5p$ positive entries. This result is for awards from empty holdings. There is a supercubic lower bound on converting even these targets into physical awards if one caps each rival at the earned **fractional** utility plus a small error. The bound allows free rematching. It leaves comparisons against actual own awards open.
+We can obtain a large [directed cut](../physical/directed.md) on measured goods with one strictly concave optimization at a fixed point. Only two numbers per grant need regularization. A sparse solution has at most $5p$ positive entries. This result is for awards from empty holdings. There is a supercubic lower bound on converting even these targets into physical awards if one caps each rival at the earned **fractional** utility plus a small error. The bound allows free rematching. It leaves comparisons against actual own awards open.
 
 ## Measured goods
 
@@ -94,7 +94,7 @@ This argument also works with $\eta=0$ for ordinary equal-budget markets. If eac
 
 ### Public seams consistent with a hard physical instance
 
-Use the [signed matrix, private query adversary and density bounds](../sixty/round.md#a-matrix-allowing-omissions) with $m=\lfloor(p-2b)/2\rfloor-1$ underlying rows $\nu_i$, a uniform anchor $\mu$, two copies of each and a possible spare anchor. Take $D_0=\lfloor m/10^5\rfloor$ auxiliary measures $B_h$, $L=\lceil\log_2 p\rceil$ and $\sigma=2^{-L}$. Here $D_0$ counts intervals. Partition the unit interval into $D_0$ equal intervals $J_h$. In each interval give the level $Q=(1+\alpha)/2$, $\alpha=\pm1$, a fraction $(1+\alpha\Gamma)/2$ of its length. Within each level in each interval make a cell of relative length $w_g$ for each good $g$. A good consists of its cells over all levels and intervals.
+Use the [signed matrix, private query adversary and density bounds](../physical/round.md#a-matrix-allowing-omissions) with $m=\lfloor(p-2b)/2\rfloor-1$ underlying rows $\nu_i$, a uniform anchor $\mu$, two copies of each and a possible spare anchor. Take $D_0=\lfloor m/10^5\rfloor$ auxiliary measures $B_h$, $L=\lceil\log_2 p\rceil$ and $\sigma=2^{-L}$. Here $D_0$ counts intervals. Partition the unit interval into $D_0$ equal intervals $J_h$. In each interval give the level $Q=(1+\alpha)/2$, $\alpha=\pm1$, a fraction $(1+\alpha\Gamma)/2$ of its length. Within each level in each interval make a cell of relative length $w_g$ for each good $g$. A good consists of its cells over all levels and intervals.
 
 Give $B_h$ initial uniform probability on $J_h$. Its $4p$ bands are precisely the cells there, with fixed masses
 

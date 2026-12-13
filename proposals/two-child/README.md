@@ -97,9 +97,9 @@ From the repository root, with Python 3.10 or later and assertions enabled, run
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 rubric/score.py proposals/next/change.json --require-coverage
-python3 proposals/next/compare.py
-for check in proposals/next/check_*.py; do python3 "$check" || exit 1; done
+python3 rubric/score.py proposals/two-child/change.json --require-coverage
+python3 proposals/two-child/compare.py
+for check in proposals/two-child/check_*.py; do python3 "$check" || exit 1; done
 python3 checks/check_simplifications.py
 ```
 

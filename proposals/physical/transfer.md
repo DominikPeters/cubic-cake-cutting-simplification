@@ -2,7 +2,7 @@
 
 ## Counted version
 
-The most useful immediate consequence of [settling with physical pieces](refunds.md) concerns the *next* comparison, including the comparison after two successive children. The [earlier transfer](../next/settlement.md#one-transfer-test) uses a two-measure rounding of a signed function on the held piece, plus a strictly positive buffer. Only a constant fraction is needed now. In the scored version keep the existing direct two-row rounding step. For positive $t=t_{h+1}$ round a single fraction $2t+\nu/2$ of $E$ to error $\nu/4$ in each of the two measures, normalized separately on $E$. The fraction is below one. An empty or null restriction contributes zero and can be omitted. For a completion use the empty interval. In either row $z$ the resulting piece $Y$ in a nonterminal comparison satisfies
+The most useful immediate consequence of [settling with physical pieces](refunds.md) concerns the *next* comparison, including the comparison after two successive children. The [earlier transfer](../two-child/settlement.md#one-transfer-test) uses a two-measure rounding of a signed function on the held piece, plus a strictly positive buffer. Only a constant fraction is needed now. In the scored version keep the existing direct two-row rounding step. For positive $t=t_{h+1}$ round a single fraction $2t+\nu/2$ of $E$ to error $\nu/4$ in each of the two measures, normalized separately on $E$. The fraction is below one. An empty or null restriction contributes zero and can be omitted. For a completion use the empty interval. In either row $z$ the resulting piece $Y$ in a nonterminal comparison satisfies
 $$
  2t z(E)\le z(Y)\le(2t+\nu)z(E).
 $$
@@ -14,7 +14,7 @@ This alternative replaces the positive buffer with a one-sided choice. It uses t
 
 Choose the initial accuracy to be the largest power of two at most $N^{-T}$, equivalently $\tau_0=2^{-\lceil T\log_2 N\rceil}$. Keep $t_h=8^{-h}\tau_0$. This only tightens upper bounds. The lower bound $t_h\ge N^{-T-1}/2$ leaves the [precision margins](../compiler/precision.md#a-simultaneous-choice-of-tolerances) intact for $B>T+40$. Use this same tolerance in the incoming tests, fresh payments, compiler outputs and genuine restarts. In particular, choose the compiler's fixed exponent to meet the tightened target on every possible child. The power can be chosen by integer doubling.
 
-For one incoming valuation, select the worst adjusted entrance comparison on the actual recut holdings as before. In the chosen edge let $A$ be the posted assigned advantage **before** the term on the held piece $E$. Let $b$ be the installation bit. Write $m$ for the modeled measure, $v$ for the incoming one, and $t=t_{h+1}$. In modeled units the [two-child bound](../next/settlement.md#two-successive-children) reads
+For one incoming valuation, select the worst adjusted entrance comparison on the actual recut holdings as before. In the chosen edge let $A$ be the posted assigned advantage **before** the term on the held piece $E$. Let $b$ be the installation bit. Write $m$ for the modeled measure, $v$ for the incoming one, and $t=t_{h+1}$. In modeled units the [two-child bound](../two-child/settlement.md#two-successive-children) reads
 $$
  A_m-2b\,m(E)+2t\,m(E)\ge0.
 $$

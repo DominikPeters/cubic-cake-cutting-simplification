@@ -25,7 +25,7 @@ This is the reason to count a recursive role as gone. There is no daughter with 
 2. [One growing list](rounding.md) proves the update and the public-endpoint requirement. No inheritance of an old gap on the new reserve is assumed.
 3. [One prepared base](common.md) gives the complete replacement loop. It proves the separation of both offer groups, the return of unused offers to the pending base, the true rematch, renewal of the same invariant and the cost of every failed batch.
 4. [One ballot per mixed label](ballots.md) covers the high-rank exit including refunds. A losing side either pays for the test with deletions or makes that label permanently pure. The unused options join a large pool. Summing the ordinary complete-graph comparisons there gives the gain needed against frozen rivals. The two approximate allocations still run. [Two counterexamples and a covering argument](one-round.md) show where simple one-round replacements break.
-5. Read the [earlier trial](../next/README.md) with the [simultaneous precision estimates](precision.md), [pivot and progress audit](progress.md) and [physical query audit](queries.md). The earlier dispatch for a prescribed division is superseded everywhere, including at bounded sizes. The manuscript's ordinary approximation procedure stays in place. The optional market chain is excluded from this count.
+5. Read the [earlier trial](../two-child/README.md) with the [simultaneous precision estimates](precision.md), [pivot and progress audit](progress.md) and [physical query audit](queries.md). The earlier dispatch for a prescribed division is superseded everywhere, including at bounded sizes. The manuscript's ordinary approximation procedure stays in place. The optional market chain is excluded from this count.
 
 ## A separate rounding theorem
 
@@ -57,14 +57,14 @@ The [combined record](change.json) retires 61 baseline items and adds 21. Relati
 
 A single surviving use blocks a retirement. In particular `A.cleanup` still pays for redistributing unused offers, `I.floor` for the protective gain, `A.prescribe` and `I.prescribed` for the stronger target and its quantitative bound. The probe refund disappears, while the two-host refund remains charged. Turning the parent partition into a one-level requirement earns zero points. The unchanged proof count since the earlier trial is a useful warning against reading too much into the shorter call structure.
 
-The [first](../next/strict.json), [second](../next/stress.json) and [third](sensitivity.json) groups of five disputed costs reduce 40 successively to 35, 30 and 25. The 30-point target survives ten additional charges. It fails with all fifteen. These are accounting alternatives, with no claim of a confidence interval.
+The [first](../two-child/strict.json), [second](../two-child/stress.json) and [third](sensitivity.json) groups of five disputed costs reduce 40 successively to 35, 30 and 25. The 30-point target survives ten additional charges. It fails with all fifteen. These are accounting alternatives, with no claim of a confidence interval.
 
 ## Reproduce from the repository root
 
 ```sh
 python3 rubric/score.py proposals/compiler/change.json --require-coverage
 python3 rubric/score.py proposals/compiler/change.json --require-coverage \
-  --overlay proposals/next/strict.json --overlay proposals/next/stress.json \
+  --overlay proposals/two-child/strict.json --overlay proposals/two-child/stress.json \
   --overlay proposals/compiler/sensitivity.json
 node proposals/compiler/check_score.mjs
 node proposals/compiler/check_compiler.mjs

@@ -1,6 +1,6 @@
 # Parallel investigations into simpler physical divisions
 
-**Recommendation.** Keep the [physical proposal](../sixty/README.md) as the working version at **44 saved out of 228**. We have a new general candidate for its high-rank step, a smaller way to assign offers, and a reason to investigate exact completion before making a split. The high-rank candidate improves the local query guarantee and removes repeated ballots. It requires substantially more reasoning about markets. I would keep it as a research result while looking for a simpler proof.
+**Recommendation.** Keep the [physical proposal](../physical/README.md) as the working version at **44 saved out of 228**. We have a new general candidate for its high-rank step, a smaller way to assign offers, and a reason to investigate exact completion before making a split. The high-rank candidate improves the local query guarantee and removes repeated ballots. It requires substantially more reasoning about markets. I would keep it as a research result while looking for a simpler proof.
 
 The target remains deterministic, complete, exactly envy-free allocation with worst-case $O(n^3)$ individual Robertson–Webb queries for arbitrary finite nonnegative nonatomic valuations. Here $k$ is the population at the current division, $p$ the number positive on its residue and $e$ the number of newly closed comparisons. A local split must pay for its discarded work too. Approximations in a split are an entrance to the existing exact children. The local results do not verify the entire modified protocol.
 
@@ -61,7 +61,7 @@ Run from the repository root with assertions enabled.
 
 ~~~sh
 for check in proposals/parallel/check_*.py; do python3 "$check" || exit 1; done
-python3 rubric/score.py proposals/sixty/physical.json --overlay proposals/parallel/change.json --require-coverage
+python3 rubric/score.py proposals/physical/physical.json --overlay proposals/parallel/change.json --require-coverage
 ~~~
 
 Each companion program checks finite examples or numerical inequalities for its named argument. [check_split.py](check_split.py) also checks the scales, coalesced binary trees, posted choices, changes of both matchings, and the gain after attaching awards by buyer. These tests cannot verify the asymptotic existence arguments, every legal oracle transcript or the composition with the full exact protocol.

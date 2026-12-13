@@ -1,6 +1,6 @@
 # Two copies per buyer for making a split
 
-**Verdict.** There is a shorter route from the unrestricted high-rank entrance to two real groups. It bypasses both the [older copy construction](../copies/README.md) and repeated [mixed-label ballots](../compiler/ballots.md). It preserves the conditional cubic query bound. Under the conservative comparison below the resulting protocol saves **51** of 228 obligations. Keep [53](../other/README.md) as the best scored candidate.
+**Verdict.** There is a shorter route from the unrestricted high-rank entrance to two real groups. It bypasses both the [older copy construction](../copies/README.md) and repeated [mixed-label ballots](../compiler/ballots.md). It preserves the conditional cubic query bound. Under the conservative comparison below the resulting protocol saves **51** of 228 obligations. Keep [53](../direct-support/README.md) as the best scored candidate.
 
 ## Why it works
 
@@ -20,18 +20,18 @@ Two complications remain. Some buyers may be indifferent. And the real labels al
 
 ## What changed in the general protocol
 
-At the physical high stop use the [central gap of the listed readers](../compiler/rounding.md#two-consumers-of-the-statistic) directly. No need to avoid the means of other readers. Do not require the final sign of an unlisted buyer to match their position relative to this gap. All earlier rules of the [53 proposal](../other/README.md) are unchanged, except for the optional [ordinary menu substitution](ordinary.md) included in this comparison. Use the same bounded-size cutoff convention with a larger absolute constant if necessary.
+At the physical high stop use the [central gap of the listed readers](../compiler/rounding.md#two-consumers-of-the-statistic) directly. No need to avoid the means of other readers. Do not require the final sign of an unlisted buyer to match their position relative to this gap. All earlier rules of the [53 proposal](../direct-support/README.md) are unchanged, except for the optional [ordinary menu substitution](ordinary.md) included in this comparison. Use the same bounded-size cutoff convention with a larger absolute constant if necessary.
 
 * The 53 proposal could require two top-level approximate allocations in each of up to $1+\lfloor k/B\rfloor$ high-rank rounds. The new proposal needs two in total. Its first call is larger. It has $(3+20\lceil k^{1/16}\rceil)p$ rows for $p$ positive buyers. Counting every simulated query separately gives a market term $O(k^{2.9325}\log(2k))$. The precision exponents and constants are large.
 * The new high-rank cost is $O(k^2 B)$, including the previous attempts, for $B=\lceil k^{19/20}\rceil$. Two groups have at least $\lfloor B/2\rfloor$ members each. The number of people leaving a largest child pays for the whole division. No bill for newly closed comparisons is needed here. The existing global phase sum still counts other closures. This is a local substitution for exact, complete envy-free division in worst-case $O(n^3)$ individual Robertson–Webb queries, with unrestricted finite nonnegative nonatomic valuations and legal plateau replies.
 * There is no nested sequence of copy pools, concentration or adjacent-ratio estimate, integer alternative, payment recursion, exceptional list, or retry from the earlier copies proposal. That proposal was never included in 53. Deleting those steps earns **zero** points against 53.
-* The two top-level calls count different tasks. The first constructs physical awards independently of the original matching. The second must consume their entire complement and settle the original holdings. Neither the [one-reserve variant](../next/division.md) nor the new argument removes the last independent use of an allocation by winner in this composition.
+* The two top-level calls count different tasks. The first constructs physical awards independently of the original matching. The second must consume their entire complement and settle the original holdings. Neither the [one-reserve variant](../two-child/division.md) nor the new argument removes the last independent use of an allocation by winner in this composition.
 
 An equivalent way to see the high-rank calculation uses a separate allocation on $G$ with only the $2p$ sign copies, then one independent call for the $pD$ copies on each small piece. In that version, summing the sign copy's comparisons gives $A_i^\sigma\ge v_i(G)/(2p)-\epsilon$ directly, so omit the auxiliary base award. Every other bound is as in the proof or stronger. This variant uses more top-level calls and avoids simulating restricted measures. No score is claimed for exchanging one implementation for the other.
 
 ## Audit against R1
 
-[The change generator](compare.py) starts from the original [53 change file](../other/change.json) and edits its uses. It checks that the only new complete R1 retirement is P.options, the argument that a conflicting choice protects a removed edge and preserves the next round. The additional P.ballot charge for full and final batches also disappears. It was never an original R1 item.
+[The change generator](compare.py) starts from the original [53 change file](../direct-support/change.json) and edits its uses. It checks that the only new complete R1 retirement is P.options, the argument that a conflicting choice protects a removed edge and preserves the next round. The additional P.ballot charge for full and final batches also disappears. It was never an original R1 item.
 
 | Obligation | Treatment |
 |---|---|

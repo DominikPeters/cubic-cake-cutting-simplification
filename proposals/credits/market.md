@@ -1,12 +1,12 @@
 # Choose all market grants by one feasibility test
 
-**Result.** At any fixed precision exponent, the [approximate allocation lemma](../../manuscript/sections/app5.tex#L368-L377) can use $O(k^{2.69}\log(2k))$ individual queries with one rule for all ratios. This improves the $2.76$ exponent in that lemma and the [previous uniform formula](../sixty/market.md). It does not change the exponent of the full exact protocol.
+**Result.** At any fixed precision exponent, the [approximate allocation lemma](../../manuscript/sections/app5.tex#L368-L377) can use $O(k^{2.69}\log(2k))$ individual queries with one rule for all ratios. This improves the $2.76$ exponent in that lemma and the [previous uniform formula](../physical/market.md). It does not change the exponent of the full exact protocol.
 
 The implementation need never decide which ratios are exceptional or compute a spending formula. Choose physical prefixes whose **next** table is already nearly supported at a small price range. The reason a feasible choice exists is a reciprocal penalty in the proof. We bound the **sum** of the losses, using the actual sum of utility ratios. This lets us use a coarser price grid.
 
 ## Keep the stacks and the two reserves
 
-Keep the [market, grid and stacks](../../manuscript/sections/app5.tex#L385-L425) and use the [single terminal segment construction](../sixty/market.md#one-terminal-segment) with the following parameters for sufficiently large $k$. The size parameter stays fixed in all recursive calls, including when fewer buyers participate.
+Keep the [market, grid and stacks](../../manuscript/sections/app5.tex#L385-L425) and use the [single terminal segment construction](../physical/market.md#one-terminal-segment) with the following parameters for sufficiently large $k$. The size parameter stays fixed in all recursive calls, including when fewer buyers participate.
 $$
  a=\frac1{10^5\lfloor k^{1/100}\rfloor},\qquad
  b=\lceil k^{1/6}\rceil,\qquad P=\frac1{\lceil k^{69/100}\rceil},\qquad
@@ -77,7 +77,7 @@ Indeed $kb^2P^2/a^3=O(k^{1+1/3-1.38+.03})=O(k^{-1/60})$. For a sufficiently larg
 
 The grid cost is $O(k^2\log(2k)/P)$, and the $S$ boundary cells cost $O(k^2 S\log(2k))$. Since $S=O(k^{2/3+.01})$, one node takes $O(k^{2.69}\log(2k))$. For large $k$ twice the contraction factor $150a\log(2k+2)$ is at most $k^{-1/200}$. At a fixed exponent the recursion tree has a constant bound on its size. Both the corrected reserve and independent remainder still occur. The [reserve grid handoff](../../manuscript/sections/app3.tex#L427-L433) is essential.
 
-This is a standalone replacement inside the [53 candidate](../other/README.md), with or without the new size rule. In R1 it changes the implementations of A.spend and A.correct. Keep P.correct, P.reserveGrid, the entire recursive account and the moment-rounding uses. Only the execution branch B.spend is a candidate for deletion. The two cases in the feasibility witness still belong to the proof. The [earlier uniform formula](../sixty/market.md) had also proposed eliminating that branch. Do not add its point a second time. The new contribution is the feasibility argument and the improved cost bound.
+This is a standalone replacement inside the [53 candidate](../direct-support/README.md), with or without the new size rule. In R1 it changes the implementations of A.spend and A.correct. Keep P.correct, P.reserveGrid, the entire recursive account and the moment-rounding uses. Only the execution branch B.spend is a candidate for deletion. The two cases in the feasibility witness still belong to the proof. The [earlier uniform formula](../physical/market.md) had also proposed eliminating that branch. Do not add its point a second time. The new contribution is the feasibility argument and the improved cost bound.
 
 ## Does an extreme ratio still force the old action?
 

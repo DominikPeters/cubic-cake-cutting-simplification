@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "next"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "two-child"))
 from check_placement import data  # noqa: E402
 
 K = 4
