@@ -2,6 +2,8 @@
 
 **Working manuscript · 175 obligations under R1.** This draft fixes one version of the protocol and gives a conditional composition argument. The two technical chapters specify the [trial](trial.md) and [physical division](division.md). They use local lemmas from the linked sources. The [live inventory](obligations.md) lists all the charges. No new retirement is claimed.
 
+The [graph load proposal](../proposals/loads/README.md) gives an alternative cost proof with fewer dependencies. Its three edits change the choice of scale, the number of comparison pairs and the local score. This chapter keeps the direct-support version for comparison.
+
 **Question.** Given $n$ finite nonnegative nonatomic measures on $[0,1]$, produce a partition into bundles $X_i$ with $v_i(X_i)\ge v_i(X_j)$ for all $i,j$. Bundles can be disconnected. Count each cut and evaluation for each person separately, including work later discarded. Arithmetic and finite enumeration are free. All orders used to resolve ties are fixed in advance.
 
 The key distinction is between learning that a division is possible and carrying it out. A trial can report two readers who disagree on the value of part of the residue. The outer procedure can use that disagreement to create two groups. If implementing those groups proves expensive, the very failures of implementation supply evidence for a better balanced split. Only after the groups have physical protection does the population decrease.

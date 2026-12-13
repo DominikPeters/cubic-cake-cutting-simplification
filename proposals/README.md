@@ -14,6 +14,7 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 | [Compiler](compiler/README.md) | 54 | 32 | 4 | 26 | 72 | 188 | 40 |
 | [Physical settlement](physical/README.md) | 53 | 32 | 4 | 24 | 71 | 184 | 44 |
 | [Direct support](direct-support/README.md) | 50 | 27 | 4 | 24 | 70 | 175 | 53 |
+| [Local scales and graph loads](loads/README.md) | 50 | 27 | 4 | 24 | 70 | 175 | 53 |
 | [Direct support with the proposed market test](credits/README.md#r1-comparisons) | 50 | 26 | 4 | 24 | 70 | 174 | 54 |
 
 1. The [first report](pass30/report.md) proposed changes later [reviewed under R1](pass30/README.md). The [recovered v1 inventory](../archive/v1/README.md) uses different counting conventions.
@@ -22,6 +23,10 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 4. [Physical repayment](physical/refunds.md) settles a failed withdrawal in pieces. [Scalar splits](physical/scalar.md) let the division retain one matching. The optional [placement search](physical/stock.md) gives 48 with two review charges, at substantial computational cost. Direct support builds on 44.
 5. [Direct support](direct-support/support.md) uses ordinary supporting prices. The [return rule](direct-support/settlement.md) preserves payouts. The [strict count](direct-support/strict.json) saves 47. The working count excludes two [retrospective branch credits](direct-support/recount.json).
 6. The [market test](credits/market.md) searches for grants that leave the remaining problem nearly supported. It lowers the proposed fixed-precision bound to $O(k^{2.69}\log(2k))$ for a market of size $k$. Retaining the spending branch or charging a new search leaves the score at 53.
+
+## Simplifying the global argument
+
+[Local scales and graph loads](loads/README.md) keeps the direct-support payment and physical division rules. A single bound on the loss of open comparisons replaces the count of first exposures and the separate geometric decrease of the edge count. The new local reassignment proof keeps R1 at 175. [E1 improves](loads/accounting.md) because the outer sum needs only the two endpoint graphs and each child can forget the population size of its parent. The proposed market change is excluded.
 
 ## Open questions
 

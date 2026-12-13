@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = [HERE / name for name in ("original.md", "working.md", "extra-log.md")]
+EXAMPLES = [HERE / name for name in ("original.md", "working.md", "loads.md", "extra-log.md")]
 QUESTIONS = {
     "Trial": ("T1", "T2", "T3", "T4", "T5"),
     "Division": ("D1", "D2", "D3", "D4"),

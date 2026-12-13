@@ -16,6 +16,7 @@ class TestEntanglement(unittest.TestCase):
         expected = [
             (("5", "4", "6"), ("2", "4", "4")),
             (("3", "3", "6"), ("2", "3", "4")),
+            (("3", "2", "4"), ("2", "2", "4")),
             (("1", "2", "2"), ("1", "2", "2")),
         ]
         for path, (fine, coarse) in zip(count.EXAMPLES, expected, strict=True):
@@ -31,6 +32,13 @@ class TestEntanglement(unittest.TestCase):
         _, extra = count.read(count.HERE / "extra-log.md")
         added = {key for key in count.IDS if extra[key] == "yes" and working[key] == "no"}
         self.assertEqual(added, {"D3"})
+
+    def test_load_proposal(self):
+        _, working = count.read(count.HERE / "working.md")
+        _, loads = count.read(count.HERE / "loads.md")
+        changed = {key for key in count.IDS if working[key] != loads[key]}
+        self.assertEqual(changed, {"D4", "G1", "G5"})
+        self.assertEqual(count.profile(dict(loads, G1="?")), ("3", "2", "4–5"))
 
     def test_disputes_merged_by_logical_or(self):
         answers = dict.fromkeys(count.IDS, "no")

@@ -14,6 +14,7 @@ The [runner](run.sh) stops on the first failure. It runs the following groups.
 | [E1 tests](../tests/test_entanglement.py) | Worksheet completeness, published profiles, coarser groupings and disputed answers |
 | [Manuscript checks](check_simplifications.py) | Finite examples for B.2, C.2, C.4 and C.6 of the experimental protocol |
 | [R1 comparisons](../rubric/README.md) | Recorded retirements, introduced obligations, review charges and generated ledgers |
+| [Graph loads](../proposals/loads/accounting.md#checks) | Exact small-graph bounds, stock caps, population scales and the alternative R1 ledger |
 | [Proposal checks](../proposals/README.md) | Local examples, inequalities and counterexamples in each proposal's `check*.py` and `check*.mjs` files |
 
 The recovered [v1 programs](../archive/v1/README.md) use a different inventory and run separately. A successful run leaves the proof of the full protocol and its worst-case query count open.

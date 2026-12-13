@@ -10,13 +10,16 @@ The three columns on the right are counts. Lower is preferable. Each links to a 
 |---|---|---:|---:|---:|---:|
 | [Original cubic](original.md) | $O(n^3)$ | 228 | 5 | 4 | 6 |
 | [Working cubic](working.md) | $O(n^3)$ | 175 | 3 | 3 | 6 |
+| [Local scales and graph loads](loads.md) | $O(n^3)$ | 175 | 3 | 2 | 4 |
 | [Extra-log manuscript](extra-log.md) | $O(n^3\log(2n))$ | unscored | 1 | 2 | 2 |
 
 **Can the reader skip the internals of the trial when checking the total cost?** In the [working proof](../../protocol/README.md#why-the-composition-would-be-cubic) the reader has to expand each retained continuation, distinguish it from discarded work, and follow the intermediate graphs at the depths where particular losses are chargeable. The entrance graph, final graph and fact of continuation leave that history unspecified.
 
+The [graph load proposal](../../proposals/loads/README.md) gives a cubic alternative. The cost of a whole continuing trial is bounded by a function of just its entrance and exit graphs at the current size. A reader checking the global sum can forget the speculative history. The [insertion argument](../../proposals/loads/README.md#one-account-for-all-deletions) is new local work. R1 charges it even though E1 improves.
+
 In the extra-log proof, Proposition 9 promises that a quadratic stage which continues destroys at least a tenth of the certificates. Given that statement, the reader can check the entire stage count in Lemma 15 without opening the placement, calibration or payment proofs. The separate division bill uses a decrease in cubed population sizes. Those are its two accounts.
 
-The two cubic trials can nest to a depth that grows with population. The extra-log stage has no such recursion. Yet **all three** can diagnose a discrepancy on one alternative and exploit the other. Even the nonrecursive stage needs two live layouts.
+The cubic trials can nest to a depth that grows with population. The extra-log stage has no such recursion. Yet **all four** can diagnose a discrepancy on one alternative and exploit the other. Even the nonrecursive stage needs two live layouts.
 
 One dependency goes the other way. The extra-log proof can prescribe a child's next division to pay for expensive rounding by the parent. The working cubic draft settles that cost without binding the child's next move.
 
@@ -81,9 +84,9 @@ Count each resource below once. For instance, the working proof uses population 
 
 ## Calibration and sensitivity
 
-The questions were chosen while reading these three protocols. In particular, every question has a yes in the original cubic proof. That makes E1 useful for tracking what disappears from this family of proofs and a weak basis for rating unrelated architectures. The counts have no calibration against human reading times. R1 still charges the local mathematics. Report the hardest local argument separately.
+The questions were chosen while reading the original, working and extra-log protocols, before the graph load proposal. In particular, every question has a yes in the original cubic proof. That makes E1 useful for tracking what disappears from this family of proofs and a weak basis for rating unrelated architectures. The counts have no calibration against human reading times. R1 still charges the local mathematics. Report the hardest local argument separately.
 
-As a check against counting one idea too many times, merge T2–T5 into one question about enclosing trials, and G1, G4 and G5 into one about spending edges. The profiles become **(2, 4, 4)**, **(2, 3, 4)** and **(1, 2, 2)** in table order. The distinction between the two cubic trial schedules vanishes at that resolution. The extra-log accounting advantage survives.
+As a check against counting one idea too many times, merge T2–T5 into one question about enclosing trials, and G1, G4 and G5 into one about spending edges. The profiles become **(2, 4, 4)**, **(2, 3, 4)**, **(2, 2, 4)** and **(1, 2, 2)** in table order. This removes the distinction between the cubic trial schedules and groups all the changes in charging edges together. The graph load proposal still removes one division dependency. The extra-log accounting advantage survives.
 
 Two other choices could erase the smaller gaps. Separately charging [calibration across discarded trials](extra-log.md) would tie the working trial count under the coarser grouping. Separating the mandated child split from its payment of earlier work adds one division point to both the original and the extra-log proof, bringing the latter level with the working version. The strongest comparison is in global accounting.
 

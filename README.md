@@ -12,7 +12,7 @@ The [consolidated draft](protocol/README.md) follows the working candidate, [dir
 
 The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A rule still needed in even one case stays fully charged. The working candidate retires 73 obligations and introduces 20, for **53 saved**. Six disputed charges reduce that to 47.
 
-The experimental [entanglement rubric E1](rubric/entanglement/README.md) asks which parts of the proof have to be understood together. The working draft removes two dependencies between trials and one in division. Both cubic proofs still use six kinds of progress to bound the total cost. A comparison protocol with an extra logarithmic factor uses just two.
+The experimental [entanglement rubric E1](rubric/entanglement/README.md) asks which parts of the proof have to be understood together. The [graph load proposal](proposals/loads/README.md) bounds the cost of a whole continuing trial from its entrance and exit graphs. Real children also compute their own size scale. This takes E1 from **(3, 3, 6) to (3, 2, 4)** for trial dependencies, division dependencies and global accounts. It preserves the conditional cubic bound and [scores 175 under R1](proposals/loads/accounting.md). A comparison protocol with an extra logarithmic factor uses just two global accounts.
 
 [One market feasibility test](proposals/credits/market.md) could raise the saving to **54**. The extra point depends on whether one execution branch has disappeared. The proof still has to cover extreme ratios. The [composition argument](protocol/README.md#why-the-composition-would-be-cubic) is conditional on the local lemmas and still needs independent review.
 
@@ -24,6 +24,7 @@ The [median step](proposals/flat/median.md) gives this guarantee when all compar
 
 - **Learn the protocol.** Start with the [three-page guide](manuscript/protocol-guide.pdf), then use the [manuscript map](manuscript/README.md) to find the recursion, physical routines and query bound.
 - **Review the candidate.** Follow the [proposal history and alternatives](proposals/README.md), then read the [combined return rule](proposals/direct-support/settlement.md) and [supporting prices](proposals/direct-support/support.md).
+- **Check the new cost proof.** Start with the [three edits](proposals/loads/README.md#three-edits), then check the [edge inequalities](proposals/loads/README.md#one-account-for-all-deletions) and [sparse terminal cost](proposals/loads/README.md#genuine-terminal-cost).
 - **Audit a score.** Start with the [175 remaining obligations](protocol/obligations.md) or look up a baseline obligation in the [source index](rubric/INDEX.md) and compare its uses with the [candidate ledger](proposals/direct-support/change.json). The [archive](archive/README.md) explains the earlier inventory.
 - **Look for a simpler argument.** The [open questions](proposals/README.md#open-questions) summarize what a replacement must handle. The [three-type example](proposals/elementary/groups.md) is a self-contained starting point for restricted inputs.
 
