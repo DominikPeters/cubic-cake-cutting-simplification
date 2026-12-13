@@ -68,4 +68,6 @@ Run `python3 proposals/flat/check_attach.py` for [exact checks](check_attach.py)
 
 ## What remains
 
-A genuine price pass guarantees small error on the next tail. It can leave strict differences on open holdings. The next residue can be arbitrarily small relative to that error. Minimum degree of $G$ alone does not imply minimum degree of $H$. Also, even in the exact-tie regime losses can eventually make the graph too sparse for the stated constant. These two limitations prevent an unrestricted cubic recurrence.
+A genuine price pass guarantees small error on the next tail. It can leave strict differences on open holdings. The next residue can be arbitrarily small relative to that error. Minimum degree of $G$ alone does not imply minimum degree of $H$. The [two-call example](skew.md) shows that this can happen even when all old supporting slacks are zero.
+
+[Using the old prices](prices.md) extends the guarantee to some of these entrances. It still needs enough freedom to permute grants. Even in the exact-tie regime losses can eventually make the graph too sparse for the stated constant.
