@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="332" viewBox="0 0 1024 332" role="img" aria-labelledby="title desc">
+  <title id="title">R1 obligations remaining by research milestone</title>
+  <desc id="desc">The count falls from 228 to 175. The proposed market test would bring it to 174. The target is 168.</desc>
+  <rect width="1024" height="332" rx="14" fill="#f6f9fb"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#183348">
+    <text x="26" y="35" font-size="21" font-weight="bold">R1 obligations remaining</text>
+    <text x="998" y="35" font-size="16" text-anchor="end" fill="#526779">Conditional counts by milestone</text>
+    <!-- From proposals/README.md. Each obligation is 3 units, y = 750 - 3 * count. -->
+    <path d="M68 90H990 M68 150H990 M68 210H990" stroke="#d6e1e7"/>
+    <g font-size="15" fill="#526779" text-anchor="end">
+      <text x="56" y="95">220</text>
+      <text x="56" y="155">200</text>
+      <text x="56" y="215">180</text>
+    </g>
+    <path d="M68 246H990" stroke="#8597a5" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <text x="76" y="238" font-size="16" fill="#526779">Target 168</text>
+    <g fill="none" stroke-width="4" stroke-linejoin="round">
+      <polyline points="106,66 245,168 384,177 523,186 662,198 801,225" stroke="#00786f"/>
+      <path d="M801 225L940 228" stroke="#ae5a17" stroke-dasharray="8 6"/>
+    </g>
+    <g fill="#00786f" stroke="#f6f9fb" stroke-width="3">
+      <circle cx="106" cy="66" r="7"/>
+      <circle cx="245" cy="168" r="7"/>
+      <circle cx="384" cy="177" r="7"/>
+      <circle cx="523" cy="186" r="7"/>
+      <circle cx="662" cy="198" r="7"/>
+      <circle cx="801" cy="225" r="8"/>
+      <circle cx="940" cy="228" r="6" fill="#f6f9fb" stroke="#ae5a17"/>
+    </g>
+    <g font-size="21" font-weight="bold" text-anchor="middle" fill="#00675f">
+      <text x="149" y="70">228</text>
+      <text x="245" y="145">194</text>
+      <text x="384" y="161">191</text>
+      <text x="523" y="170">188</text>
+      <text x="662" y="182">184</text>
+      <text x="801" y="204">175</text>
+      <text x="940" y="205" fill="#994a12">174</text>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <text x="106" y="281">Manuscript</text>
+      <text x="245" y="281">Reviewed<tspan x="245" dy="21">proposal</tspan></text>
+      <text x="384" y="281">Two-child<tspan x="384" dy="21">trial</tspan></text>
+      <text x="523" y="281">Compiler</text>
+      <text x="662" y="281">Physical<tspan x="662" dy="21">settlement</tspan></text>
+      <text x="801" y="281" fill="#00675f" font-weight="bold">Direct<tspan x="801" dy="21">support</tspan></text>
+      <text x="940" y="281" fill="#994a12">Proposed<tspan x="940" dy="21">market test</tspan></text>
+    </g>
+  </g>
+</svg>

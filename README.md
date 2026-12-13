@@ -6,6 +6,8 @@ Every proposed simplification must handle all finite nonnegative nonatomic valua
 
 ## Where the research stands
 
+[![R1 obligations fall from 228 to 194, 191, 188, 184 and 175 across successive proposals. The dashed step to 174 is disputed. The target is 168.](rubric/progress.svg)](proposals/README.md#from-the-manuscript-to-direct-support)
+
 [Direct support and one physical account](proposals/direct-support/README.md) is the working candidate. When a trial returns, keep compensation or repayment in place. Compare the available actions on the same remaining cake. This removes several decisions about when to undo a payment and start again.
 
 The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A rule still needed in even one case stays fully charged. The working candidate retires 73 obligations and introduces 20, for **53 saved**. Six disputed charges reduce that to 47.
