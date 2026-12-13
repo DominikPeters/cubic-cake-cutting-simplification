@@ -47,4 +47,10 @@ Use the [deterministic selection rule](triples.md) to find a permutation whose t
 
 This is a way to handle inaccurate transfers by choosing what stays fixed and what can move **before** the final provisional allocation. There is no attempt to reproduce an old price within a tolerance set by a future tail. The accuracy tests for the fixed pieces are on the large entrance residue. Later tests use the actual cake left available.
 
-The proof needs many common comparisons. Both the number of disjoint pairs and the supply of reserve holders depend on the degree bounds. The estimate does not cover even one reader or label with many holes, regardless of average degree.
+The proof needs many common comparisons. Both the number of disjoint pairs and the supply of reserve holders depend on the degree bounds. The estimate does not cover even one reader or label with many holes, regardless of average degree. A [three-reader obstruction](corner.md) shows why that distinction matters, and how a different recut can finish that example.
+
+## Local checks
+
+Run `python3 proposals/flat/check_triples.py` for the [six-order and selection checks](triples.md#checks) and `python3 proposals/flat/check_dense.py` for the [withdrawal and payment checks](check_dense.py). The latter uses 128, 129, 256 and 257 readers. Each reader misses one or two comparisons. In half the layouts the fixed pieces also have errors larger than the final tail. The tests follow a specified permutation through the reserve scales, payment prices and guards. Two further profiles change prefix readings while preserving the provisional scores. In both a reader null on the two repair pieces needs a separate reserve.
+
+These checks use rational examples and synthetic payment pools. They test individual arguments and do not implement the whole protocol.

@@ -51,6 +51,6 @@ $$
 $$
 If the range of the bracketed quantities over labels in each row is at most $(t-t_*)u_i/2$, either side of a comparison changes by at most this much. Thus the [assignment proof](prices.md) works across *all* prices using tight winner edges and tolerance $t_*$ for the temporary step. Check the ranges on the actual physical pieces, including in null rows. Whenever the tight graph has minimum degree $3k/4$, the same one-third bound follows.
 
-The test can fail. In particular, a price can be much larger than $u_i$ and the temporary step may leave too little cake in a grant for the proposed prefix. The next question is whether an inaccurate transfer can itself supply progress with a matching on the same residue.
+The test can fail. In particular, a price can be much larger than $u_i$ and the temporary step may leave too little cake in a grant for the proposed prefix. The [dense construction](dense.md) addresses this by making the fixed and movable pieces separately at the start. With at most $k/128$ missing edges per vertex it tolerates arbitrary old holdings satisfying the shortfall bound, including the ones here. It leaves open how to repair a prescribed transfer in general.
 
 [Exact checks](check_prices.py) run with `python3 proposals/flat/check_prices.py`. They enumerate all permutations for $6\le k\le8$ and test the physical correction up to $k=20$.
