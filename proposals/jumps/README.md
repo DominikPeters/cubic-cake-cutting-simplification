@@ -1,10 +1,12 @@
 # How many nested trials do we need?
 
-**Conditional cubic result.** The speculative depth can be reduced from $O(\log\log n)$ to **$O(\log^* n)$**. Here $\log^*$ counts how many successive base-two logarithms bring a number down to at most one. The execution can skip additional levels on the actual graph. The [dense core with many small groups](../flat/satellite.md), for example, needs at most one layer of speculation at that entrance.
+**Conditional cubic result.** The speculative depth can be reduced from $O(\log\log n)$ to **$O(\log^* n)$**. Here $\log^*$ counts how many successive base-two logarithms bring a number down to at most one. The execution can skip additional levels on the actual graph. The [dense core with many small groups](../flat/satellite.md), for example, needs at most one layer of speculation with the schedule alone. An optional [test for access through dense groups](reach.md) removes even this last layer there.
 
 The main change is a [stronger signed exchange](exchange.md). Pick a pivot at which the readers **still disagree after the base test**. A sum of lost fractions of label degrees now suffices for progress. This lets a launch use a very low degree threshold even when its own work is expensive. Many cheap terminal calls can then be checked together. The [audit and cost proof](accounting.md) includes the work of both layouts and discarded batches.
 
 The depth is still unbounded. We increase the number of successive calls allowed between audits. This is a partial result towards removing speculative recursion, with the same [local hypotheses](../../protocol/README.md#review-status) as the [marked certificate proposal](../certificates/README.md). No reduction in the total R1 or E1 score is claimed.
+
+**Where can we eliminate speculation completely?** At any entrance passing the [reach test](reach.md#the-test), run just a direct terminal trial. This includes [bounded diameter](reach.md#a-bounded-diameter-corollary) with an appropriate constant in the test. The extra certificate factors for this variant must stay in the score throughout the band, even on calls using the fallback.
 
 ## The schedule
 

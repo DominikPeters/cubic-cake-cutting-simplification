@@ -4,6 +4,8 @@ The [direct trial](direct-first.md) can fail its score test even with the [extra
 
 This is a test of the local signed argument, as in the [load examples](../loads/limits.md). We prescribe the graph, the base table and the signal. We have no claim that a cake forces this signal or that an actual trial has no better option.
 
+**Update.** The [reach test](../jumps/reach.md#examples-and-remaining-obstruction) now pays for a direct trial on every entrance in this family. A signed move can cut a label off from the entire dense core, even if it removes only one core incidence. The example below still applies to the earlier potentials.
+
 With a different family of moves the same table admits a split. See the [sorting argument](packets.md#one-split-on-the-repeated-scan-example) for what the additional pieces would need to do.
 
 ## Graph and signal
