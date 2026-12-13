@@ -40,6 +40,10 @@ For later calls, the [dense step](flat/dense.md) makes two sets of pieces. One s
 
 [One permutation of graded pieces](flat/packets.md) suffices for strong certificate loss on every graph, with arbitrary base weights. The [physical example](flat/packets.md#one-split-on-the-repeated-scan-example) gets a split on the very hosts used in the lower bound for choosing two positions. The [cutting problem](flat/packet-cuts.md) is open when the reserve is tiny or the reader measures on the hosts have high dimension. An alternative [using whole pieces](flat/swaps.md) asks how many swaps distinguish matchings in each certificate.
 
+### Can the approximate market use one loop?
+
+[Sorting the stacks](market/README.md) by total normalized value per price removes the concentration argument. Deferring the newest remainder for one round gives a single sequence of markets with cost $O((1+b)k^{8/3}\log^2(2k))$ for shortfall $k^{-b}$. This permits a [lower ballot threshold](market/accounting.md#a-lower-threshold-for-the-expensive-exit). It costs 176 under R1 because the two ballot calls still have different roles. [Sorting alone](market/accounting.md#sorting-alone) keeps the earlier 174–175 range.
+
 ### Can ordinary overruns and high rank use the same payment?
 
 [Two copies per buyer](unify/README.md) gives a [high-rank split](unify/split.md) in two top-level calls to the approximate allocator. It bypasses the [earlier integer test and retry](copies/README.md). The [ordinary construction](unify/ordinary.md) still needs a cheap way to settle choices when the minority is small. The two-copy route saves 51.
