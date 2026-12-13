@@ -11,6 +11,7 @@ The three columns on the right are counts. Lower is preferable. Each links to a 
 | [Original cubic](original.md) | $O(n^3)$ | 228 | 5 | 4 | 6 |
 | [Working cubic](working.md) | $O(n^3)$ | 175 | 3 | 3 | 6 |
 | [Local scales and graph loads](loads.md) | $O(n^3)$ | 175 | 3 | 2 | 4 |
+| [Marked certificates](certificates.md) | $O(n^3)$ | 176 | 3 | 2 | 2 |
 | [Extra-log manuscript](extra-log.md) | $O(n^3\log(2n))$ | unscored | 1 | 2 | 2 |
 
 **Can the reader skip the internals of the trial when checking the total cost?** In the [working proof](../../protocol/README.md#why-the-composition-would-be-cubic) the reader has to expand each retained continuation, distinguish it from discarded work, and follow the intermediate graphs at the depths where particular losses are chargeable. The entrance graph, final graph and fact of continuation leave that history unspecified.
@@ -19,7 +20,9 @@ The [graph load proposal](../../proposals/loads/README.md) gives a cubic alterna
 
 In the extra-log proof, Proposition 9 promises that a quadratic stage which continues destroys at least a tenth of the certificates. Given that statement, the reader can check the entire stage count in Lemma 15 without opening the placement, calibration or payment proofs. The separate division bill uses a decrease in cubed population sizes. Those are its two accounts.
 
-The cubic trials can nest to a depth that grows with population. The extra-log stage has no such recursion. Yet **all four** can diagnose a discrepancy on one alternative and exploit the other. Even the nonrecursive stage needs two live layouts.
+The [marked certificate proposal](../../proposals/certificates/README.md) also uses only two global accounts. One count now pays for every continuation and for closures during division. This is a trade-off. R1 gains one rule and one proof argument and loses one branch. [Alternative readings of G2 and G4](certificates.md) give up to four global accounts.
+
+The cubic trials can nest to a depth that grows with population. The extra-log stage has no such recursion. Yet **all five** can diagnose a discrepancy on one alternative and exploit the other. Even the nonrecursive stage needs two live layouts.
 
 One dependency goes the other way. The extra-log proof can prescribe a child's next division to pay for expensive rounding by the parent. The working cubic draft settles that cost without binding the child's next move.
 
@@ -40,7 +43,7 @@ Suppose a replacement for the trial only needs the entrance and exit graphs to j
 - **Pay continuations from certificates alone.** This would leave **three** accounts (G3, G4, G6). A fixed fractional loss per quadratic stage gives only the extra-log bound by this argument. One sufficient target is a drop of order $\log k$ in the log certificate count per continuation. Within a phase $k>K/2$, so the $O(K\log K)$ stock would pay for $O(K)$ quadratic stages. The [shortcut example](../../proposals/direct-support/potential.md#a-barrier-to-simply-dropping-the-rank-charge) obstructs a direct substitution in the current local exchange proof.
 - **Pay continuations from closures alone.** This would leave **two** accounts (G4, G6). The [flat proposal](../../proposals/flat/README.md#a-sufficient-lemma) aims for quadratic cost and at least $ck$ new closures. More generally, a continuation closing $d\ge1$ comparisons could spend up to $O(kd)$ queries, including failures. Each of at most $n^2$ pairs pays at most $O(n)$ once across trials and division together. Quadratic work for each of the $O(n)$ finishes and splits fits the same cubic bound.
 
-Neither target has been proved on all inputs. The second would let a reader forget the entire trial history when summing costs, even if the replacement still had many local rules. Combining the present five progress terms into one expression leaves the global count unchanged.
+The [marked certificate construction](../../proposals/certificates/README.md) takes the first route with a new family of certificates and additionally pays for closures at division. Its proof still relies on the local hypotheses of the working protocol. The second route remains open. Combining the original five progress terms into one expression leaves the global count unchanged.
 
 ## Trial
 
@@ -86,7 +89,7 @@ Count each resource below once. For instance, the working proof uses population 
 
 The questions were chosen while reading the original, working and extra-log protocols, before the graph load proposal. In particular, every question has a yes in the original cubic proof. That makes E1 useful for tracking what disappears from this family of proofs and a weak basis for rating unrelated architectures. The counts have no calibration against human reading times. R1 still charges the local mathematics. Report the hardest local argument separately.
 
-As a check against counting one idea too many times, merge T2–T5 into one question about enclosing trials, and G1, G4 and G5 into one about spending edges. The profiles become **(2, 4, 4)**, **(2, 3, 4)**, **(2, 2, 4)** and **(1, 2, 2)** in table order. This removes the distinction between the cubic trial schedules and groups all the changes in charging edges together. The graph load proposal still removes one division dependency. The extra-log accounting advantage survives.
+As a check against counting one idea too many times, merge T2–T5 into one question about enclosing trials, and G1, G4 and G5 into one about spending edges. The profiles become **(2, 4, 4)**, **(2, 3, 4)**, **(2, 2, 4)**, **(2, 2, 2)** and **(1, 2, 2)** in table order. This removes the distinction between the cubic trial schedules and groups all the changes in charging edges together. The graph load proposal still removes one division dependency. The marked count ties the extra-log proof on global accounts under this grouping.
 
 Two other choices could erase the smaller gaps. Separately charging [calibration across discarded trials](extra-log.md) would tie the working trial count under the coarser grouping. Separating the mandated child split from its payment of earlier work adds one division point to both the original and the extra-log proof, bringing the latter level with the working version. The strongest comparison is in global accounting.
 

@@ -28,6 +28,8 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 
 [Local scales and graph loads](loads/README.md) keeps the direct-support payment and physical division rules. A single bound on the loss of open comparisons replaces the count of first exposures and the separate geometric decrease of the edge count. The new local reassignment proof keeps R1 at 175. [E1 improves](loads/accounting.md) because the outer sum needs only the two endpoint graphs and each child can forget the population size of its parent. The proposed market change is excluded.
 
+[Marked certificates](certificates/README.md) replaces the graph load score by one count of surviving subgraphs with marks and samples. It covers the [single-edge shortcut](loads/limits.md#rank-can-be-the-only-large-term) as well as closure costs through physical divisions. The [comparison](certificates/accounting.md) gives E1 (3, 2, 2) and R1 176. One more rule and one more proof offset a branch saving. This variant retains the original market routine.
+
 ## Open questions
 
 ### What could save 100?
