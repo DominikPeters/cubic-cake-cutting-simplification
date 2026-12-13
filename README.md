@@ -22,6 +22,8 @@ The [median step](proposals/flat/median.md) gives this guarantee when all compar
 
 [Trying the terminal procedure first](proposals/flat/direct-first.md) avoids speculative recursion on all sufficiently sparse graphs and on many dense ones, including the [example with two exceptional labels](proposals/flat/corner.md). The existing score tells us when to keep the result. The same conditional cubic bound covers even discarded attempts. A [dense core with many small groups](proposals/flat/satellite.md) still needs a new argument, so the whole-protocol scores stay unchanged.
 
+A [permutation argument](proposals/flat/packets.md) gives a new target. With the right pieces, one placement leaves at most a $2/k$ fraction of the certificates or supplies a split. It works on the [example that forces repeated scans](proposals/physical/global.md). [Cutting suitable pieces](proposals/flat/packet-cuts.md) for general valuations within the query budget remains open.
+
 ## Reading paths
 
 - **Learn the protocol.** Start with the [three-page guide](manuscript/protocol-guide.pdf), then use the [manuscript map](manuscript/README.md) to find the recursion, physical routines and query bound.

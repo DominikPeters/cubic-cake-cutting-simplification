@@ -4,6 +4,8 @@ A flat alternative to the [modeled trials](../../manuscript/sections/app1.tex) w
 
 This is a theorem about the local progress guarantees. It gives **no lower bound above cubic on Robertson–Webb protocols**. The construction supplies valid individual payments on one physical profile for any selected history. It does not force the manuscript's stock preparation, audit or measurement order to generate this history.
 
+The [permutation construction](../flat/packets.md#one-split-on-the-repeated-scan-example) allows many positions to change simultaneously. It forces a split on the constant-density hosts supplied below and lies outside this game.
+
 ## The accounting game
 
 There are $K$ rows and $K$ persistent labels. Every graph below is connected and matching-covered. In a restriction round the adversary supplies a nonconstant bit on the rows. The controller chooses one or two mixed labels and keeps just one bit at each, with full freedom to choose either bit independently. Prune any edges that no longer occur in perfect matchings. A split would permit the controller to leave this game. Giving the controller a free second restriction is at least as strong here as using both positions of one signed exchange.

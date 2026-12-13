@@ -38,6 +38,8 @@ For later calls, the [dense step](flat/dense.md) makes two sets of pieces. One s
 
 [Trying the terminal procedure first](flat/direct-first.md) uses a weaker progress target. It can handle [two labels with very few eligible readers](flat/corner.md) and arbitrary sparse entrances by charging the work to graph changes. The [proof](flat/direct-first.md#why-even-a-discarded-attempt-is-affordable) reuses the graph load score and global bound. An [alternative test](flat/bypass.md) uses small cuts and an extra potential term. Can we remove the fallback even when a [small group attached to a dense core](flat/satellite.md) accounts for the entire discrepancy?
 
+[One permutation of graded pieces](flat/packets.md) suffices for strong certificate loss on every graph, with arbitrary base weights. The [physical example](flat/packets.md#one-split-on-the-repeated-scan-example) gets a split on the very hosts used in the lower bound for choosing two positions. The [cutting problem](flat/packet-cuts.md) is open when the reserve is tiny or the reader measures on the hosts have high dimension.
+
 ### Can ordinary overruns and high rank use the same payment?
 
 [Two copies per buyer](unify/README.md) gives a [high-rank split](unify/split.md) in two top-level calls to the approximate allocator. It bypasses the [earlier integer test and retry](copies/README.md). The [ordinary construction](unify/ordinary.md) still needs a cheap way to settle choices when the minority is small. The two-copy route saves 51.
