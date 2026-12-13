@@ -2,6 +2,10 @@
 
 **Research proposal. No change to the working score.** A protocol saving 100 would have at most 128 obligations. Here is one way of specifying the problem, a first attempt, and two obstructions. The second gives a long execution on a single profile of nonatomic measures for a particular trimming algorithm.
 
+## Result so far
+
+The [median-cut step](median.md) gives the sufficient lemma below at **every complete positive entrance**, including arbitrary old holdings satisfying the shortfall bound. Each boundary has its own cutter. For the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) the $k-1$ noncutters agree on all new boundaries, so the median rule finishes in its first partition. A [two-label repair](repair.md) deals with uneven withdrawals. The outstanding problem is to extend progress to the graphs reached after closing comparisons.
+
 ## Where 47 more points could come from
 
 The [live inventory](../../protocol/obligations.md) has 175 entries. Even replacing all of physical division and the approximate allocator for free would remove only $25+17=42$ entries in those sections. Further savings would have to cross section boundaries. Conversely, five sections devoted largely to the trial contain 99 entries.
