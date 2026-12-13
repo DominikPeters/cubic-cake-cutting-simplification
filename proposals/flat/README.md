@@ -1,10 +1,21 @@
 # Can we save 100 by replacing the trial?
 
-**Research proposal. No change to the working score.** A protocol saving 100 would have at most 128 obligations. Here is one way of specifying the problem, a first attempt, and two obstructions. The second gives a long execution on a single profile of nonatomic measures for a particular trimming algorithm.
+**Research proposal. No change to the working score.** A protocol saving 100 would have at most 128 obligations. We are trying to replace the nested trial by one quadratic step. The [budget](#where-47-more-points-could-come-from) and [sufficient lemma](#a-sufficient-lemma) explain what this would buy.
 
-## Result so far
+## Results so far
 
-The [median-cut step](median.md) gives the sufficient lemma below at **every complete positive entrance**, including arbitrary old holdings satisfying the shortfall bound. Each boundary has its own cutter. For the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) the $k-1$ noncutters agree on all new boundaries, so the median rule finishes in its first partition. A [two-label repair](repair.md) deals with uneven withdrawals. The [attachment rule](attach.md) handles a dense graph even with no full row when the old open holdings tie. It gets through an [explicit sequence down to degree one](attach.md#all-the-way-down-to-degree-one). Arbitrary inherited shortfalls and missing comparisons together remain open.
+**First call.** Ask each reader where the boundaries should go. Take the median position at each boundary separately. On the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) this finishes in the first partition. More generally the [median argument](median.md) proves the sufficient lemma at **every complete positive entrance**, including arbitrary inherited holdings satisfying the shortfall bound. A [two-grant repair](repair.md) handles disagreement about withdrawals. It restores two favorites and preserves enough of the disagreement to use for division.
+
+**Later calls.** A first success can remove the entire diagonal, leaving no reader who compares every label. The choice of which fresh grant to add to which old label now matters.
+
+| Entrance or test | What we can prove in $O(k^2)$ queries |
+|---|---|
+| [All comparisons open](median.md) | Finish, supply a division input or close at least $m=\lceil k/3\rceil$ comparisons. The proof also covers some graphs with missing edges. |
+| [Tied old holdings](attach.md) and minimum degree $3k/4$ on both sides | The same alternatives with at least $m/3$ closures. A weighted matching makes the new losses visible. |
+| [Different old prices](prices.md) | The $m/3$ guarantee holds if each price occurs at least $4q$ times, where each reader and label has at most $q$ missing or nontight comparisons. |
+| [A hard family for whole grants](transfer.md) | Any permutation of the paid grants permits at most four closures. Keeping a piece at each old label and moving the rest gives all $k$ closures on this family. |
+
+There is no proof for arbitrary successor graphs. The [next experiments](#experiments-worth-doing-next) focus on that gap. The [first attempt](#attempt-1--trim-provisional-grants) below records the two failures that motivated the median rule.
 
 ## Where 47 more points could come from
 
@@ -78,12 +89,16 @@ $$
 $$
 Every interior boundary of the new partition therefore lies strictly before the start of the last original grant. All later modifications of the profile were inside that last grant. Up to its start the $k-1$ noncutters have identical densities. They agree on every new interior boundary, hence on all new grants by equality of totals. Let the original cutter choose first. Everyone else is indifferent. The allocation is exactly envy-free and uses only $O(k^2)$ queries including the first failed partition and all checks. The replay verifies these equalities on the final profiles.
 
-There is a general test here for empty holdings and a complete graph. Whenever $k-1$ rows of the observed value table are constant, the last reader can take a favorite. No information about equality of the measures **inside** any grant is needed. A perfect matching of favorites already detects this case. The new question is how to choose which table to elicit.
+Whenever $k-1$ rows of the observed value table are constant with empty holdings and a complete graph, the last reader can take a favorite. The [median step](median.md) gets that table here without a second partition. Its general proof uses the voters on opposite sides of each boundary to bound every possible supporting price shift.
 
 ## Experiments worth doing next
 
-1. **Keep the cutter until forced to switch.** On the long example every missing edge is incident to the cutter. A fixed cutter can lose fewer than $k$ of these before matching coverage fails. Investigate a stronger dichotomy for one cutter, charging cuts elsewhere only when there are many. A switch needs its own amortized proof. This still leaves obstruction 1.
-2. **Choose the reserve and matching together.** Given a bounded number of queried marks per reader per grant, can one choose a trim from each column so that shortfall is small and the result either separates readers or permits bulk closures? Test the asymmetric example first. A winning construction must bound the cost of reading chosen cuts. Reading every candidate mark in every row is already cubic for one pass.
-3. **Use the existing terminal trial as a control.** At every genuine call take $m=k$, one modeled reader and no dense recursion. Conditional on the terminal estimates, $O(k^2)$ work buys $\Omega(e/k)$ edge losses or a constant factor of the certificate count, or a stopping result. The two logarithmic potentials give $O(K\log K)$ continuations per phase, hence $O(n^3\log n)$ overall. This isolates the missing logarithm. Can the actual valuation discrepancies force more than the abstract graph proof guarantees? This control keeps much of the audit and has no claimed score.
+1. **Test inaccurate transfers first.** Start with the [many-price family](transfer.md). Keep the provisional totals, all median marks and all trim readings fixed. Vary the densities inside the portions used for price transfers. Can a failed transfer be turned into a [two-grant repair](repair.md)? The difficult scale is an error much larger than the new tail but much smaller than the transferred piece. A disagreement alone still faces [obstruction 1](#obstruction-1--separation-without-a-matching).
+2. **Separate transfer from visibility.** Even with perfect transfers, the weighted matching may show few losses on a sparse graph. Look for an amortized argument, or a cheaper step at low degree. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
+3. **Use the existing terminal trial as a control.** At every genuine call take $m=k$, one modeled reader and no dense recursion. Conditional on the terminal estimates, $O(k^2)$ work buys $\Omega(e/k)$ edge losses or a constant factor decrease in the certificate count, or a stopping result. The two logarithmic potentials give $O(K\log K)$ continuations per phase, hence $O(n^3\log n)$ overall. Can the actual valuation discrepancies force more than the abstract graph proof guarantees?
 
-For the first two directions the test of success is the sufficient lemma, including both obstructions and arbitrary inherited open tables. A new point count should wait for that proof.
+A new point count should wait for the unrestricted argument. Run the local exact checks from the repository root with assertions enabled.
+
+```sh
+for check in proposals/flat/check*.py; do python3 "$check" || exit 1; done
+```

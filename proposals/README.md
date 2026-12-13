@@ -27,7 +27,9 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 
 ### What could save 100?
 
-[Replacing the trial](flat/README.md) sets out a budget for getting down to 128 obligations and a sufficient progress lemma. A first trimming experiment shows why a visible disagreement can leave no usable matching, and how a rotating cutter can spend quartic queries even with perfectly uniform trims.
+[Replacing the trial](flat/README.md) sets out a budget for getting down to 128 obligations and a sufficient progress lemma. The [median-cut argument](flat/median.md) proves the lemma on complete graphs. A [two-grant repair](flat/repair.md) keeps a matching when readers disagree about withdrawals.
+
+For later calls the [attachment rule](flat/attach.md) handles dense graphs with tied holdings. [Using supporting prices](flat/prices.md) also handles some unequal holdings. The [whole-grant obstruction](flat/transfer.md) isolates the next question. Can we leave the price differences at their labels and move the remaining cake, or use an inaccurate transfer to force progress? A general step must also work when few comparisons remain.
 
 ### Can ordinary overruns and high rank use the same payment?
 

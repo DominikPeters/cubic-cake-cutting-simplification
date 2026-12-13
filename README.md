@@ -14,7 +14,9 @@ The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A ru
 
 [One market feasibility test](proposals/credits/market.md) could raise the saving to **54**. The extra point depends on whether one execution branch has disappeared. The proof still has to cover extreme ratios. The [composition argument](protocol/README.md#why-the-composition-would-be-cubic) is conditional on the local lemmas and still needs independent review.
 
-**60 saved is an intermediate milestone.** The longer-term aim is [100 or more](proposals/flat/README.md), leaving at most 128 obligations. One approach is to replace the nested trials with a single quadratic step that finishes, divides or permanently closes a linear number of comparisons.
+**60 saved is an intermediate milestone.** The longer-term aim is [100 or more](proposals/flat/README.md), leaving at most 128 obligations. One approach is to replace the nested trials with a single quadratic step.
+
+The [median-cut proposal](proposals/flat/median.md) proves such a step whenever all comparisons are open. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/3\rceil$ comparisons. The [next call](proposals/flat/attach.md) is harder. Even one successful payment can leave every reader missing a comparison. [Moving only part of each grant](proposals/flat/transfer.md) solves a family where moving whole grants makes little progress. The general case remains open.
 
 ## Reading paths
 
