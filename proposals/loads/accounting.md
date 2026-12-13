@@ -36,8 +36,11 @@ Run from the repository root. The [ledger script](check_ledger.py) derives the f
 ```sh
 python3 proposals/loads/check_ledger.py
 python3 proposals/loads/check.py
+python3 proposals/loads/check_exchange.py
 python3 rubric/entanglement/count.py
 python3 rubric/entanglement/count.py --coarse
 ```
 
 [Finite checks](check.py) enumerate all assignments of the nine possible edges to an endpoint, the pool or absence. They bound the optimum on all 512 graphs by integer tenth roots with outward rounding. They test all 19,171 proper subgraph pairs, with nine small cutoff choices to exercise both kinds of public label. Further checks exercise an overloaded reader, the size bands and the cap at synthetic sizes up to $2^{1024}$. The proof of the unrestricted charge is in the [proposal](README.md). These tests do not simulate the physical protocol.
+
+The [signed exchange check](check_exchange.py) tests all 552 ordered positions on the [sparse certificate example](limits.md#certificates-can-be-the-only-large-term) with 24 readers. It checks 27,008 forced incidences across 73 distinct graphs.

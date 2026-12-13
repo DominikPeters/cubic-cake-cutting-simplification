@@ -113,4 +113,8 @@ $$
 $$
 This sums to at most $2K$ and also dominates $(e-e')/K$. Thus the cap and the new score already work with the old exposure argument, using the genuine terminal weight $r$ proved above. The load proof additionally removes the need to expose any of that path to the global sum.
 
-See the [E1 worksheet](../../rubric/entanglement/loads.md), [R1 comparison](accounting.md) and [finite checks](check.py). The earlier [potential proposal](../pass30/report.md#L80-L110) already used endpoint graphs but smoothed several counts at every depth. Here the single load maximization covers all scales, needs no evaluation by the protocol and pays division surcharges too. The [rank obstruction](../direct-support/potential.md#a-barrier-to-simply-dropping-the-rank-charge) still applies to attempts to dispense with heavy rank. The certificate argument also remains essential to this proof.
+The earlier [potential proposal](../pass30/report.md#L80-L110) already used endpoint graphs but smoothed several counts at every depth. Here the single load maximization covers all scales, needs no evaluation by the protocol and pays division surcharges too.
+
+[Two local examples](limits.md) show why this proof still needs both rank and certificates. The second gives a sparse graph on which every signed order leaves the heavy ranks fixed and deletes at most sixteen edges, but two opposite orders have disjoint surviving matchings.
+
+See the [E1 worksheet](../../rubric/entanglement/loads.md), [R1 comparison](accounting.md) and [finite checks](accounting.md#checks).
