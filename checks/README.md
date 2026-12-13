@@ -16,6 +16,7 @@ The [runner](run.sh) stops on the first failure. It runs the following groups.
 | [R1 comparisons](../rubric/README.md) | Recorded retirements, introduced obligations, review charges and generated ledgers |
 | [Graph loads](../proposals/loads/accounting.md#checks) | Exact small-graph bounds, stock caps, population scales and the alternative R1 ledger |
 | [Direct trials](../proposals/flat/direct-first.md) | Required edges, size bounds, minimum partitions, signed losses and certificate replacement in small groups |
+| [Many simultaneous moves](../proposals/flat/packets.md) | Permutation counts, physical host cuts, mixed-label splits, measured exits and antichains of swaps |
 | [Proposal checks](../proposals/README.md) | Local examples, inequalities and counterexamples in each proposal's `check*.py` and `check*.mjs` files |
 
 The recovered [v1 programs](../archive/v1/README.md) use a different inventory and run separately. A successful run leaves the proof of the full protocol and its worst-case query count open.

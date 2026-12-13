@@ -4,6 +4,8 @@
 
 This would pay for a quadratic step. The usual two orders of one exchange only guarantee a factor of two. The [physical construction below](#one-split-on-the-repeated-scan-example) works on a family defeating every choice of one or two positions. Producing suitable pieces from an arbitrary signed discrepancy at the required cost remains open. There is no change to the protocol scores.
 
+A [second argument](swaps.md) uses many independent whole-piece swaps. It allows unrelated score vectors and needs no further cuts if enough swaps are already available.
+
 ## What the pieces must do
 
 At a genuine signed exit use the current payment units $U_i>0$. Write $M[j]$ for the reader holding label $j$ in an entrance perfect matching. Number the pieces, called packets below, by $s=1,\ldots,k$. Set
