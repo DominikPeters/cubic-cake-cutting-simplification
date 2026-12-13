@@ -30,6 +30,8 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 
 [Marked certificates](certificates/README.md) replaces the graph load score by one count of surviving subgraphs with marks and samples. It covers the [single-edge shortcut](loads/limits.md#rank-can-be-the-only-large-term) as well as closure costs through physical divisions. The [comparison](certificates/accounting.md) gives E1 (3, 2, 2) and R1 176. One more rule and one more proof offset a branch saving. This variant retains the original market routine.
 
+[Larger jumps](jumps/README.md) let one audit check a longer sequence of continuations. Choose the [pivot on the surviving graph](jumps/exchange.md) to obtain a lower bound on the sum of lost fractions. Under the same local hypotheses, $O(\log^* n)$ nested levels suffice for cubic cost. The [depth trade-off](jumps/accounting.md#global-sum-and-choice-of-depth) gives an iterated logarithm in the cost at any fixed depth. The [review notes](jumps/checks.md#entanglement) discuss what this changes for the reader.
+
 ## Open questions
 
 ### What could save 100?
