@@ -29,7 +29,7 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 
 [Replacing the trial](flat/README.md) sets out a budget for getting down to 128 obligations and a sufficient progress lemma. The [median-cut argument](flat/median.md) proves the lemma on complete graphs. A [two-grant repair](flat/repair.md) keeps a matching when readers disagree about withdrawals.
 
-For later calls the [attachment rule](flat/attach.md) handles dense graphs with tied holdings. [Using supporting prices](flat/prices.md) also handles some unequal holdings. The [whole-grant obstruction](flat/transfer.md) isolates the next question. Can we leave the price differences at their labels and move the remaining cake, or use an inaccurate transfer to force progress? A general step must also work when few comparisons remain.
+For later calls, the [dense step](flat/dense.md) makes two sets of pieces. One stays with the old labels and the other can move. A [test on triples](flat/triples.md) selects a permutation from recorded readings alone. The [withdrawal argument](flat/reserves.md) then supplies progress when each reader and label is missing at most $k/128$ comparisons. Can we handle [two labels with very few eligible readers](flat/corner.md) without losing the quadratic bound?
 
 ### Can ordinary overruns and high rank use the same payment?
 

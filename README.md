@@ -16,7 +16,7 @@ The [R1 rubric](rubric/README.md) counts 228 obligations in the manuscript. A ru
 
 **60 saved is an intermediate milestone.** The longer-term aim is [100 or more](proposals/flat/README.md), leaving at most 128 obligations. One approach is to replace the nested trials with a single quadratic step.
 
-The [median-cut proposal](proposals/flat/median.md) proves such a step whenever all comparisons are open. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/3\rceil$ comparisons. The [next call](proposals/flat/attach.md) is harder. Even one successful payment can leave every reader missing a comparison. [Moving only part of each grant](proposals/flat/transfer.md) solves a family where moving whole grants makes little progress. The general case remains open.
+The [median step](proposals/flat/median.md) gives this guarantee when all comparisons are open. The [dense step](proposals/flat/dense.md) extends it to arbitrary inherited holdings within the entrance bound when each reader and label is missing at most $k/128$ comparisons. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/128\rceil$ comparisons. The proof leaves open what to do when the missing comparisons [concentrate at a few readers or labels](proposals/flat/corner.md).
 
 ## Reading paths
 

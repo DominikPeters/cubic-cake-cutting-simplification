@@ -6,11 +6,16 @@
 
 **First call.** Ask each reader where the boundaries should go. Take the median position at each boundary separately. On the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) this finishes in the first partition. More generally the [median argument](median.md) proves the sufficient lemma at **every complete positive entrance**, including arbitrary inherited holdings satisfying the shortfall bound. A [two-grant repair](repair.md) handles disagreement about withdrawals. It restores two favorites and preserves enough of the disagreement to use for division.
 
-**Later calls.** A first success can remove the entire diagonal, leaving no reader who compares every label. The choice of which fresh grant to add to which old label now matters.
+**Later calls.** A first success can remove the entire diagonal, leaving no reader who compares every label. The [dense step](dense.md) now handles this case for $k\ge128$ even when all the old prices differ. Cut the pieces that stay at the old labels separately from those that can move. Choose a permutation of the movable pieces from the recorded readings, then make withdrawals on just that layout.
+
+1. [Three movable pieces](triples.md) expose incompatible readers. At least one in 24 layouts passes the criterion for progress. The selection is deterministic.
+2. [Several reserve measurements](reserves.md) keep the relevant value differences visible even if a reader cannot compare a particular label.
+3. [Extra reserves](cover.md) protect readers who might value both repair pieces at zero.
 
 | Entrance or test | What we can prove in $O(k^2)$ queries |
 |---|---|
 | [All comparisons open](median.md) | Finish, supply a division input or close at least $m=\lceil k/3\rceil$ comparisons. The proof also covers some graphs with missing edges. |
+| [At most $k/128$ missing comparisons per vertex](dense.md) | The same alternatives with at least $\lceil k/128\rceil$ closures. No extra assumptions on old holdings or prices. |
 | [Tied old holdings](attach.md) and minimum degree $3k/4$ on both sides | The same alternatives with at least $m/3$ closures. A weighted matching makes the new losses visible. |
 | [Different old prices](prices.md) | The $m/3$ guarantee holds if each price occurs at least $4q$ times, where each reader and label has at most $q$ missing or nontight comparisons. |
 | [A hard family for whole grants](transfer.md) | Any permutation of the paid grants permits at most four closures. Keeping a piece at each old label and moving the rest gives all $k$ closures on this family. |
@@ -93,8 +98,8 @@ Whenever $k-1$ rows of the observed value table are constant with empty holdings
 
 ## Experiments worth doing next
 
-1. **Test inaccurate transfers first.** Start with the [many-price family](transfer.md). Keep the provisional totals, all median marks and all trim readings fixed. Vary the densities inside the portions used for price transfers. Can a failed transfer be turned into a [two-grant repair](repair.md)? The difficult scale is an error much larger than the new tail but much smaller than the transferred piece. A disagreement alone still faces [obstruction 1](#obstruction-1--separation-without-a-matching).
-2. **Separate transfer from visibility.** Even with perfect transfers, the weighted matching may show few losses on a sparse graph. Look for an amortized argument, or a cheaper step at low degree. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
+1. **Handle a small set of exceptional labels.** Start with [the three-reader example](corner.md). Only $3k-7$ comparisons are missing, yet every permutation gives the same table and only one edge has positive slack. A recut finishes the example. Can we retain both possible assignments to the exceptional labels while making ordinary grants, even if readers disagree inside the pieces?
+2. **Price the cost of low degree.** A sparse label might force a choice between very few holders. Look for a cheaper step there or a way to charge the choices to previous progress. The [cyclic example](attach.md#all-the-way-down-to-degree-one) gets all the way to division using a suitable choice among optimal matchings.
 3. **Use the existing terminal trial as a control.** At every genuine call take $m=k$, one modeled reader and no dense recursion. Conditional on the terminal estimates, $O(k^2)$ work buys $\Omega(e/k)$ edge losses or a constant factor decrease in the certificate count, or a stopping result. The two logarithmic potentials give $O(K\log K)$ continuations per phase, hence $O(n^3\log n)$ overall. Can the actual valuation discrepancies force more than the abstract graph proof guarantees?
 
 A new point count should wait for the unrestricted argument. Run the local exact checks from the repository root with assertions enabled.
