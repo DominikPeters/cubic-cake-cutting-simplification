@@ -4,6 +4,8 @@
 
 **Question.** What would a reader have to reconstruct to execute the algorithm, prove the guarantee and explain the worst-case cost? Count independent obligations. Manuscript length, lemma count, code size and how often a case occurs have no direct weight.
 
+The [review of `20261213.zip`](20261213.md) compares two further protocols using R1 and E1. Its provisional scores are separate from the project ledger.
+
 ## Where the baseline comes from
 
 R1 is a **reconstruction**. The earlier v1 program and its full case list were unavailable during reconstruction. The [originals have since been recovered](../archive/v1/README.md). The earlier total and five separate counts were known in advance and used to calibrate how finely to divide obligations. Reproducing those numbers is a compatibility check. It gives no independent evidence that this is the unique or best way to count.
