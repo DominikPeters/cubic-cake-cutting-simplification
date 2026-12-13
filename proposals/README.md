@@ -1,0 +1,48 @@
+# Protocol proposals
+
+For the working candidate, start with [how to compose direct support](direct-support/README.md#how-to-read-the-construction). Its [combined settlement rule](direct-support/settlement.md) takes precedence over earlier instructions on payments and returns. Follow the links below for the arguments it inherits.
+
+## From the manuscript to direct support
+
+Each row gives a complete conditional count against the same [R1 inventory](../rubric/INDEX.md). Savings already include inherited changes. The 366 recorded uses belong to 228 obligations.
+
+| Version | Rules | Branches | Recursive roles | Handoffs | Proofs | Remaining | Saved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Experimental manuscript](../manuscript/README.md) | 71 | 42 | 5 | 29 | 81 | 228 | 0 |
+| [First proposal after review](pass30/README.md) | 57 | 33 | 5 | 27 | 72 | 194 | 34 |
+| [Two-child trial](two-child/README.md) | 56 | 32 | 5 | 26 | 72 | 191 | 37 |
+| [Compiler](compiler/README.md) | 54 | 32 | 4 | 26 | 72 | 188 | 40 |
+| [Physical settlement](physical/README.md) | 53 | 32 | 4 | 24 | 71 | 184 | 44 |
+| [Direct support](direct-support/README.md) | 50 | 27 | 4 | 24 | 70 | 175 | 53 |
+| [Direct support with the proposed market test](credits/README.md#r1-comparisons) | 50 | 26 | 4 | 24 | 70 | 174 | 54 |
+
+1. The [first report](pass30/report.md) proposed changes later [reviewed under R1](pass30/README.md). The [recovered v1 inventory](../archive/v1/README.md) uses different counting conventions.
+2. The [two-child schedule](two-child/schedule.md) fixes the trial structure. The [handoff audit](two-child/handoff.md) spells out what must survive a return.
+3. The compiler replaces the prescribed child with a division loop. See the [common reserve](compiler/common.md), [rounding](compiler/rounding.md) and [high-rank ballots](compiler/ballots.md).
+4. [Physical repayment](physical/refunds.md) settles a failed withdrawal in pieces. [Scalar splits](physical/scalar.md) let the division retain one matching. The optional [placement search](physical/stock.md) gives 48 with two review charges, at substantial computational cost. Direct support builds on 44.
+5. [Direct support](direct-support/support.md) uses ordinary supporting prices. The [return rule](direct-support/settlement.md) preserves payouts. The [strict count](direct-support/strict.json) saves 47. The working count excludes two [retrospective branch credits](direct-support/recount.json).
+6. The [market test](credits/market.md) searches for grants that leave the remaining problem nearly supported. It lowers the proposed fixed-precision bound to $O(k^{2.69}\log(2k))$ for a market of size $k$. Retaining the spending branch or charging a new search leaves the score at 53.
+
+## Open questions
+
+### Can ordinary overruns and high rank use the same payment?
+
+[Two copies per buyer](unify/README.md) gives a [high-rank split](unify/split.md) in two top-level calls to the approximate allocator. It bypasses the [earlier integer test and retry](copies/README.md). The [ordinary construction](unify/ordinary.md) still needs a cheap way to settle choices when the minority is small. The two-copy route saves 51.
+
+[Four payment decisions](credits/sizes.md) can choose bonus sizes at both exits. The combined experiment saves 50. The [precision trade-off](credits/limits.md) and [cost of numerical credits](credits/caps.md) explain why delivery remains different. One direction is to choose assignments, grants and a protected cut jointly, while bounding the number of partially divided cells.
+
+### Can we drop the second trial?
+
+The [single-trial investigation](single-trial/README.md) handles failed withdrawals. [Fixing the other grants](single-trial/visibility.md) can force arbitrarily expensive precision even for a fixed population. [Sharing the pool](single-trial/surplus.md) repairs that example in linear queries. Arbitrary disagreement outside the pool remains open.
+
+### Can we split or finish directly?
+
+- [Directed cuts](directed/README.md) explore [whole offers](directed/assignment.md) and [one final pool](directed/pool.md). With supplied menus and fixed reference owners, [flexible trimming](directed/dense.md) can require $\Theta(k^3\log k)$ queries. Can the reference allocation change together with the payments?
+- [Parallel investigations](parallel/README.md) include [one round of high-rank choices](parallel/split.md), [two-slot assignment](parallel/cycle.md) and [exact completion after failed rounding](parallel/failed.md).
+- [Direct completion](finish/README.md) handles [well-separated groups](finish/groups.md) and gives a [test before trimming](finish/certificate.md). The [elementary protocols](elementary/README.md) include an exact division for three supplied valuation types and a [contested pool](elementary/pool.md) with two exterior readers.
+
+The obstructions apply to the specified payment or allocation rules. They give no supercubic lower bound for general envy-free division.
+
+## Adding a proposal
+
+Prioritize the unrestricted protocol. Use restricted examples to isolate a transferable argument or a counterexample. Give the proposal a descriptive folder here, name its parent, state the exact claim and list unresolved cases. Keep proofs, counterexamples, checks and [R1 changes](../rubric/README.md#enter-a-new-proposal) together. Record alternate counts separately. Update this index and the [project summary](../README.md) when the working candidate changes.

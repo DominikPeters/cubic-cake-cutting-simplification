@@ -43,7 +43,7 @@ The five recursive roles are solving true daughter populations, running a specul
 
 ## Report results
 
-For each axis, report the number before, retired, introduced, after and saved. Savings equal retirements minus additions. Adding across axes with unit weights is a convenient search objective. The 30-point target is a research goal. Treat a gain on one axis and a loss on another as a trade-off. A change is a Pareto improvement if at least one axis improves and none worsens.
+For each axis, report the number before, retired, introduced, after and saved. Savings equal retirements minus additions. Adding across axes with unit weights is a convenient search objective. The original target was 30 saved. The [current target](../README.md#where-the-research-stands) is 60. Treat a gain on one axis and a loss on another as a trade-off. A change is a Pareto improvement if at least one axis improves and none worsens.
 
 Also report the hardest new inference and any computation or constants made worse. The five counts do not measure proof ingenuity or running time. As a sensitivity check, ask whether the result survives plausible extra charges. If an axis deletes d items and adds a positive number b, its gain vanishes when new items cost d/b times as much as the old ones.
 
