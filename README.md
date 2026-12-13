@@ -20,7 +20,7 @@ The experimental [entanglement rubric E1](rubric/entanglement/README.md) asks wh
 
 The [median step](proposals/flat/median.md) gives this guarantee when all comparisons are open. The [dense step](proposals/flat/dense.md) extends it to arbitrary inherited holdings within the entrance bound when each reader and label is missing at most $k/128$ comparisons. In $O(k^2)$ queries it finishes, supplies a division input or permanently closes at least $\lceil k/128\rceil$ comparisons.
 
-A [direct trial](proposals/flat/bypass.md) can skip all speculative recursion on many more graphs, including sparse entrances and [two labels with only two eligible readers each](proposals/flat/corner.md). Some steps close very few comparisons. Their total cost still fits the conditional cubic bound, even interleaved with recursive trials. A [dense core with many small groups](proposals/flat/satellite.md) still needs a new argument, so the whole-protocol scores stay unchanged.
+[Trying the terminal procedure first](proposals/flat/direct-first.md) avoids speculative recursion on all sufficiently sparse graphs and on many dense ones, including the [example with two exceptional labels](proposals/flat/corner.md). The existing score tells us when to keep the result. The same conditional cubic bound covers even discarded attempts. A [dense core with many small groups](proposals/flat/satellite.md) still needs a new argument, so the whole-protocol scores stay unchanged.
 
 ## Reading paths
 

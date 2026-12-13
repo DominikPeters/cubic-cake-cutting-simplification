@@ -36,7 +36,7 @@ Each row gives a complete conditional count against the same [R1 inventory](../r
 
 For later calls, the [dense step](flat/dense.md) makes two sets of pieces. One stays with the old labels and the other can move. A [test on triples](flat/triples.md) selects a permutation from recorded readings alone. The [withdrawal argument](flat/reserves.md) then supplies progress when each reader and label is missing at most $k/128$ comparisons.
 
-The [direct trial](flat/bypass.md) uses a weaker progress target. It can handle [two labels with very few eligible readers](flat/corner.md) and arbitrary sparse entrances by charging the work to graph changes. The [proof](flat/bypass.md#a-single-cubic-sum-including-the-fallback) permits switching between direct and recursive trials. Can we remove the fallback even when a [small group attached to a dense core](flat/satellite.md) accounts for the entire discrepancy?
+[Trying the terminal procedure first](flat/direct-first.md) uses a weaker progress target. It can handle [two labels with very few eligible readers](flat/corner.md) and arbitrary sparse entrances by charging the work to graph changes. The [proof](flat/direct-first.md#why-even-a-discarded-attempt-is-affordable) reuses the graph load score and global bound. An [alternative test](flat/bypass.md) uses small cuts and an extra potential term. Can we remove the fallback even when a [small group attached to a dense core](flat/satellite.md) accounts for the entire discrepancy?
 
 ### Can ordinary overruns and high rank use the same payment?
 

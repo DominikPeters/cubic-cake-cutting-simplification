@@ -1,6 +1,8 @@
 # When can a genuine trial skip every recursive call?
 
-**Result.** There is a test on the open graph alone that lets us go straight to the single-representative terminal procedure. It covers sparse graphs, graphs in which the high-degree labels connect all readers, and dense groups joined by a few edges. In particular it covers the [three-reader corner](corner.md) for arbitrary valuations and inherited holdings satisfying the entrance contract. It also covers the [sparse certificate example](../loads/limits.md#certificates-can-be-the-only-large-term).
+**Alternative with an extra potential term.** For a simpler rule using just the existing score see [Try the terminal procedure first](direct-first.md). This version also protects the edges of small cuts, even when losing them would preserve matching coverage.
+
+There is a test on the open graph alone that lets us go straight to the single-representative terminal procedure. It covers sparse graphs, graphs in which the high-degree labels connect all readers, and dense groups joined by a few edges. In particular it covers the [three-reader corner](corner.md) for arbitrary valuations and inherited holdings satisfying the entrance contract. It also covers the [sparse certificate example](../loads/limits.md#certificates-can-be-the-only-large-term).
 
 The cost bound is amortized. A single call might delete just one comparison. **All qualifying calls together cost $O(n^3)$**, including when other genuine calls use the [graph load proposal](../loads/README.md). As there, the result assumes the local physical lemmas, including stock, verification, payment and division. We need no new assumptions on legal marks, ties or zero values.
 

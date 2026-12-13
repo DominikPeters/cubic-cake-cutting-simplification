@@ -1,6 +1,6 @@
 # A dense core with small groups
 
-The [direct trial](bypass.md) can fail its graph test for a substantive reason. Here is a nonsparse entrance where the base and **every** ordered pair of signed positions leave a connected matching-covered graph, but the decrease in the proposed potential is $o(1)$. Even the [exceptional-label term](exceptional.md) is unchanged. The proposed continuation bound would need a constant.
+The [direct trial](direct-first.md) can fail its score test even with the [extra partition term](bypass.md). Here is a nonsparse entrance where the base and **every** ordered pair of signed positions leave a connected matching-covered graph, but the decrease in the proposed potential is $o(1)$. Even the [exceptional-label term](exceptional.md) is unchanged. The proposed continuation bound would need a constant.
 
 This is a test of the local signed argument, as in the [load examples](../loads/limits.md). We prescribe the graph, the base table and the signal. We have no claim that a cake forces this signal or that an actual trial has no better option.
 
@@ -41,7 +41,7 @@ $$
  (s+1)\sum_{j:\ 32\sqrt{z_j}\ge t/2}1/z_j=O(s/t^2)=o(1).
 $$
 
-**Degrees, rank and load.** The $q$ smallest label degrees are all $t+1$ and stay so since $s/2>t+1$. No heavy edge changes at any level. The absolute loss term is $O(s/K)$ and the [load loss](../loads/limits.md#what-one-edge-can-cost) is $O(sK^{-1/10})$.
+**Degrees, rank and load.** In the original score $p/d_2=O(s/K)$ since only $O(s)$ edges disappear and $d_2=\Theta(K)$. The $q$ smallest label degrees are all $t+1$ and stay so since $s/2>t+1$. No heavy edge changes at any level. The absolute loss term is $O(s/K)$ and the [load loss](../loads/limits.md#what-one-edge-can-cost) is $O(sK^{-1/10})$.
 
 **Certificates.** We show that at least $3^{-(s^2+s+1)}$ of the old certificates survive. It suffices to map each old certificate to one in the new graph, changing only the size-$s$ block and its links.
 

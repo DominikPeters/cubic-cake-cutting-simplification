@@ -4,7 +4,7 @@ The [dense step](dense.md) bounds the number of missing comparisons **at every v
 
 This is a local example for the proposed step. We do not assert that its entrance is reached from the empty allocation or that a different choice of partition cannot finish.
 
-The [direct trial](bypass.md#the-graph-test) covers this graph before and after losing the anchor edge. Its amortized bound allows individual steps to close very few comparisons. The question of a linear number of closures per call remains.
+The [direct trial](direct-first.md#when-is-the-fallback-impossible) covers this graph before and after losing the anchor edge. Its amortized bound allows individual steps to close very few comparisons. The question of a linear number of closures per call remains.
 
 ## A sparse part of an otherwise complete graph
 

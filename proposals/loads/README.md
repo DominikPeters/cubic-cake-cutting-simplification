@@ -105,7 +105,7 @@ There are at most $O(K)$ finishing or dividing roots along a path, each costing 
 
 ## Where can we omit the recursive children?
 
-The [direct trial](../flat/bypass.md) extends the terminal cost estimate to arbitrary density and adds a partition term to this potential. The same cubic sum then allows direct trials on sparse graphs and on graphs where monitored edges connect the readers, with this proposal as the fallback. See the [small groups example](../flat/satellite.md) for a limit of that extension.
+[Trying the terminal procedure first](../flat/direct-first.md) extends the terminal cost estimate to arbitrary density. Our score and potential suffice even if an unsuccessful attempt is discarded. The [partition version](../flat/bypass.md) adds a potential term for small cuts. The [small groups example](../flat/satellite.md) illustrates the limits of both versions.
 
 ## Review
 

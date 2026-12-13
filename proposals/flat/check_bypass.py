@@ -150,6 +150,77 @@ def check_signs(k=3):
     print(f"Sign checks: {comparisons} exclusions, {halvings} order-statistic bounds")
 
 
+def check_required(k):
+    """Construct covered graphs as connected unions of perfect matchings."""
+    covered = {0}
+    for p in permutations(range(k)):
+        mat = sum(1 << (j * k + i) for j, i in enumerate(p))
+        covered.update([g | mat for g in covered])
+    covered = {g for g in covered if connected(k, g)}
+    bits = [1 << i for i in range(k * k)]
+    required = {}
+    for graph in covered:
+        # The upper ideal property needs checking only on one-edge additions.
+        assert all((graph | bit) in covered for bit in bits if not bit & graph)
+        required[graph] = sum(bit for bit in bits if graph & bit and (graph ^ bit) not in covered)
+        for vertex in range(2 * k):
+            star = sum(bit for pos, bit in enumerate(bits)
+                       if vertex in (pos % k, k + pos // k)) & graph
+            if star.bit_count() == 2:
+                assert not star & ~required[graph]
+    cases = gains = 0
+    for d in range(2, k + 1):
+        info = {g: heavy_info(k, g, d) for g in covered}
+        for graph in covered:
+            heavy, rank = info[graph]
+            forced = required[graph]
+            if not connected(k, heavy | forced):
+                continue
+            gains += not connected(k, heavy)
+            # All covered subgraphs, omitting only subsets of unforced edges.
+            for mask in subsets(graph ^ forced):
+                base = forced | mask
+                if base in covered and info[base][1] == rank:
+                    assert connected(k, info[base][0] | forced)
+                    cases += 1
+    assert cases and gains
+    print(f"Required edges at k={k}: {len(covered)} covered graphs, "
+          f"{gains} extra passing cases, {cases} surviving connections")
+
+
+def check_direct_costs():
+    """Check the direct-first constants at the endpoints of each level."""
+    from math import isqrt
+
+    D = 1024
+    cases = 0
+    for exponent in (192, 256, 512, 1024):
+        K = 1 << exponent
+        L = exponent + 1
+        for j in range(1, (L - 1).bit_length() + 1):
+            z = D ** (j - 1)
+            d = K // (D * z)
+            assert d >= 2000 and z * z <= K
+            # w_j >= 1/z and w_j * floor(d/1000)/d >= 1/(4096z)
+            assert 1 << (j - 1) <= z
+            assert 4096 * z * (d // 1000) >= d * (1 << (j - 1))
+            for k in (K // 2 + 1, K):
+                lo = 500 * K * K // (D * z) + 1
+                hi = min(k * k, 500 * K * K // z)
+                for e in {lo, hi, K * K // L, K * K // L + 1}:
+                    if not lo <= e <= hi:
+                        continue
+                    m = min(k, (K + z - 1) // z, 2 * (isqrt(e - 1) + 1))
+                    delta = (e + k - 1) // k
+                    assert min(delta, m) >= 500 * d
+                    assert min((m + 1) // 2, delta) // 18 >= d // 1000
+                    assert z * (e + k * m + K * isqrt(K)) <= 503 * K * K
+                    if e * L <= K * K:
+                        assert L <= 4096 * z
+                    cases += 1
+    print(f"Direct-first level and cost bounds: {cases} cases")
+
+
 def check_corner():
     for k in (5, 8, 16):
         x, y, anchor, *others = column_masks(k)
@@ -169,4 +240,7 @@ def check_corner():
 if __name__ == "__main__":
     check_partitions()
     check_signs()
+    check_required(3)
+    check_required(4)
+    check_direct_costs()
     check_corner()
