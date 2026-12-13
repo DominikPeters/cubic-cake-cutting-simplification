@@ -4,7 +4,7 @@
 
 ## Result so far
 
-The [median-cut step](median.md) gives the sufficient lemma below at **every complete positive entrance**, including arbitrary old holdings satisfying the shortfall bound. Each boundary has its own cutter. For the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) the $k-1$ noncutters agree on all new boundaries, so the median rule finishes in its first partition. A [two-label repair](repair.md) deals with uneven withdrawals. The outstanding problem is to extend progress to the graphs reached after closing comparisons.
+The [median-cut step](median.md) gives the sufficient lemma below at **every complete positive entrance**, including arbitrary old holdings satisfying the shortfall bound. Each boundary has its own cutter. For the [rotating example](#obstruction-2--one-deletion-per-quadratic-pass) the $k-1$ noncutters agree on all new boundaries, so the median rule finishes in its first partition. A [two-label repair](repair.md) deals with uneven withdrawals. The [attachment rule](attach.md) handles a dense graph even with no full row when the old open holdings tie. It gets through an [explicit sequence down to degree one](attach.md#all-the-way-down-to-degree-one). Arbitrary inherited shortfalls and missing comparisons together remain open.
 
 ## Where 47 more points could come from
 
