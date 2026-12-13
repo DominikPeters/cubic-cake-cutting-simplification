@@ -1,6 +1,6 @@
 # From 40 toward 60
 
-**Recommendation.** Use the physical version for the next mathematical draft. The optional numerical search removes more decisions but increases the number of proof arguments. Neither version reaches 60. Both are proposed modifications of the [40-point parent](../compiler/README.md), with the same mathematical baseline, the [experimental manuscript](../../archive/simpler-cubic.pdf).
+**Recommendation.** Use the physical version for the next mathematical draft. The optional numerical search removes more decisions but increases the number of proof arguments. Neither version reaches 60. Both are proposed modifications of the [40-point parent](../compiler/README.md), with the same mathematical baseline, the [experimental manuscript](../../manuscript/simpler-cubic.pdf).
 
 The goal throughout is a deterministic complete exact envy-free allocation with worst-case $O(n^3)$ **individual** Robertson–Webb queries, for finite nonnegative nonatomic valuations, with every legal answer allowed. Numerical computation is free. All query estimates below include abandoned attempts. The proofs here are local substitutions. A complete integrated proof and validation of the inherited lemmas remain open.
 

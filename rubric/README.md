@@ -8,7 +8,7 @@
 
 R1 is a **reconstruction**. The earlier v1 program and its full case list were unavailable during reconstruction. The [originals have since been recovered](../archive/v1/README.md). The earlier total and five separate counts were known in advance and used to calibrate how finely to divide obligations. Reproducing those numbers is a compatibility check. It gives no independent evidence that this is the unique or best way to count.
 
-The [experimental manuscript](../archive/simpler-cubic.pdf) supplies the mathematical reference for R1. [baseline.json](baseline.json) pins the CSV and the seven LaTeX files cited in the inventory. The previous inventory fingerprint began with `582df3624e4e`. The R1 fingerprint is different. Its 366 named uses were reconstructed at a finer granularity than the 330 uses reported for v1. A use labels a consumer or situation. Splitting a use earns no point.
+The [experimental manuscript](../manuscript/simpler-cubic.pdf) supplies the mathematical reference for R1. [baseline.json](baseline.json) pins the CSV and the seven LaTeX files cited in the inventory. The previous inventory fingerprint began with `582df3624e4e`. The R1 fingerprint is different. Its 366 named uses were reconstructed at a finer granularity than the 330 uses reported for v1. A use labels a consumer or situation. Splitting a use earns no point.
 
 | Origin of baseline ID | Count | What is known |
 |---|---:|---|

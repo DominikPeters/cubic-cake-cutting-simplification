@@ -4,7 +4,7 @@ Research on simplifying deterministic, exact, complete envy-free cake cutting in
 
 ## Start here
 
-- [Three-page protocol guide](archive/protocol-guide.pdf) and [experimental manuscript](archive/simpler-cubic.pdf)
+- [Three-page protocol guide](manuscript/protocol-guide.pdf) and [experimental manuscript](manuscript/simpler-cubic.pdf)
 - [Simplicity rubric](rubric/README.md) and [all 228 obligations with source links](rubric/INDEX.md)
 - [Direct support and one physical account](proposals/other/README.md) with the [combined return rule](proposals/other/settlement.md), [ordinary support](proposals/other/support.md) and [conservative stress count](proposals/other/strict.json)
 - [How to choose the payment](proposals/credits/README.md) includes [four choices of size](proposals/credits/sizes.md), [the precision trade-off](proposals/credits/limits.md) and [one feasibility test for market grants](proposals/credits/market.md).
@@ -102,7 +102,7 @@ The [upstream paper and Lean projects](https://github.com/YQL-Skorpion/cubic-EF-
 
 - [Editable manuscript](manuscript/main.tex) with the bibliography and all sections. From `manuscript/`, run `pdflatex main.tex`, `bibtex main` and `pdflatex main.tex` twice more with a full TeX installation. Use a separate working copy for experiments to preserve the R1 references.
 - [Original revision patch](archive/simpler-cubic.patch) applies to the upstream commit. It uses the upstream directory names `latex/` and `research/`, corresponding here to `manuscript/` and `checks/`. The source consistency test checks all 13 patch entries.
-- [Guide source](archive/guide.tex) and [earlier cutoff exploration](archive/alternative.md) are retained for context.
+- [Guide source](manuscript/guide.tex) and [earlier cutoff exploration](archive/alternative.md) are retained for context.
 
 ## Continuing this work
 
